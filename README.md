@@ -45,7 +45,7 @@ The name, visual direction and palette values follow the supplied reference. Col
 
 Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
 
-**Hex6 Sans** replaces the former Explorer Display prototype and is reconstructed from the new user-supplied glyph sheet. It maps 104 characters, including 86 traced glyphs. Version 1.1.3 keeps the expressive proportional sketch-based construction while refining individual widths and optical spacing against Oxanium. Regular is the refined base; Light, Medium, Bold and ExtraBold derive from it with optical corrections. Each weight is available as TTF and WOFF2, with a complete ZIP and actual-font SVG specimen. This remains a personal typeface prototype; the raster reference is not an original vector master. The approved SVG wordmark remains separate.
+**Hex6 Sans** replaces the former Explorer Display prototype and is reconstructed from the new user-supplied glyph sheet. It maps 104 characters, including 86 traced glyphs. Version 1.1.4 keeps the expressive proportional sketch-based construction while refining individual widths and optical spacing against Oxanium. Regular is the refined base; Light, Medium, Bold and ExtraBold derive from it with optical corrections. Each weight is available as TTF and WOFF2, with a complete ZIP and actual-font SVG specimen. This remains a personal typeface prototype; the raster reference is not an original vector master. The approved SVG wordmark remains separate.
 
 ## Rebuild the original font and application SVGs
 
@@ -73,3 +73,5 @@ This project stays local. No hosting, publication or external upload is part of 
 The English page includes an Oxanium SemiBold comparison. Its unmodified original font and OFL are archived locally. See [font proportions and spacing](assets/fonts/DESIGN.md) for the full 104-character audit and design decisions.
 
 The 1.1.3 refinement fixes x/W/w diagonal weight, Y-to-lowercase kerning and mixed-case optical balance. See `assets/fonts/hex6-sans/rhythm-proof.svg` for common-word proofs. Intentional master regeneration additionally runs `scripts/refine-font-rhythm.py` after proportion refinement.
+
+Version 1.1.4 adds H–A pair spacing and a restrained capital optical-weight reduction. Intentional master regeneration ends with `scripts/refine-font-capitals.py`; normal builds read the saved master.

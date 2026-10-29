@@ -50,7 +50,7 @@ print('Five distinct weights and complete ZIP verified.')
 # Sample compiled vertical stems, away from crossbars and terminal cuts.
 from shapely.geometry import Polygon,LineString
 font=TTFont(OUT/'Hex6Sans-Regular.ttf')
-for char,y,expected in [('H',550,165),('U',450,165),('n',300,154),('u',300,154)]:
+for char,y,expected in [('H',550,157),('U',450,157),('n',300,154),('u',300,154)]:
     glyph=font['glyf'][font.getBestCmap()[ord(char)]];outline=Polygon();start=0
     for end in glyph.endPtsOfContours:
         outline=outline.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
@@ -68,7 +68,7 @@ for char in 'wWx':
     for end in glyph.endPtsOfContours:
         outline=outline.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
     raw_min=min(x for ring in source['glyphs'][char]['contours'] for x,y in ring)
-    offset=glyph.xMin-raw_min;thickness=spec['perpendicularThickness']
+    offset=glyph.xMin-raw_min;thickness=spec['perpendicularThickness']+2*source.get('opticalOffsets',{}).get(char,0)
     for t in ([.25,.75] if char=='x' else [.35,.55]):
         cx=a[0]+dx*t+offset;cy=700-(a[1]+dy*t);nx=dy/length;ny=dx/length
         extent=thickness/2+8
@@ -86,7 +86,7 @@ for entry in manifest['weights']:
         for end in glyph.endPtsOfContours:
             result=result.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
         return result
-    for pair in ['Yo','Ya','Ye','Yu','Yi','Yn','Yr','Yw']:
+    for pair in ['HA','Yo','Ya','Ye','Yu','Yi','Yn','Yr','Yw']:
         left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'][pair]
         assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
-print('Y/lowercase ink separation verified in all five weights, including the i dot.')
+print('HA and Y/lowercase ink separation verified in all five weights, including the i dot.')

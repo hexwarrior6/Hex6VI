@@ -58,7 +58,7 @@ content+=label('USAGE EXAMPLES',875,725)
 content+=text('Explore',875,815,87,style='Medium')+text('Create',875,895,87,style='Medium')+text('Connect',875,975,87,style='Medium')
 (OUT/'specimen.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="Hex6 Sans actual font proof">{content}</svg>\n')
 focus=f'<rect width="1600" height="900" fill="{paper}"/>'
-focus+=label('HEX6 SANS / CLEAN CONTOURS 1.1.3',60,55)
+focus+=label('HEX6 SANS / CLEAN CONTOURS 1.1.4',60,55)
 focus+=label('REGULAR',60,135)
 for x,char in zip([60,310,560,810,1060,1310],'xwWYou'):
     focus+=text(char,x,370,210)
@@ -72,7 +72,7 @@ rhythm=f'<rect width="1600" height="1020" fill="{paper}"/>'
 for i,style in enumerate(['Regular','Bold']):
     y=55+i*500
     rhythm+=label('HEX6 SANS / MIXED CASE / '+style.upper(),60,y)
-    rhythm+=text('x xxx / w www / W WWW',60,y+110,76,style=style)
+    rhythm+=text('HAM / HA / x / w / W',60,y+110,76,style=style)
     rhythm+=text('Your Next / Explore / Create',60,y+220,65,style=style)
     rhythm+=text('Build / Hello / Wave / Type',60,y+320,65,style=style)
     rhythm+=text('Your Next / Explore / Create / Wave',60,y+410,30,style=style)
@@ -85,5 +85,5 @@ with zipfile.ZipFile(OUT/'Hex6Sans-family.zip','w',zipfile.ZIP_DEFLATED) as arch
         archive.writestr(entry,data)
     for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg','proportion-audit.json','proportion-proof.svg','rhythm-proof.svg']:
         add(name,(OUT/name).read_bytes())
-    add('README.txt',('Hex6 Sans 1.1.3 - geometrically refined from the user-supplied glyph sketch.\nFive weights in TTF and WOFF2. Regular follows the normalized sketch contours; the other weights are optical outline variants.\n104 mapped characters. Supplementary punctuation is constructed. This is a personal typeface prototype, not an original vector master.\nEditable contours and build scripts are maintained in the Hex6 visual-system repository.\n').encode())
+    add('README.txt',('Hex6 Sans 1.1.4 - geometrically refined from the user-supplied glyph sketch.\nFive weights in TTF and WOFF2. Regular follows the normalized sketch contours; the other weights are optical outline variants.\n104 mapped characters. Supplementary punctuation is constructed. This is a personal typeface prototype, not an original vector master.\nEditable contours and build scripts are maintained in the Hex6 visual-system repository.\n').encode())
 print('Built actual-font SVG proof and five-weight archive.')

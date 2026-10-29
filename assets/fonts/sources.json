@@ -21,14 +21,15 @@
     "sha256": "6f6a1e15f33d559ff3d0d7dcc8bd9ab25a6dbd8e9bcd29865daf7615a17ea284"
   },
   "hex6Sans": {
-    "version": "1.1.3",
+    "version": "1.1.4",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
     "traceSource": "scripts/trace-font-sketch.py",
     "buildSource": "scripts/build-display-font.py",
     "status": "sketch-based-typeface-prototype",
     "proportionSource": "scripts/refine-font-proportions.py",
-    "rhythmSource": "scripts/refine-font-rhythm.py"
+    "rhythmSource": "scripts/refine-font-rhythm.py",
+    "capitalSource": "scripts/refine-font-capitals.py"
   },
   "jetbrainsMono": {
     "official": "https://github.com/JetBrains/JetBrainsMono",

@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.3 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.4 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -21,7 +21,7 @@ Hex6 Sans 1.1.3 retains the accepted wide, proportional sketch-based silhouettes
 
 Values are rounded design-space units, not character advances. Forty-two letters receive individual width corrections. Other letters, numbers and punctuation were reviewed through the complete proof and retain their master geometry. Most corrections are smaller than the explicit u/w changes. M/m remain relatively wide to preserve their internal structure. Proportional widths are intentional.
 
-Width fitting keeps outer stem zones intact and adjusts the interior space. W/w are redrawn with the same zigzag and retained terminal widths, rather than horizontally squeezing their oblique strokes. U's stems are 165 units in Regular; sampled H, n and u stems are 165, 154 and 154. These are project-specific optical choices, not a universal type standard. Tiny offset bevels are removed across all weights.
+Width fitting keeps outer stem zones intact and adjusts the interior space. W/w are redrawn with the same zigzag and retained terminal widths, rather than horizontally squeezing their oblique strokes. U's stems are 157 units in Regular; sampled H, n and u stems are 157, 154 and 154. These are project-specific optical choices, not a universal type standard. Tiny offset bevels are removed across all weights.
 
 Margins now depend on edge shape: diagonal and open edges use less added space than full upright stems; narrow i/l/I retain slightly larger margins. Pair kerning is applied separately. Inspect mixed-case words and repeated letters at actual title/caption sizes, as well as enlarged outlines.
 
@@ -52,3 +52,11 @@ Y retains its inclined stem. Its shape needs larger pair-specific optical compen
 `rhythm-proof.svg` shows actual compiled Regular and Bold outlines at headline and smaller sizes, including Your Next, Explore, Create, Build, Hello, Wave and Type. Automated tests sample diagonal thickness at two points per letter, assert stroke connectivity in all weights and check the Yo pair. Visual proofing remains necessary.
 
 When intentionally regenerating contours, run `refine-font-rhythm.py` after `refine-font-proportions.py`. Normal builds consume the saved 1.1.3 master directly.
+
+## H–A and capital weight in 1.1.4
+
+H–A receives -75 units of pair kerning. A's inclined left edge creates a larger upper white wedge than its advance alone suggests; further tightening is limited by the proximity of A's lower-left foot to H. The pair is checked for actual ink clearance in every weight.
+
+Uppercase base outlines receive a four-unit inward optical correction, reducing stem thickness by approximately eight units. Regular H changes from 165 to 157 units, close to lowercase n's 154. This is not a numerical change to the CSS weight setting; all five named weights remain available. Lowercase geometry, its optical correction, and the x/w construction remain unchanged. The wordmark is independent.
+
+The word proof now includes HAM and HA beside mixed-case phrases. Intentional master regeneration adds `scripts/refine-font-capitals.py` after `scripts/refine-font-rhythm.py`.
