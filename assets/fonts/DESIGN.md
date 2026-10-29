@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.6 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.7 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -80,3 +80,11 @@ The compiled family embeds Oxanium attribution and SIL OFL metadata and ships th
 Zero keeps its original frame and receives a separate central square dot of 50/90/96/104/112 units. The dot is added after weight generation so its minimum size cannot alter the frame's weight. The dot remains inside the counter with no advance-width change. O retains its unmarked form. Tests check all weights for the extra contour, dot dimensions, source-symbol advances/widths, exact mirrored curves and monotonic symbol weight.
 
 Normal builds read the saved configuration and source TTF. Intentional regeneration ends with `prepare-font-reference-symbols.py` after the historical custom-symbol stage. `symbols-proof.svg` shows every symbol with real text and 0/O comparisons.
+
+## Optical symbol weight in 1.1.7
+
+Directly importing the source style left Regular's vertical bar at 99 units against H's 157. Open symbols now use heavier native instances plus curve-preserving optical expansion, with profiles recorded in `symbolReference`. The vertical bar targets about 90% of H's stem across all five weights, rather than using a matching style label. Dense % & @ # $ * use a separate native profile to preserve white space and avoid excessive darkness.
+
+Skia PathOps unions the original outline with an outline stroke; it does not horizontally stretch the glyph. Quadratic/cubic curve geometry is retained, with cubic results converted to quadratic within 0.5 font units for TrueType. Advances grow with outline width to retain usable margins. Exact mirrored pair generation remains the last symbol step. Tests confirm the bar-to-H stem ratio is 0.87–0.93 at all weights and reference contour counts are retained, so counters and separate marks are not merged.
+
+The alphabet and dotted zero are unchanged. `symbol-weight-proof.svg` shows H | n + = and common mixed phrases at large sizes in every weight. Intentional regeneration adds `calibrate-font-symbol-weight.py` after reference-symbol preparation; normal builds consume the saved profiles.

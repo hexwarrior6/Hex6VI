@@ -2,3 +2,4 @@ fonttools[woff]==4.60.1
 shapely==2.1.2
 pillow==12.0.0
 numpy==2.5.4
+skia-pathops==0.9.1

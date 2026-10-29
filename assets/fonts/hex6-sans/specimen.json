@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "status": "sketch-based-typeface-prototype",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "outlines": "assets/fonts/hex6-sans/outlines.json",
@@ -100,66 +100,6 @@
       35,
       35
     ],
-    "!": [
-      75,
-      74
-    ],
-    "\"": [
-      67,
-      67
-    ],
-    "#": [
-      51,
-      51
-    ],
-    "$": [
-      64,
-      64
-    ],
-    "%": [
-      38,
-      38
-    ],
-    "&": [
-      67,
-      41
-    ],
-    "'": [
-      67,
-      67
-    ],
-    "(": [
-      69,
-      20
-    ],
-    ")": [
-      19,
-      69
-    ],
-    "*": [
-      42,
-      41
-    ],
-    "+": [
-      63,
-      63
-    ],
-    ",": [
-      27,
-      68
-    ],
-    "-": [
-      41,
-      40
-    ],
-    ".": [
-      75,
-      74
-    ],
-    "/": [
-      20,
-      20
-    ],
     "0": [
       35,
       35
@@ -199,34 +139,6 @@
     "9": [
       35,
       35
-    ],
-    ":": [
-      75,
-      74
-    ],
-    ";": [
-      27,
-      68
-    ],
-    "<": [
-      65,
-      59
-    ],
-    "=": [
-      63,
-      63
-    ],
-    ">": [
-      60,
-      65
-    ],
-    "?": [
-      41,
-      50
-    ],
-    "@": [
-      87,
-      89
     ],
     "A": [
       25,
@@ -332,30 +244,6 @@
       35,
       35
     ],
-    "[": [
-      87,
-      30
-    ],
-    "\\": [
-      20,
-      20
-    ],
-    "]": [
-      30,
-      88
-    ],
-    "^": [
-      37,
-      37
-    ],
-    "_": [
-      41,
-      40
-    ],
-    "`": [
-      131,
-      179
-    ],
     "a": [
       35,
       35
@@ -460,57 +348,9 @@
       35,
       35
     ],
-    "{": [
-      51,
-      31
-    ],
-    "|": [
-      98,
-      98
-    ],
-    "}": [
-      30,
-      51
-    ],
-    "~": [
-      42,
-      41
-    ],
     " ": [
       35,
       35
-    ],
-    "–": [
-      41,
-      40
-    ],
-    "—": [
-      41,
-      40
-    ],
-    "‘": [
-      52,
-      44
-    ],
-    "’": [
-      46,
-      50
-    ],
-    "“": [
-      52,
-      44
-    ],
-    "”": [
-      46,
-      50
-    ],
-    "·": [
-      75,
-      74
-    ],
-    "•": [
-      78,
-      78
     ]
   },
   "proportionCorrections": {
@@ -877,15 +717,1051 @@
     "family": "Oxanium",
     "weights": {
       "Light": 300,
-      "Regular": 550,
-      "Medium": 600,
-      "Bold": 700,
+      "Regular": 700,
+      "Medium": 750,
+      "Bold": 800,
       "ExtraBold": 800
     },
     "capHeight": 700,
     "license": "assets/fonts/oxanium/OFL.txt",
     "scale": 1.0144927536231885,
-    "mode": "decomposed quadratic outlines, uniform scale, original optical spacing; paired glyphs mirrored after rounding"
+    "mode": "Native variable outlines with optical weight matching; curve-preserving expansion for open symbols; original margins and exact mirrored pairs.",
+    "embolden": {
+      "Light": 0,
+      "Regular": 8,
+      "Medium": 11,
+      "Bold": 13,
+      "ExtraBold": 22
+    },
+    "dense": {
+      "characters": "%&@#$*",
+      "weights": {
+        "Light": 300,
+        "Regular": 650,
+        "Medium": 700,
+        "Bold": 750,
+        "ExtraBold": 800
+      },
+      "embolden": {
+        "Light": 0,
+        "Regular": 0,
+        "Medium": 0,
+        "Bold": 0,
+        "ExtraBold": 0
+      }
+    }
+  },
+  "symbolMetrics": {
+    "Light": {
+      "!": {
+        "advance": 259,
+        "left": 88,
+        "right": 88
+      },
+      "\"": {
+        "advance": 375,
+        "left": 73,
+        "right": 73
+      },
+      "#": {
+        "advance": 678,
+        "left": 51,
+        "right": 52
+      },
+      "$": {
+        "advance": 586,
+        "left": 73,
+        "right": 73
+      },
+      "%": {
+        "advance": 866,
+        "left": 43,
+        "right": 43
+      },
+      "&": {
+        "advance": 664,
+        "left": 73,
+        "right": 41
+      },
+      "'": {
+        "advance": 207,
+        "left": 73,
+        "right": 74
+      },
+      "(": {
+        "advance": 304,
+        "left": 75,
+        "right": 22
+      },
+      ")": {
+        "advance": 304,
+        "left": 75,
+        "right": 22
+      },
+      "*": {
+        "advance": 503,
+        "left": 42,
+        "right": 41
+      },
+      "+": {
+        "advance": 586,
+        "left": 66,
+        "right": 65
+      },
+      ",": {
+        "advance": 259,
+        "left": 36,
+        "right": 92
+      },
+      "-": {
+        "advance": 359,
+        "left": 41,
+        "right": 40
+      },
+      ".": {
+        "advance": 259,
+        "left": 88,
+        "right": 88
+      },
+      "/": {
+        "advance": 381,
+        "left": 20,
+        "right": 20
+      },
+      ":": {
+        "advance": 259,
+        "left": 88,
+        "right": 88
+      },
+      ";": {
+        "advance": 259,
+        "left": 36,
+        "right": 87
+      },
+      "<": {
+        "advance": 586,
+        "left": 65,
+        "right": 67
+      },
+      "=": {
+        "advance": 586,
+        "left": 66,
+        "right": 65
+      },
+      ">": {
+        "advance": 586,
+        "left": 65,
+        "right": 67
+      },
+      "?": {
+        "advance": 500,
+        "left": 41,
+        "right": 50
+      },
+      "@": {
+        "advance": 810,
+        "left": 93,
+        "right": 96
+      },
+      "[": {
+        "advance": 333,
+        "left": 93,
+        "right": 32
+      },
+      "\\": {
+        "advance": 381,
+        "left": 20,
+        "right": 20
+      },
+      "]": {
+        "advance": 333,
+        "left": 93,
+        "right": 32
+      },
+      "^": {
+        "advance": 541,
+        "left": 43,
+        "right": 43
+      },
+      "_": {
+        "advance": 588,
+        "left": 41,
+        "right": 40
+      },
+      "`": {
+        "advance": 507,
+        "left": 140,
+        "right": 197
+      },
+      "{": {
+        "advance": 373,
+        "left": 51,
+        "right": 30
+      },
+      "|": {
+        "advance": 267,
+        "left": 103,
+        "right": 104
+      },
+      "}": {
+        "advance": 373,
+        "left": 51,
+        "right": 30
+      },
+      "~": {
+        "advance": 586,
+        "left": 55,
+        "right": 54
+      },
+      "–": {
+        "advance": 588,
+        "left": 41,
+        "right": 40
+      },
+      "—": {
+        "advance": 1014,
+        "left": 41,
+        "right": 40
+      },
+      "‘": {
+        "advance": 259,
+        "left": 71,
+        "right": 55
+      },
+      "’": {
+        "advance": 259,
+        "left": 71,
+        "right": 55
+      },
+      "“": {
+        "advance": 429,
+        "left": 71,
+        "right": 54
+      },
+      "”": {
+        "advance": 429,
+        "left": 71,
+        "right": 54
+      },
+      "·": {
+        "advance": 259,
+        "left": 88,
+        "right": 88
+      },
+      "•": {
+        "advance": 363,
+        "left": 93,
+        "right": 93
+      }
+    },
+    "Regular": {
+      "!": {
+        "advance": 298,
+        "left": 66,
+        "right": 64
+      },
+      "\"": {
+        "advance": 481,
+        "left": 63,
+        "right": 63
+      },
+      "#": {
+        "advance": 686,
+        "left": 51,
+        "right": 50
+      },
+      "$": {
+        "advance": 586,
+        "left": 60,
+        "right": 60
+      },
+      "%": {
+        "advance": 891,
+        "left": 36,
+        "right": 36
+      },
+      "&": {
+        "advance": 683,
+        "left": 65,
+        "right": 40
+      },
+      "'": {
+        "advance": 268,
+        "left": 63,
+        "right": 63
+      },
+      "(": {
+        "advance": 369,
+        "left": 66,
+        "right": 15
+      },
+      ")": {
+        "advance": 369,
+        "left": 66,
+        "right": 15
+      },
+      "*": {
+        "advance": 519,
+        "left": 42,
+        "right": 42
+      },
+      "+": {
+        "advance": 602,
+        "left": 61,
+        "right": 60
+      },
+      ",": {
+        "advance": 298,
+        "left": 22,
+        "right": 50
+      },
+      "-": {
+        "advance": 402,
+        "left": 41,
+        "right": 41
+      },
+      ".": {
+        "advance": 298,
+        "left": 66,
+        "right": 64
+      },
+      "/": {
+        "advance": 458,
+        "left": 20,
+        "right": 16
+      },
+      ":": {
+        "advance": 298,
+        "left": 66,
+        "right": 64
+      },
+      ";": {
+        "advance": 298,
+        "left": 22,
+        "right": 50
+      },
+      "<": {
+        "advance": 602,
+        "left": 65,
+        "right": 52
+      },
+      "=": {
+        "advance": 602,
+        "left": 61,
+        "right": 60
+      },
+      ">": {
+        "advance": 602,
+        "left": 65,
+        "right": 52
+      },
+      "?": {
+        "advance": 548,
+        "left": 41,
+        "right": 51
+      },
+      "@": {
+        "advance": 818,
+        "left": 85,
+        "right": 85
+      },
+      "[": {
+        "advance": 404,
+        "left": 83,
+        "right": 31
+      },
+      "\\": {
+        "advance": 458,
+        "left": 20,
+        "right": 16
+      },
+      "]": {
+        "advance": 404,
+        "left": 83,
+        "right": 31
+      },
+      "^": {
+        "advance": 588,
+        "left": 32,
+        "right": 27
+      },
+      "_": {
+        "advance": 604,
+        "left": 41,
+        "right": 40
+      },
+      "`": {
+        "advance": 523,
+        "left": 124,
+        "right": 161
+      },
+      "{": {
+        "advance": 442,
+        "left": 51,
+        "right": 30
+      },
+      "|": {
+        "advance": 333,
+        "left": 95,
+        "right": 96
+      },
+      "}": {
+        "advance": 442,
+        "left": 51,
+        "right": 30
+      },
+      "~": {
+        "advance": 602,
+        "left": 32,
+        "right": 26
+      },
+      "–": {
+        "advance": 604,
+        "left": 41,
+        "right": 40
+      },
+      "—": {
+        "advance": 1030,
+        "left": 41,
+        "right": 40
+      },
+      "‘": {
+        "advance": 298,
+        "left": 38,
+        "right": 33
+      },
+      "’": {
+        "advance": 298,
+        "left": 38,
+        "right": 33
+      },
+      "“": {
+        "advance": 521,
+        "left": 38,
+        "right": 32
+      },
+      "”": {
+        "advance": 521,
+        "left": 38,
+        "right": 32
+      },
+      "·": {
+        "advance": 298,
+        "left": 66,
+        "right": 64
+      },
+      "•": {
+        "advance": 389,
+        "left": 67,
+        "right": 66
+      }
+    },
+    "Medium": {
+      "!": {
+        "advance": 308,
+        "left": 61,
+        "right": 60
+      },
+      "\"": {
+        "advance": 504,
+        "left": 61,
+        "right": 61
+      },
+      "#": {
+        "advance": 688,
+        "left": 51,
+        "right": 51
+      },
+      "$": {
+        "advance": 586,
+        "left": 58,
+        "right": 57
+      },
+      "%": {
+        "advance": 895,
+        "left": 34,
+        "right": 36
+      },
+      "&": {
+        "advance": 686,
+        "left": 63,
+        "right": 41
+      },
+      "'": {
+        "advance": 283,
+        "left": 61,
+        "right": 62
+      },
+      "(": {
+        "advance": 385,
+        "left": 64,
+        "right": 14
+      },
+      ")": {
+        "advance": 385,
+        "left": 64,
+        "right": 14
+      },
+      "*": {
+        "advance": 521,
+        "left": 42,
+        "right": 41
+      },
+      "+": {
+        "advance": 608,
+        "left": 60,
+        "right": 59
+      },
+      ",": {
+        "advance": 308,
+        "left": 19,
+        "right": 41
+      },
+      "-": {
+        "advance": 413,
+        "left": 41,
+        "right": 41
+      },
+      ".": {
+        "advance": 308,
+        "left": 61,
+        "right": 60
+      },
+      "/": {
+        "advance": 475,
+        "left": 20,
+        "right": 13
+      },
+      ":": {
+        "advance": 308,
+        "left": 61,
+        "right": 60
+      },
+      ";": {
+        "advance": 308,
+        "left": 19,
+        "right": 41
+      },
+      "<": {
+        "advance": 608,
+        "left": 65,
+        "right": 48
+      },
+      "=": {
+        "advance": 608,
+        "left": 60,
+        "right": 59
+      },
+      ">": {
+        "advance": 608,
+        "left": 65,
+        "right": 48
+      },
+      "?": {
+        "advance": 560,
+        "left": 41,
+        "right": 51
+      },
+      "@": {
+        "advance": 820,
+        "left": 83,
+        "right": 84
+      },
+      "[": {
+        "advance": 421,
+        "left": 81,
+        "right": 31
+      },
+      "\\": {
+        "advance": 475,
+        "left": 20,
+        "right": 13
+      },
+      "]": {
+        "advance": 421,
+        "left": 81,
+        "right": 31
+      },
+      "^": {
+        "advance": 600,
+        "left": 30,
+        "right": 23
+      },
+      "_": {
+        "advance": 610,
+        "left": 41,
+        "right": 40
+      },
+      "`": {
+        "advance": 529,
+        "left": 121,
+        "right": 152
+      },
+      "{": {
+        "advance": 458,
+        "left": 51,
+        "right": 30
+      },
+      "|": {
+        "advance": 348,
+        "left": 94,
+        "right": 94
+      },
+      "}": {
+        "advance": 458,
+        "left": 51,
+        "right": 30
+      },
+      "~": {
+        "advance": 608,
+        "left": 28,
+        "right": 20
+      },
+      "–": {
+        "advance": 610,
+        "left": 41,
+        "right": 40
+      },
+      "—": {
+        "advance": 1036,
+        "left": 41,
+        "right": 40
+      },
+      "‘": {
+        "advance": 308,
+        "left": 30,
+        "right": 30
+      },
+      "’": {
+        "advance": 308,
+        "left": 30,
+        "right": 30
+      },
+      "“": {
+        "advance": 542,
+        "left": 30,
+        "right": 31
+      },
+      "”": {
+        "advance": 542,
+        "left": 30,
+        "right": 31
+      },
+      "·": {
+        "advance": 308,
+        "left": 61,
+        "right": 60
+      },
+      "•": {
+        "advance": 397,
+        "left": 62,
+        "right": 61
+      }
+    },
+    "Bold": {
+      "!": {
+        "advance": 317,
+        "left": 57,
+        "right": 57
+      },
+      "\"": {
+        "advance": 525,
+        "left": 59,
+        "right": 59
+      },
+      "#": {
+        "advance": 690,
+        "left": 51,
+        "right": 51
+      },
+      "$": {
+        "advance": 586,
+        "left": 55,
+        "right": 54
+      },
+      "%": {
+        "advance": 901,
+        "left": 33,
+        "right": 34
+      },
+      "&": {
+        "advance": 690,
+        "left": 61,
+        "right": 41
+      },
+      "'": {
+        "advance": 295,
+        "left": 59,
+        "right": 59
+      },
+      "(": {
+        "advance": 398,
+        "left": 62,
+        "right": 12
+      },
+      ")": {
+        "advance": 398,
+        "left": 62,
+        "right": 12
+      },
+      "*": {
+        "advance": 526,
+        "left": 42,
+        "right": 43
+      },
+      "+": {
+        "advance": 612,
+        "left": 59,
+        "right": 58
+      },
+      ",": {
+        "advance": 317,
+        "left": 17,
+        "right": 33
+      },
+      "-": {
+        "advance": 422,
+        "left": 41,
+        "right": 41
+      },
+      ".": {
+        "advance": 317,
+        "left": 57,
+        "right": 57
+      },
+      "/": {
+        "advance": 492,
+        "left": 20,
+        "right": 14
+      },
+      ":": {
+        "advance": 317,
+        "left": 57,
+        "right": 57
+      },
+      ";": {
+        "advance": 317,
+        "left": 17,
+        "right": 33
+      },
+      "<": {
+        "advance": 612,
+        "left": 65,
+        "right": 45
+      },
+      "=": {
+        "advance": 612,
+        "left": 59,
+        "right": 58
+      },
+      ">": {
+        "advance": 612,
+        "left": 65,
+        "right": 45
+      },
+      "?": {
+        "advance": 570,
+        "left": 41,
+        "right": 51
+      },
+      "@": {
+        "advance": 822,
+        "left": 81,
+        "right": 81
+      },
+      "[": {
+        "advance": 435,
+        "left": 79,
+        "right": 31
+      },
+      "\\": {
+        "advance": 492,
+        "left": 20,
+        "right": 14
+      },
+      "]": {
+        "advance": 435,
+        "left": 79,
+        "right": 31
+      },
+      "^": {
+        "advance": 610,
+        "left": 28,
+        "right": 19
+      },
+      "_": {
+        "advance": 614,
+        "left": 41,
+        "right": 40
+      },
+      "`": {
+        "advance": 533,
+        "left": 118,
+        "right": 145
+      },
+      "{": {
+        "advance": 472,
+        "left": 51,
+        "right": 30
+      },
+      "|": {
+        "advance": 362,
+        "left": 92,
+        "right": 93
+      },
+      "}": {
+        "advance": 472,
+        "left": 51,
+        "right": 30
+      },
+      "~": {
+        "advance": 612,
+        "left": 24,
+        "right": 14
+      },
+      "–": {
+        "advance": 614,
+        "left": 41,
+        "right": 40
+      },
+      "—": {
+        "advance": 1040,
+        "left": 41,
+        "right": 40
+      },
+      "‘": {
+        "advance": 317,
+        "left": 24,
+        "right": 25
+      },
+      "’": {
+        "advance": 317,
+        "left": 24,
+        "right": 25
+      },
+      "“": {
+        "advance": 561,
+        "left": 24,
+        "right": 26
+      },
+      "”": {
+        "advance": 561,
+        "left": 24,
+        "right": 26
+      },
+      "·": {
+        "advance": 317,
+        "left": 57,
+        "right": 57
+      },
+      "•": {
+        "advance": 403,
+        "left": 57,
+        "right": 56
+      }
+    },
+    "ExtraBold": {
+      "!": {
+        "advance": 335,
+        "left": 57,
+        "right": 57
+      },
+      "\"": {
+        "advance": 543,
+        "left": 59,
+        "right": 59
+      },
+      "#": {
+        "advance": 692,
+        "left": 51,
+        "right": 51
+      },
+      "$": {
+        "advance": 586,
+        "left": 52,
+        "right": 51
+      },
+      "%": {
+        "advance": 906,
+        "left": 31,
+        "right": 32
+      },
+      "&": {
+        "advance": 694,
+        "left": 59,
+        "right": 41
+      },
+      "'": {
+        "advance": 313,
+        "left": 59,
+        "right": 59
+      },
+      "(": {
+        "advance": 416,
+        "left": 62,
+        "right": 9
+      },
+      ")": {
+        "advance": 416,
+        "left": 62,
+        "right": 9
+      },
+      "*": {
+        "advance": 529,
+        "left": 42,
+        "right": 42
+      },
+      "+": {
+        "advance": 630,
+        "left": 59,
+        "right": 58
+      },
+      ",": {
+        "advance": 335,
+        "left": 17,
+        "right": 30
+      },
+      "-": {
+        "advance": 440,
+        "left": 41,
+        "right": 41
+      },
+      ".": {
+        "advance": 335,
+        "left": 57,
+        "right": 57
+      },
+      "/": {
+        "advance": 510,
+        "left": 20,
+        "right": 8
+      },
+      ":": {
+        "advance": 335,
+        "left": 57,
+        "right": 57
+      },
+      ";": {
+        "advance": 335,
+        "left": 17,
+        "right": 30
+      },
+      "<": {
+        "advance": 630,
+        "left": 65,
+        "right": 42
+      },
+      "=": {
+        "advance": 630,
+        "left": 59,
+        "right": 58
+      },
+      ">": {
+        "advance": 630,
+        "left": 65,
+        "right": 42
+      },
+      "?": {
+        "advance": 588,
+        "left": 41,
+        "right": 51
+      },
+      "@": {
+        "advance": 824,
+        "left": 79,
+        "right": 79
+      },
+      "[": {
+        "advance": 453,
+        "left": 79,
+        "right": 31
+      },
+      "\\": {
+        "advance": 510,
+        "left": 20,
+        "right": 8
+      },
+      "]": {
+        "advance": 453,
+        "left": 79,
+        "right": 31
+      },
+      "^": {
+        "advance": 628,
+        "left": 28,
+        "right": 13
+      },
+      "_": {
+        "advance": 632,
+        "left": 41,
+        "right": 40
+      },
+      "`": {
+        "advance": 551,
+        "left": 118,
+        "right": 138
+      },
+      "{": {
+        "advance": 490,
+        "left": 51,
+        "right": 30
+      },
+      "|": {
+        "advance": 380,
+        "left": 92,
+        "right": 93
+      },
+      "}": {
+        "advance": 490,
+        "left": 51,
+        "right": 30
+      },
+      "~": {
+        "advance": 630,
+        "left": 24,
+        "right": 6
+      },
+      "–": {
+        "advance": 632,
+        "left": 41,
+        "right": 40
+      },
+      "—": {
+        "advance": 1058,
+        "left": 41,
+        "right": 40
+      },
+      "‘": {
+        "advance": 335,
+        "left": 24,
+        "right": 22
+      },
+      "’": {
+        "advance": 335,
+        "left": 24,
+        "right": 22
+      },
+      "“": {
+        "advance": 579,
+        "left": 24,
+        "right": 23
+      },
+      "”": {
+        "advance": 579,
+        "left": 24,
+        "right": 23
+      },
+      "·": {
+        "advance": 335,
+        "left": 57,
+        "right": 57
+      },
+      "•": {
+        "advance": 421,
+        "left": 57,
+        "right": 56
+      }
+    }
   },
   "zeroMark": {
     "kind": "center-dot",

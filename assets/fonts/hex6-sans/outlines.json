@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "capHeight": 700,
   "xHeight": 500,
@@ -13,91 +13,76 @@
       "source": "supplementary-construction"
     },
     "!": {
-      "width": 123.151,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 33
     },
     "\"": {
-      "width": 293.634,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 34
     },
     "#": {
-      "width": 581.953,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 35
     },
     "$": {
-      "width": 457.951,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 36
     },
     "%": {
-      "width": 807.119,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 37
     },
     "&": {
-      "width": 569.046,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 38
     },
     "'": {
-      "width": 98.77,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 39
     },
     "(": {
-      "width": 243.792,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 40
     },
     ")": {
-      "width": 243.792,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 41
     },
     "*": {
-      "width": 430.893,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 42
     },
     "+": {
-      "width": 460.712,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 43
     },
     ",": {
-      "width": 176.021,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 44
     },
     "-": {
-      "width": 293.537,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 45
     },
     ".": {
-      "width": 123.151,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 46
     },
     "/": {
-      "width": 376.674,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 47
@@ -887,43 +872,36 @@
       "source": "geometric-refinement"
     },
     ":": {
-      "width": 123.151,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 58
     },
     ";": {
-      "width": 176.021,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 59
     },
     "<": {
-      "width": 461.261,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 60
     },
     "=": {
-      "width": 460.712,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 61
     },
     ">": {
-      "width": 461.261,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 62
     },
     "?": {
-      "width": 427.516,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 63
     },
     "@": {
-      "width": 640.061,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 64
@@ -2541,37 +2519,31 @@
       "source": "geometric-refinement"
     },
     "[": {
-      "width": 246.886,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 91
     },
     "\\": {
-      "width": 376.674,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 92
     },
     "]": {
-      "width": 246.886,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 93
     },
     "^": {
-      "width": 485.625,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 94
     },
     "_": {
-      "width": 507.246,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 95
     },
     "`": {
-      "width": 196.91,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 96
@@ -4273,25 +4245,21 @@
       "source": "geometric-refinement"
     },
     "{": {
-      "width": 323.306,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 123
     },
     "|": {
-      "width": 98.77,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 124
     },
     "}": {
-      "width": 323.306,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 125
     },
     "~": {
-      "width": 502.755,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 126
@@ -4302,49 +4270,41 @@
       "source": "supplementary-construction"
     },
     "–": {
-      "width": 507.246,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8211
     },
     "—": {
-      "width": 933.333,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8212
     },
     "‘": {
-      "width": 177.018,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8216
     },
     "’": {
-      "width": 177.018,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8217
     },
     "“": {
-      "width": 378.585,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8220
     },
     "”": {
-      "width": 378.585,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8221
     },
     "·": {
-      "width": 123.151,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 183
     },
     "•": {
-      "width": 213.873,
       "contours": [],
       "source": "ofl-oxanium-symbol",
       "referenceCodepoint": 8226
@@ -4355,66 +4315,6 @@
     " ": [
       35,
       35
-    ],
-    "!": [
-      75,
-      74
-    ],
-    "\"": [
-      67,
-      67
-    ],
-    "#": [
-      51,
-      51
-    ],
-    "$": [
-      64,
-      64
-    ],
-    "%": [
-      38,
-      38
-    ],
-    "&": [
-      67,
-      41
-    ],
-    "'": [
-      67,
-      67
-    ],
-    "(": [
-      69,
-      20
-    ],
-    ")": [
-      19,
-      69
-    ],
-    "*": [
-      42,
-      41
-    ],
-    "+": [
-      63,
-      63
-    ],
-    ",": [
-      27,
-      68
-    ],
-    "-": [
-      41,
-      40
-    ],
-    ".": [
-      75,
-      74
-    ],
-    "/": [
-      20,
-      20
     ],
     "0": [
       35,
@@ -4455,34 +4355,6 @@
     "9": [
       35,
       35
-    ],
-    ":": [
-      75,
-      74
-    ],
-    ";": [
-      27,
-      68
-    ],
-    "<": [
-      65,
-      59
-    ],
-    "=": [
-      63,
-      63
-    ],
-    ">": [
-      60,
-      65
-    ],
-    "?": [
-      41,
-      50
-    ],
-    "@": [
-      87,
-      89
     ],
     "A": [
       25,
@@ -4588,30 +4460,6 @@
       35,
       35
     ],
-    "[": [
-      87,
-      30
-    ],
-    "\\": [
-      20,
-      20
-    ],
-    "]": [
-      30,
-      88
-    ],
-    "^": [
-      37,
-      37
-    ],
-    "_": [
-      41,
-      40
-    ],
-    "`": [
-      131,
-      179
-    ],
     "a": [
       35,
       35
@@ -4716,57 +4564,9 @@
       35,
       35
     ],
-    "{": [
-      51,
-      31
-    ],
-    "|": [
-      98,
-      98
-    ],
-    "}": [
-      30,
-      51
-    ],
-    "~": [
-      42,
-      41
-    ],
     " ": [
       35,
       35
-    ],
-    "–": [
-      41,
-      40
-    ],
-    "—": [
-      41,
-      40
-    ],
-    "‘": [
-      52,
-      44
-    ],
-    "’": [
-      46,
-      50
-    ],
-    "“": [
-      52,
-      44
-    ],
-    "”": [
-      46,
-      50
-    ],
-    "·": [
-      75,
-      74
-    ],
-    "•": [
-      78,
-      78
     ]
   },
   "proportionCorrections": {
@@ -5133,15 +4933,39 @@
     "family": "Oxanium",
     "weights": {
       "Light": 300,
-      "Regular": 550,
-      "Medium": 600,
-      "Bold": 700,
+      "Regular": 700,
+      "Medium": 750,
+      "Bold": 800,
       "ExtraBold": 800
     },
     "capHeight": 700,
     "license": "assets/fonts/oxanium/OFL.txt",
     "scale": 1.0144927536231885,
-    "mode": "decomposed quadratic outlines, uniform scale, original optical spacing; paired glyphs mirrored after rounding"
+    "mode": "Native variable outlines with optical weight matching; curve-preserving expansion for open symbols; original margins and exact mirrored pairs.",
+    "embolden": {
+      "Light": 0,
+      "Regular": 8,
+      "Medium": 11,
+      "Bold": 13,
+      "ExtraBold": 22
+    },
+    "dense": {
+      "characters": "%&@#$*",
+      "weights": {
+        "Light": 300,
+        "Regular": 650,
+        "Medium": 700,
+        "Bold": 750,
+        "ExtraBold": 800
+      },
+      "embolden": {
+        "Light": 0,
+        "Regular": 0,
+        "Medium": 0,
+        "Bold": 0,
+        "ExtraBold": 0
+      }
+    }
   },
   "zeroMark": {
     "kind": "center-dot",

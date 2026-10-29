@@ -100,15 +100,23 @@ reference=manifest['symbolReference'];closing=dict((b,a) for a,b in manifest['sy
 pipe_widths=[]
 for entry in manifest['weights']:
     f=TTFont(OUT/f'Hex6Sans-{entry["style"]}.ttf')
-    ref=instantiateVariableFont(TTFont(ROOT/reference['font']),{'wght':reference['weights'][entry['style']]},inplace=True)
+    profiles=[reference,reference['dense']]
+    refs={w:instantiateVariableFont(TTFont(ROOT/reference['font']),{'wght':w},inplace=True) for w in {p['weights'][entry['style']] for p in profiles}}
     for c in symbols:
         g=f['glyf'][f.getBestCmap()[ord(c)]]
         assert g.numberOfContours>0 and any(flag&1 for flag in g.flags)
+        profile=reference['dense'] if c in reference['dense']['characters'] else reference
+        expansion=profile['embolden'][entry['style']]
+        ref=refs[profile['weights'][entry['style']]]
         rc=closing.get(c,c);name=ref.getBestCmap()[ord(rc)];rg=ref['glyf'][name]
-        expected_advance=round(ref['hmtx'][name][0]*reference['scale'])
+        expected_advance=round(ref['hmtx'][name][0]*reference['scale']+2*expansion)
         assert f['hmtx'][f.getBestCmap()[ord(c)]][0]==expected_advance,(entry['style'],c,'reference spacing')
         if not rg.isComposite():
-            assert abs((g.xMax-g.xMin)-(rg.xMax-rg.xMin)*reference['scale'])<=2,(entry['style'],c,'reference width')
+            base_width=(rg.xMax-rg.xMin)*reference['scale']
+            actual=g.xMax-g.xMin
+            if not expansion:assert abs(actual-base_width)<=2,(entry['style'],c,'reference width')
+            else:assert base_width+expansion-2<=actual<=base_width+5*expansion+3,(entry['style'],c,'optical expansion')
+            assert g.numberOfContours==rg.numberOfContours,(entry['style'],c,'closed counter or joined marks')
     for a,b in manifest['symbolMirrorPairs']:
         left=f['glyf'][f.getBestCmap()[ord(a)]];right=f['glyf'][f.getBestCmap()[ord(b)]]
         start=0;points=[];flags=[]
@@ -118,6 +126,8 @@ for entry in manifest['weights']:
         assert points==list(right.coordinates) and flags==list(right.flags),(entry['style'],a+b,'mirror curve')
         assert f['hmtx'][f.getBestCmap()[ord(a)]]==f['hmtx'][f.getBestCmap()[ord(b)]],(a,b,'paired metrics')
     pipe=f['glyf'][f.getBestCmap()[ord('|')]];pipe_widths.append(pipe.xMax-pipe.xMin)
+    h=ink('H');left=h.bounds[0];stem=h.intersection(LineString([(left-5,550),(left+300,550)])).length
+    assert .87<=(pipe.xMax-pipe.xMin)/stem<=.93,(entry['style'],'symbol/letter weight mismatch',pipe.xMax-pipe.xMin,stem)
     zero=f['glyf'][f.getBestCmap()[ord('0')]];letter=f['glyf'][f.getBestCmap()[ord('O')]]
     assert zero.numberOfContours==3 and letter.numberOfContours==2,(entry['style'],'zero mark')
     start=0;areas=[]
@@ -127,4 +137,4 @@ for entry in manifest['weights']:
     assert dot.bounds[2]-dot.bounds[0]==dot.bounds[3]-dot.bounds[1]==expected
     assert abs(dot.centroid.y-350)<=1
 assert pipe_widths==sorted(set(pipe_widths))
-print('All 200 symbols match reference advances/widths, mirror curves correctly and grow by weight; dotted 0 remains distinct from O.')
+print('All 200 symbols retain reference topology and mirror curves; open-symbol stems track letter weight; dotted 0 remains distinct from O.')

@@ -6,6 +6,8 @@ other weights are optical outline expansions/contractions of that same master.
 from pathlib import Path
 import json
 import math
+import pathops
+from fontTools.pens.cu2quPen import Cu2QuPen
 from array import array
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -98,23 +100,34 @@ characters=source['glyphs']
 names={c:f'uni{ord(c):04X}' for c in characters}
 pairs={'HA':-75,'AV':-35,'AW':-25,'AY':-30,'AT':-35,'FA':-30,'LT':-40,'PA':-30,'Ta':-35,'Te':-35,'To':-35,'Tr':-25,'VA':-35,'Va':-40,'Vo':-40,'WA':-35,'Wa':-25,'YA':-35,'Ya':-190,'Ye':-190,'Yo':-210,'Yu':-160,'Yi':-20,'Yn':-150,'Yr':-160,'Yw':-145,'Ex':-15,'pl':-10,'lo':-10,'or':-10,'re':-10,'Cr':-15,'Co':-10,'Bu':-10,'Ne':-15,'xt':-10,'Th':-15,'YO':-35,'YU':-25,'MY':-20,'AM':-15,'MA':-10}
 base_geometry={c:weighted(geometry(g['contours']),source.get('opticalOffsets',{}).get(c,0))[0] for c,g in characters.items()}
-files=[]
+files=[];symbol_metrics={}
 for style,weight,delta in WEIGHTS:
     fb=FontBuilder(1000,isTTF=True)
     fb.setupGlyphOrder(['.notdef']+[names[c] for c in characters])
     fb.setupCharacterMap({ord(c):names[c] for c in characters})
     outlines={};metrics={}
     reference=source.get('symbolReference')
-    reference_font=instantiateVariableFont(TTFont(ROOT/reference['font']),{'wght':reference['weights'][style]},inplace=True) if reference else None
+    selected_weights={reference['weights'][style],reference.get('dense',reference)['weights'][style]} if reference else set()
+    reference_fonts={w:instantiateVariableFont(TTFont(ROOT/reference['font']),{'wght':w},inplace=True) for w in selected_weights}
     for char,definition in characters.items():
         pen=TTGlyphPen(None)
-        if reference_font and definition['source']=='ofl-oxanium-symbol':
+        if reference and definition['source']=='ofl-oxanium-symbol':
+            profile=reference.get('dense',reference) if char in reference.get('dense',{}).get('characters','') else reference
+            reference_font=reference_fonts[profile['weights'][style]]
+            expansion=profile.get('embolden',{}).get(style,0)
             glyphset=reference_font.getGlyphSet();refname=reference_font.getBestCmap()[ord(char)]
             recording=DecomposingRecordingPen(glyphset);glyphset[refname].draw(recording)
-            factor=reference['scale'];recording.replay(TransformPen(pen,(factor,0,0,factor,0,0)))
+            factor=reference['scale']
+            if expansion:
+                original=pathops.Path();recording.replay(TransformPen(original.getPen(),(factor,0,0,factor,0,0)))
+                stroke=pathops.Path(original);stroke.stroke(expansion*2,pathops.LineCap.BUTT_CAP,pathops.LineJoin.MITER_JOIN,2)
+                expanded=pathops.op(original,stroke,pathops.PathOp.UNION)
+                expanded.convertConicsToQuads(.1)
+                expanded.draw(Cu2QuPen(pen,max_err=.5))
+            else:recording.replay(TransformPen(pen,(factor,0,0,factor,0,0)))
             glyph=pen.glyph();glyph.recalcBounds(None)
             lsb=round(reference_font['hmtx'][refname][1]*factor)
-            advance=round(reference_font['hmtx'][refname][0]*factor)
+            advance=round(reference_font['hmtx'][refname][0]*factor+2*expansion)
             glyph.coordinates.translate((lsb-glyph.xMin,0));glyph.recalcBounds(None)
         else:
             shape,effective_delta=weighted(base_geometry[char],delta)
@@ -143,6 +156,7 @@ for style,weight,delta in WEIGHTS:
             coords.extend([(original.xMin+original.xMax-x,y) for x,y in reversed(original.coordinates[start:end+1])]);mirror_flags.extend(reversed(original.flags[start:end+1]));start=end+1
         mirrored.coordinates=GlyphCoordinates(coords);mirrored.flags=array("B",mirror_flags);mirrored.recalcBounds(None)
         outlines[names[closing]]=mirrored;metrics[names[closing]]=metrics[names[opening]]
+    symbol_metrics[style]={c:{'advance':metrics[names[c]][0],'left':metrics[names[c]][1],'right':metrics[names[c]][0]-outlines[names[c]].xMax} for c,g in characters.items() if g['source']=='ofl-oxanium-symbol'}
     pen=TTGlyphPen(None)
     append_ring(pen,[(0,0),(600,0),(600,700),(0,700),(0,0)],35)
     append_ring(pen,[(80,80),(520,80),(520,620),(80,620),(80,80)],35,True)
@@ -150,7 +164,7 @@ for style,weight,delta in WEIGHTS:
     fb.setupGlyf(outlines)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950,descent=-300,lineGap=0)
-    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.1.6','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.106','copyright':'Hex6 personal visual system; symbols adapted from Oxanium. Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium). SIL Open Font License 1.1.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
+    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.1.7','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.107','copyright':'Hex6 personal visual system; symbols adapted from Oxanium. Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium). SIL Open Font License 1.1.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
     fb.font['name'].setName('SIL Open Font License 1.1; see bundled OFL-Oxanium.txt.',13,3,1,0x409)
     fb.font['name'].setName('https://openfontlicense.org/',14,3,1,0x409)
     fb.font['name'].setName('Hex6 Sans',16,3,1,0x409)
@@ -168,5 +182,5 @@ for style,weight,delta in WEIGHTS:
     check=TTFont(ttf)
     assert all(c in check.getBestCmap() for c in range(32,127))
     print(f'{style}: {len(characters)} characters → {ttf.name}')
-manifest={'family':'Hex6 Sans','version':'1.1.6','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
+manifest={'family':'Hex6 Sans','version':'1.1.7','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'symbolMetrics':symbol_metrics,'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
 (OUT/'specimen.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

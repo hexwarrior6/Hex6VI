@@ -1,6 +1,6 @@
 # Typography sources
 
-## Hex6 Sans 1.1.6
+## Hex6 Sans 1.1.7
 
 The accepted Latin letter and numeral direction comes from `assets/reference/hex6-sans-sketch.png`. The family covers 104 characters in five weights, with TTF/WOFF2 files, an archive and actual-font SVG proofs.
 
@@ -31,8 +31,10 @@ Normal rebuilds run `build-display-font.py`, `build-application-assets.py`, `bui
 
 [Official project](https://sev.dev/fonts/oxanium/) · [Source repository](https://github.com/sevmeyer/oxanium)
 
-The unmodified SemiBold TTF is retained as a live comparison; the unmodified variable TTF supplies symbols. Source URLs and hashes are in `sources.json`. Hex6 Light/Regular/Medium/Bold/ExtraBold use Oxanium symbol instances at 300/550/600/700/800, respectively. These are optical matches, not identical numerical CSS weight labels across families.
+The unmodified SemiBold TTF is retained as a live comparison; the unmodified variable TTF supplies symbols. Source URLs and hashes are in `sources.json`. Hex6 Light/Regular/Medium/Bold/ExtraBold use Oxanium symbol instances at 300/700/750/800/800 for open symbols, with curve-preserving expansion of 0/8/11/13/22 units. Dense symbols (% & @ # $ *) use 300/650/700/750/800 without expansion to keep counters open. These profiles match Hex6 optical weight rather than sharing numerical CSS labels.
 
 ## Archived reference
 
 JetBrains Mono Regular and its original OFL remain in `jetbrains-mono/` as an archived comparison. The Hex6 monospaced experiment is recoverable in Git history and is not the active font.
+
+`symbol-weight-proof.svg` compares symbols and letters in real phrases across all weights. The build-only `skia-pathops` dependency preserves curved outline geometry during optical expansion. Normal reading still requires only Node.js. Intentional master regeneration ends with `calibrate-font-symbol-weight.py`.
