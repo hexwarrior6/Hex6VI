@@ -72,9 +72,12 @@ yp+=text('Your Next / Yellow / Young / Yoga',55,910,60)
 yp+=text('Year / Yard / Yesterday / Yummy / Yvonne',55,1000,53)
 yp+=text('YA YE YO YU YV YY / Y0 Y1 Y9 / Y! Y? Y( Y)',55,1090,40)
 save('y-spacing-proof.svg',1800,1160,yp,'Y with all 26 lowercase letters and common words')
+jp=label('HEX6 SANS / REGULAR / J SPACING',55,55)
+for y,line,size in [(165,'ij ji / ii jj / il li',100),(285,'aj ja / nj jn / rj jr / gj jj',78),(405,'Projects / Enjoy / Adjust / Object',62),(515,'Major / Hajj / fjord / bijou / ijji / jijiji',55)]:jp+=text(line,55,y,size)
+save('j-spacing-proof.svg',1800,610,jp,'j spacing in repeated pairs and actual words')
 with zipfile.ZipFile(OUT/'Hex6Sans-Regular.zip','w',zipfile.ZIP_DEFLATED) as archive:
     def add(name,data):
         entry=zipfile.ZipInfo(name);entry.compress_type=zipfile.ZIP_DEFLATED;entry.external_attr=0o644<<16;archive.writestr(entry,data)
-    for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg','proportion-audit.json','proportion-proof.svg','rhythm-proof.svg','symbols-proof.svg','y-spacing-proof.svg','OFL-Oxanium.txt']:add(name,(OUT/name).read_bytes())
+    for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg','proportion-audit.json','proportion-proof.svg','rhythm-proof.svg','symbols-proof.svg','y-spacing-proof.svg','j-spacing-proof.svg','letter-pairs.html','pair-spacing-audit.csv','OFL-Oxanium.txt']:add(name,(OUT/name).read_bytes())
     add('README.txt',b'Hex6 Sans Regular - the sole approved weight.\nTTF for installation; WOFF2 for web use. 104 mapped characters. Symbols adapted from Oxanium under SIL OFL 1.1; see OFL-Oxanium.txt. Zero has a central dot.\n')
 print('Built Regular-only specimens and font package.')

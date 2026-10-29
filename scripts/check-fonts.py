@@ -146,3 +146,17 @@ for entry in manifest['weights']:
     assert (zero.xMax-zero.xMin)<.95*(letter.xMax-letter.xMin)
 assert pipe_widths==sorted(set(pipe_widths))
 print('All 40 symbols retain reference topology and mirror curves; symbol stems track Regular letter weight; dotted 0 remains distinct from O.')
+
+# Full alphabet Cartesian-product regression, including repeated letters.
+import csv
+with (OUT/'pair-spacing-audit.csv').open() as file:rows=list(csv.DictReader(file))
+assert len(rows)==52*52 and len({r['pair'] for r in rows})==52*52
+assert all(float(r['inkClearance'])>10 for r in rows)
+lookup={r['pair']:r for r in rows}
+assert 85<=float(lookup['ij']['bodyGapMean'])<=100
+assert 80<=float(lookup['ji']['bodyGapMean'])<=95
+for pair in ['gj','jj','qj','yj','Qj']:assert float(lookup[pair]['inkClearance'])>=50
+for char in string.ascii_lowercase:
+    pair='Y'+char
+    assert manifest['kerningPairs'][pair]==manifest['pairSpacingReview']['previousPairs'].get(pair,0)
+print('All 2,704 letter pairs measured without collisions; ij/ji rhythm and descender-hook exceptions verified; Y corrections retained.')

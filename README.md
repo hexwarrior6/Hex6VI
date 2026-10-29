@@ -45,7 +45,7 @@ The name, visual direction and palette values follow the supplied reference. Col
 
 Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
 
-**Hex6 Sans 1.1.9** retains the accepted proportional Latin letter design, with a dotted zero to distinguish it from O. All 40 symbols adapt mature Oxanium outlines, preserving genuine curves, native weight interpolation and optical spacing. Original Oxanium binaries, OFL notices and attribution remain bundled. The typeface has one approved weight, Regular, with 104 characters in TTF/WOFF2, a Regular-only ZIP and actual-font proofs; the reader offers a complete symbol row and an Oxanium comparison. The accepted SVG wordmark remains independent. See [font sources](assets/fonts/README.md).
+**Hex6 Sans 1.2.0** retains the accepted proportional Latin letter design, with a dotted zero to distinguish it from O. All 40 symbols adapt mature Oxanium outlines, preserving genuine curves, native weight interpolation and optical spacing. Original Oxanium binaries, OFL notices and attribution remain bundled. The typeface has one approved weight, Regular, with 104 characters in TTF/WOFF2, a Regular-only ZIP and actual-font proofs; the reader offers a complete symbol row and an Oxanium comparison. The accepted SVG wordmark remains independent. See [font sources](assets/fonts/README.md).
 
 ## Rebuild the original font and application SVGs
 
@@ -58,6 +58,7 @@ npm run assets:wordmark
 .venv-fonts/bin/python scripts/build-display-font.py
 .venv-fonts/bin/python scripts/build-application-assets.py
 .venv-fonts/bin/python scripts/build-font-audit.py
+.venv-fonts/bin/python scripts/build-letter-spacing-proof.py
 .venv-fonts/bin/python scripts/build-font-specimen.py
 .venv-fonts/bin/python scripts/check-fonts.py
 ```
@@ -73,3 +74,5 @@ This project stays local. No hosting, publication or external upload is part of 
 `symbols-proof.svg` includes the complete symbol row and 0/O comparisons in Regular. Symbol weight is optically calibrated to the letters, with separate profiles for open and dense symbols. The build uses pinned Python dependencies; the web reader requires only Node.js.
 
 `y-spacing-proof.svg` reviews Y with all 26 lowercase letters and common words. Pair corrections are stored in the editable master; the Regular glyph outlines remain unchanged.
+
+The complete 52 × 52 letter-pair audit is available in `letter-pairs.html` and `pair-spacing-audit.csv`. It includes native-font matrices, j-focused examples and before/after spacing measurements.
