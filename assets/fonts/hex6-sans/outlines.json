@@ -4932,54 +4932,37 @@
     "font": "assets/fonts/oxanium/Oxanium-Variable.ttf",
     "family": "Oxanium",
     "weights": {
-      "Light": 300,
-      "Regular": 700,
-      "Medium": 750,
-      "Bold": 800,
-      "ExtraBold": 800
+      "Regular": 700
     },
     "capHeight": 700,
     "license": "assets/fonts/oxanium/OFL.txt",
     "scale": 1.0144927536231885,
     "mode": "Native variable outlines with optical weight matching; curve-preserving expansion for open symbols; original margins and exact mirrored pairs.",
     "embolden": {
-      "Light": 0,
-      "Regular": 8,
-      "Medium": 11,
-      "Bold": 13,
-      "ExtraBold": 22
+      "Regular": 8
     },
     "dense": {
       "characters": "%&@#$*",
       "weights": {
-        "Light": 300,
-        "Regular": 650,
-        "Medium": 700,
-        "Bold": 750,
-        "ExtraBold": 800
+        "Regular": 650
       },
       "embolden": {
-        "Light": 0,
-        "Regular": 0,
-        "Medium": 0,
-        "Bold": 0,
-        "ExtraBold": 0
+        "Regular": 0
       }
     }
   },
   "zeroMark": {
     "kind": "center-dot",
     "sizes": {
-      "Light": 50,
-      "Regular": 90,
-      "Medium": 96,
-      "Bold": 104,
-      "ExtraBold": 112
+      "Regular": 90
     }
   },
   "zeroWidthCorrection": {
     "before": 796.552,
     "after": 740,
     "method": "Translate the right edge and its counter together; preserve stems, chamfers and dot size."
-  }
+  },
+  "supportedWeights": [
+    400
+  ]
 }

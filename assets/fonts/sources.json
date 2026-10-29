@@ -24,14 +24,8 @@
     "version": "1.1.8",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
-    "traceSource": "scripts/trace-font-sketch.py",
     "buildSource": "scripts/build-display-font.py",
-    "status": "sketch-based-typeface-prototype",
-    "proportionSource": "scripts/refine-font-proportions.py",
-    "rhythmSource": "scripts/refine-font-rhythm.py",
-    "capitalSource": "scripts/refine-font-capitals.py",
-    "symbolSource": "scripts/prepare-font-reference-symbols.py",
-    "symbolWeightSource": "scripts/calibrate-font-symbol-weight.py"
+    "status": "approved-regular-only"
   },
   "jetbrainsMono": {
     "official": "https://github.com/JetBrains/JetBrainsMono",

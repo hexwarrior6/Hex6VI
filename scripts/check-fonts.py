@@ -9,6 +9,9 @@ from fontTools.ttLib import TTFont
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/fonts/hex6-sans'
 manifest=json.loads((OUT/'specimen.json').read_text())
+assert [(w['style'],w['weight']) for w in manifest['weights']]==[('Regular',400)]
+assert {p.name for p in OUT.glob('Hex6Sans-*.ttf')}=={'Hex6Sans-Regular.ttf'}
+assert {p.name for p in OUT.glob('Hex6Sans-*.woff2')}=={'Hex6Sans-Regular.woff2'}
 shapes=set()
 for entry in manifest['weights']:
     style,weight=entry['style'],entry['weight']
@@ -40,12 +43,12 @@ for entry in manifest['weights']:
     assert len(set(a for a,l in ttf['hmtx'].metrics.values()))>20
     shapes.add(bytes(ttf['glyf'][cmap[ord('H')]].compile(ttf['glyf'])))
     print(f'{style}: 104 characters; metadata, TTF/WOFF2 coverage and outline bounds valid')
-assert len(shapes)==5
-with zipfile.ZipFile(OUT/'Hex6Sans-family.zip') as archive:
+assert len(shapes)==1
+with zipfile.ZipFile(OUT/'Hex6Sans-Regular.zip') as archive:
     assert archive.testzip() is None
     for name in manifest['files']:
         assert archive.read(name)==(OUT/name).read_bytes()
-print('Five distinct weights and complete ZIP verified.')
+print('Regular-only font and complete ZIP verified.')
 
 # Sample compiled vertical stems, away from crossbars and terminal cuts.
 from shapely.geometry import Polygon,LineString
@@ -89,7 +92,7 @@ for entry in manifest['weights']:
     for pair in ['HA','Yo','Ya','Ye','Yu','Yi','Yn','Yr','Yw']:
         left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'][pair]
         assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
-print('HA and Y/lowercase ink separation verified in all five weights, including the i dot.')
+print('HA and Y/lowercase ink separation verified in Regular, including the i dot.')
 
 # Mature symbol outlines retain quadratic curves and native spacing. Compare
 # the compiled geometry/metrics against the source at the chosen weight.
@@ -139,4 +142,4 @@ for entry in manifest['weights']:
     assert abs(dot.centroid.x-(zero.xMin+zero.xMax)/2)<=1
     assert (zero.xMax-zero.xMin)<.95*(letter.xMax-letter.xMin)
 assert pipe_widths==sorted(set(pipe_widths))
-print('All 200 symbols retain reference topology and mirror curves; open-symbol stems track letter weight; dotted 0 remains distinct from O.')
+print('All 40 symbols retain reference topology and mirror curves; symbol stems track Regular letter weight; dotted 0 remains distinct from O.')

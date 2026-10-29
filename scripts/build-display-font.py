@@ -1,7 +1,7 @@
 """Compile Hex6 Sans from normalized contours traced from the user's sketch.
 
 The fixed brand wordmark remains independent. Regular follows the glyph sheet;
-other weights are optical outline expansions/contractions of that same master.
+Regular is the sole supported style.
 """
 from pathlib import Path
 import json
@@ -24,7 +24,7 @@ from fontTools.ttLib import TTFont
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/fonts/hex6-sans'
 source=json.loads((OUT/'outlines.json').read_text())
-WEIGHTS=[('Light',300,-45),('Regular',400,0),('Medium',500,10),('Bold',700,20),('ExtraBold',800,30)]
+WEIGHTS=[('Regular',400,0)]
 
 
 def signed_area(points):
@@ -182,5 +182,5 @@ for style,weight,delta in WEIGHTS:
     check=TTFont(ttf)
     assert all(c in check.getBestCmap() for c in range(32,127))
     print(f'{style}: {len(characters)} characters → {ttf.name}')
-manifest={'family':'Hex6 Sans','version':'1.1.8','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'symbolMetrics':symbol_metrics,'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
+manifest={'family':'Hex6 Sans','version':'1.1.8','status':'approved-regular-only','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'symbolMetrics':symbol_metrics,'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Regular is the only supported weight; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
 (OUT/'specimen.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

@@ -32,18 +32,14 @@
     "latin": {
       "family": "Hex6 Sans",
       "version": "1.1.8",
-      "status": "sketch-based-typeface-prototype",
+      "status": "approved-regular-only",
       "reference": "assets/reference/hex6-sans-sketch.png",
       "ttf": "assets/fonts/hex6-sans/Hex6Sans-Regular.ttf",
       "woff2": "assets/fonts/hex6-sans/Hex6Sans-Regular.woff2",
       "weights": [
-        300,
-        400,
-        500,
-        700,
-        800
+        400
       ],
-      "coverage": "104 mapped characters; 86 glyphs traced from the supplied sketch, 18 supplementary characters",
+      "coverage": "104 mapped characters, including printable Basic Latin",
       "usage": "Display titles and short captions. Use the separate fixed SVG for the Hex6 wordmark.",
       "fallback": "Arial, sans-serif"
     },
