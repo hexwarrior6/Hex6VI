@@ -1,0 +1,12 @@
+{
+  "id": "photography-signature",
+  "version": "0.1.0",
+  "status": "proposed",
+  "label": "Hex6 / EXPLORER",
+  "position": "bottom-right",
+  "sizePercent": 3,
+  "opacityPercent": 85,
+  "marginPercent": 5,
+  "colorToken": "paper",
+  "notes": "Size and margin are relative to the image short edge. Preview and PNG export share the same Canvas renderer."
+}

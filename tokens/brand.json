@@ -1,0 +1,18 @@
+{
+  "name": "Hex6",
+  "version": "0.1.0",
+  "source": "assets/reference/hex6-visual-direction.png",
+  "tagline": { "zh": "探索更多，创造更好的自己。", "en": "Explore more. Build a better me." },
+  "colors": {
+    "ink": { "value": "#080B0C", "name": "探索黑", "en": "Explorer Black" },
+    "paper": { "value": "#F7F5EF", "name": "暖纸白", "en": "Warm Paper" },
+    "orange": { "value": "#FF6A2B", "name": "探索橙", "en": "Explorer Orange" },
+    "slate": { "value": "#3A4652", "name": "山岩灰", "en": "Mountain Slate" }
+  },
+  "typography": {
+    "latin": { "candidates": ["Inter", "Manrope"], "status": "reference-candidates-not-bundled", "fallback": "Arial, sans-serif" },
+    "chinese": { "candidates": ["Source Han Sans SC", "HarmonyOS Sans SC"], "status": "reference-candidates-not-bundled", "fallback": "PingFang SC, Microsoft YaHei, sans-serif" }
+  },
+  "motion": { "status": "proposed", "enterMs": 640, "staggerMs": 100, "offsetPx": 24, "easing": [0.22, 1, 0.36, 1] },
+  "marks": { "status": "provisional-reconstruction", "wordmark": "assets/marks/wordmark-draft.svg", "signature": "assets/marks/signature-draft.svg" }
+}
