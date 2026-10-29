@@ -2,6 +2,12 @@
 
 A personal visual identity and reusable asset library, presented as an interactive A4 manual. It brings together the Hex6 wordmark, color palette, typography, motion and photography signatures.
 
+## Use this VI with an AI assistant
+
+Start with [AGENTS.md](AGENTS.md), then read the shared brand configuration and font selection rules linked there. It explains which assets to reuse, how to adapt the system to different media, and how to verify the result. A title or directory name alone does not supply the full design context; the assistant needs access to the repository files.
+
+For work in another repository, explicitly point the assistant to this repository's `AGENTS.md`. Supply the content, target dimensions and output format for the new work. The reference repository does not need to become the output directory.
+
 ## Run locally
 
 Requires Node.js 20 or newer. No package installation or external service is needed.
