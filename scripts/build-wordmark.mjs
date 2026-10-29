@@ -7,9 +7,8 @@ const brand = JSON.parse(await readFile(new URL('../tokens/brand.json', import.m
 const colors = Object.fromEntries(Object.entries(brand.colors).map(([key, color]) => [key, color.value]));
 
 // Balance upper/lower optical gaps without forcing parallel edges.
-// Retain the short 35-unit chamfer; halve the balanced optical gap
-// by translating the unchanged 6 another 15.25 source units left.
-const sixOffsetX = -23.25;
+// Preserve the short 35-unit chamfer and natural diagonal angles.
+const sixOffsetX = -18.172;
 const shapes = {
   h: 'M46 106L115 56V177L230 142V110L295 43V269Q290 278 275 287L249 299H230V194L116 227V255L46 299Z',
   e: 'M384 128H448C490 128 514 151 514 190C514 217 495 235 466 235H369C373 249 381 256 398 256H510L474 299H384C335 299 306 268 306 217V210C306 160 336 128 384 128ZM368 194H456C456 181 452 174 443 174H386C375 174 370 181 368 194Z',
