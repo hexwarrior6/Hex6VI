@@ -1,12 +1,16 @@
 {
   "id": "photography-signature",
-  "version": "0.1.0",
-  "status": "proposed",
-  "label": "Hex6 / EXPLORER",
+  "version": "0.2.0",
+  "status": "proposed-application-of-approved-wordmark",
+  "style": "lockup",
+  "label": "EXPLORE MORE.",
   "position": "bottom-right",
-  "sizePercent": 3,
+  "sizePercent": 22,
   "opacityPercent": 85,
   "marginPercent": 5,
-  "colorToken": "paper",
-  "notes": "Size and margin are relative to the image short edge. Preview and PNG export share the same Canvas renderer."
+  "colorToken": "brand",
+  "fontFamily": "Hex6 Explorer Display",
+  "wordmarkSource": "tokens/brand.json#marks",
+  "notes": "Logo width and margin are relative to the image short edge. Shared SVG logo and original display font; preview, photo export and transparent export use one renderer.",
+  "chineseFontFamily": "Smiley Sans"
 }

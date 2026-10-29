@@ -1,0 +1,28 @@
+{
+  "smileySans": {
+    "version": "2.0.1",
+    "official": "https://github.com/atelier-anchor/smiley-sans",
+    "release": "https://github.com/atelier-anchor/smiley-sans/releases/tag/v2.0.1",
+    "license": "smiley-sans/OFL.txt",
+    "files": {
+      "SmileySans-Oblique.ttf": {
+        "sha256": "b447d7e781f08bc95c4c9f23ba71ed2b8ebb639aa7184485c71c4ca5afcd25c4"
+      },
+      "SmileySans-Oblique.woff2": {
+        "sha256": "731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2"
+      }
+    }
+  },
+  "dingTalk": {
+    "official": "https://page.dingtalk.com/wow/dingtalk/default/dingtalk/y-W5aF3_ZJwzulU0nceIl",
+    "status": "bundled-original-personal-use",
+    "ttf": "dingtalk/DingTalk-JinBuTi.ttf",
+    "notice": "dingtalk/Legal-Notice.pdf",
+    "sha256": "6f6a1e15f33d559ff3d0d7dcc8bd9ab25a6dbd8e9bcd29865daf7615a17ea284"
+  },
+  "hex6ExplorerDisplay": {
+    "version": "0.2.0",
+    "source": "scripts/build-display-font.py",
+    "status": "original-experimental-display-font"
+  }
+}

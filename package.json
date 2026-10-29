@@ -6,6 +6,7 @@
   "description": "Hex6 personal visual system, assets and interactive A4 specimen book",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node --check app.js && node --check scripts/serve.mjs"
+    "check": "node --check app.js && node --check scripts/serve.mjs && node --check scripts/build-wordmark.mjs && node --check typography.js && node --check watermark.js",
+    "assets:wordmark": "node scripts/build-wordmark.mjs"
   }
 }

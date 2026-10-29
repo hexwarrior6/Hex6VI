@@ -1,0 +1,12 @@
+{
+  "id": "article-cover",
+  "version": "0.1.0",
+  "status": "proposed",
+  "canvas": { "width": 1600, "height": 900 },
+  "wordmark": "tokens/brand.json#marks.wordmark",
+  "headingFont": "Hex6 Explorer Display",
+  "chineseHeadingCandidates": ["Smiley Sans", "DingTalk JinBuTi"],
+  "bodyFont": "system sans-serif",
+  "palette": "tokens/brand.json#colors",
+  "source": "scripts/build-application-assets.py"
+}

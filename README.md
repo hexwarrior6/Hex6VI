@@ -19,11 +19,11 @@ npm run check
 
 ## The specimen book
 
-- Eight chapters: cover, identity, color, typography, motion, photography, assets, and original reference.
+- Nine chapters: cover, identity, color, Chinese typography, original Latin display type, motion, photography, assets, and original reference.
 - Single-page and continuous reading; chapter links are addressable by URL hash.
-- A4 print layout. The print button prints all eight pages, including chapters hidden in single-page mode. Enable background graphics and disable browser headers/footers for the intended result.
+- A4 print layout. The print button prints all nine pages, including chapters hidden in single-page mode. Enable background graphics and disable browser headers/footers for the intended result.
 - Editable motion title and replay. Reduced-motion preferences are respected. This is a browser specimen, not a video renderer.
-- Local image upload, adjustable text signature, PNG export, and downloadable template parameters. Preview and export share one Canvas renderer. Export keeps the input aspect ratio and limits the long edge to 4096 px. It re-encodes pixels and does not preserve HDR or original metadata. Files are not uploaded or added to the library.
+- Local image upload, the approved SVG wordmark with an optional original-font caption, original-color and monochrome variants, photo PNG and transparent watermark PNG exports, and downloadable template parameters. Preview and export share one Canvas renderer. Export keeps the input aspect ratio and limits the long edge to 4096 px. It re-encodes pixels and does not preserve HDR or original metadata. Files are not uploaded or added to the library.
 
 ## Sources and reuse
 
@@ -32,17 +32,35 @@ npm run check
 | `tokens/brand.json` | Shared palette, font candidates, proposed motion parameters and asset paths |
 | `templates/watermark.json` | Default photography signature recipe |
 | `assets/marks/` | Provisional SVG reconstructions, pending original vectors |
+| `assets/fonts/` | Original Latin font, licensed Smiley Sans, sources and notices |
+| `assets/lockups/`, `assets/templates/` | Font-independent SVG watermark, article and video chapter applications |
 | `assets/reference/` | Unmodified user-supplied visual direction |
-| `index.html`, `app.js`, `styles.css` | Buildless interactive specimen book |
+| `index.html`, `app.js`, `typography.js`, `watermark.js`, `styles.css` | Buildless interactive specimen book |
 
 The web reader and photography renderer consume the same JSON palette. Motion specimens consume the shared timing, offset, stagger and easing values. Keep reusable files independently accessible so future video, blog and photography tools can use the system without depending on this reader.
 
 ## Asset status
 
-The name, visual direction and palette values follow the supplied reference. Color display names are descriptive additions. The wordmark is a **typeset approximation**, and the signature is a **geometric reconstruction**; neither should be treated as the approved vector master. Replace their files and update `tokens/brand.json` when original vectors are available.
+The name, visual direction and palette values follow the supplied reference. Color display names are descriptive additions. The wordmark is an **outline reconstruction of the large wordmark in the reference**, with no font dependency. It preserves the custom H, e, x and 6 silhouettes; it is a manual trace from a raster reference, not the original vector master. `wordmark.svg` is for dark backgrounds and `wordmark-dark.svg` is for light backgrounds. Rebuild both from the shared paths with `node scripts/build-wordmark.mjs`. The signature remains a **geometric reconstruction**. The wordmark outline has been accepted by the user; the signature remains provisional. All applications reuse the accepted SVG. Original master files can replace these sources later without re-typesetting the logo.
 
-Typography candidates follow the reference: Inter / Manrope, and Source Han Sans / HarmonyOS Sans. Font files are not bundled; the reader falls back to fonts available on the device. Do not treat this page as a final proof of those typefaces. Verify redistribution rights before adding any font files.
+Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
+
+**Hex6 Explorer Display** is an original, working Latin display-font prototype: 104 mapped characters (uppercase, lowercase, digits and punctuation), one weight and 20 initial kerning pairs. Downloadable TTF and WOFF2 are included. It is intended for titles and short captions; it is not a finished multilingual family. The accepted SVG wordmark remains a fixed composition independent of the font. Revision 0.2 gives H, e, x and 6 consistent display-text skeletons instead of importing the logo outlines.
+
+## Rebuild the original font and application SVGs
+
+Running the reader requires only Node.js. Rebuilding font sources additionally requires a small Python development environment:
+
+```sh
+python3 -m venv .venv-fonts
+.venv-fonts/bin/python -m pip install -r scripts/requirements-fonts.txt
+npm run assets:wordmark
+.venv-fonts/bin/python scripts/build-display-font.py
+.venv-fonts/bin/python scripts/build-application-assets.py
+```
+
+The application SVGs contain actual paths, with no font installation or external resources required. Templates and font sources remain editable. Original third-party fonts and their license notices remain together in the repository.
 
 A4 composition, typography scale, clear space, motion parameters and photography templates are first-version proposals. Avatars, illustrations, wallpapers and product mockups within the source image are references, not independently extracted assets.
 
-This project stays local. No hosting, publication, repository initialization or external upload is part of the initial setup.
+This project stays local. No hosting, publication or external upload is part of this workflow. The original first version remains tagged `v0.1.0` in local Git.
