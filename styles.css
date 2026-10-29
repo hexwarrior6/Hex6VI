@@ -120,3 +120,20 @@
  .nav-group.is-active .nav-group-toggle[aria-expanded="false"]{background:none;border-bottom-color:var(--orange)}
 }
 @media (prefers-reduced-motion:reduce){.nav-chevron{transition:none}}
+
+/* Keep navigation scrolling quiet and separate from the labels. */
+#chapter-nav{scrollbar-width:thin;scrollbar-color:#c8c2b6 transparent}
+#chapter-nav:hover,#chapter-nav:focus-within{scrollbar-color:#a9a18f transparent}
+#chapter-nav::-webkit-scrollbar{width:6px;height:4px}
+#chapter-nav::-webkit-scrollbar-track{background:transparent}
+#chapter-nav::-webkit-scrollbar-thumb{background:#c8c2b6;border-radius:8px}
+#chapter-nav::-webkit-scrollbar-thumb:hover{background:#a9a18f}
+#chapter-nav::-webkit-scrollbar-corner{background:transparent}
+@media screen and (min-width:761px){
+ #chapter-nav{padding:2px 14px 4px 0;scrollbar-gutter:stable}
+ #chapter-nav a{margin-inline:0}
+ #chapter-nav .nav-group-toggle{width:100%;margin-inline:0}
+}
+@media screen and (max-width:760px){
+ #chapter-nav{padding-bottom:10px;overflow-y:hidden}
+}
