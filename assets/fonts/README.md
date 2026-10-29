@@ -2,7 +2,7 @@
 
 ## Hex6 Sans Regular
 
-Regular is the sole approved weight. The installable TTF, web WOFF2 and `Hex6Sans-Regular.zip` contain the confirmed 1.1.8 design and 104 mapped characters. Letters retain the supplied sketch's proportional silhouettes, diagonal cuts and spacing; zero has a central dot. The wordmark remains a separate accepted SVG.
+Regular is the sole approved weight. The installable TTF, web WOFF2 and `Hex6Sans-Regular.zip` contain the confirmed 1.1.9 design and 104 mapped characters. Letters retain the supplied sketch's proportional silhouettes, diagonal cuts and spacing; zero has a central dot. The wordmark remains a separate accepted SVG.
 
 All 40 symbols adapt Oxanium outlines under SIL OFL 1.1. Original source binaries and OFL notices remain bundled. Font metadata and the Regular ZIP include the attribution and license. Open symbols use a 700-weight source instance with 8-unit optical expansion; dense symbols use a 650 instance without expansion. Curves, counters and paired-symbol symmetry are preserved.
 
@@ -30,3 +30,5 @@ The editable source is `hex6-sans/outlines.json`. Rebuild with `build-display-fo
 [Official project](https://sev.dev/fonts/oxanium/) · [Source repository](https://github.com/sevmeyer/oxanium)
 
 The unmodified variable TTF is required to generate the Regular symbols. The unmodified SemiBold TTF supplies the reader's reference-font comparison. Source URLs and hashes are in `sources.json`; the source license is `oxanium/OFL.txt`.
+
+`y-spacing-proof.svg` reviews Y with all 26 lowercase letters and common words. Pair corrections are stored in the editable master; the Regular glyph outlines remain unchanged.

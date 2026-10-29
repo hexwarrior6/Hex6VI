@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "capHeight": 700,
   "xHeight": 500,
@@ -4964,5 +4964,203 @@
   },
   "supportedWeights": [
     400
-  ]
+  ],
+  "kerningPairs": {
+    "HA": -75,
+    "AV": -35,
+    "AW": -25,
+    "AY": -30,
+    "AT": -35,
+    "FA": -30,
+    "LT": -40,
+    "PA": -30,
+    "Ta": -35,
+    "Te": -35,
+    "To": -35,
+    "Tr": -25,
+    "VA": -35,
+    "Va": -40,
+    "Vo": -40,
+    "WA": -35,
+    "Wa": -25,
+    "YA": -35,
+    "Ya": -110,
+    "Ye": -130,
+    "Yo": -130,
+    "Yu": -70,
+    "Yi": -20,
+    "Yn": -145,
+    "Yr": -65,
+    "Yw": -60,
+    "Ex": -15,
+    "pl": -10,
+    "lo": -10,
+    "or": -10,
+    "re": -10,
+    "Cr": -15,
+    "Co": -10,
+    "Bu": -10,
+    "Ne": -15,
+    "xt": -10,
+    "Th": -15,
+    "YO": -35,
+    "YU": -25,
+    "MY": -20,
+    "AM": -15,
+    "MA": -10,
+    "Yb": 0,
+    "Yc": -125,
+    "Yd": -135,
+    "Yf": -65,
+    "Yg": -135,
+    "Yh": 0,
+    "Yj": -70,
+    "Yk": 0,
+    "Yl": 0,
+    "Ym": -70,
+    "Yp": -70,
+    "Yq": -135,
+    "Ys": -130,
+    "Yt": -65,
+    "Yv": -60,
+    "Yx": -60,
+    "Yy": -60,
+    "Yz": -70
+  },
+  "kerningReview": {
+    "scope": "Y with all 26 lowercase letters",
+    "target": "Intermediate optical spacing; low-height forms target about 105-unit minimum ink clearance. Left ascenders and dots retain their independent spacing.",
+    "pairs": {
+      "Ya": {
+        "before": -190,
+        "after": -110,
+        "inkGap": 108.6
+      },
+      "Yb": {
+        "before": 0,
+        "after": 0,
+        "inkGap": 60.0
+      },
+      "Yc": {
+        "before": 0,
+        "after": -125,
+        "inkGap": 105.74
+      },
+      "Yd": {
+        "before": 0,
+        "after": -135,
+        "inkGap": 107.55
+      },
+      "Ye": {
+        "before": -190,
+        "after": -130,
+        "inkGap": 107.55
+      },
+      "Yf": {
+        "before": 0,
+        "after": -65,
+        "inkGap": 108.6
+      },
+      "Yg": {
+        "before": 0,
+        "after": -135,
+        "inkGap": 107.55
+      },
+      "Yh": {
+        "before": 0,
+        "after": 0,
+        "inkGap": 60.0
+      },
+      "Yi": {
+        "before": -20,
+        "after": -20,
+        "inkGap": 47.0
+      },
+      "Yj": {
+        "before": 0,
+        "after": -70,
+        "inkGap": 105.0
+      },
+      "Yk": {
+        "before": 0,
+        "after": 0,
+        "inkGap": 60.0
+      },
+      "Yl": {
+        "before": 0,
+        "after": 0,
+        "inkGap": 67.0
+      },
+      "Ym": {
+        "before": 0,
+        "after": -70,
+        "inkGap": 108.6
+      },
+      "Yn": {
+        "before": -150,
+        "after": -145,
+        "inkGap": 105.31
+      },
+      "Yo": {
+        "before": -210,
+        "after": -130,
+        "inkGap": 105.93
+      },
+      "Yp": {
+        "before": 0,
+        "after": -70,
+        "inkGap": 108.6
+      },
+      "Yq": {
+        "before": 0,
+        "after": -135,
+        "inkGap": 107.55
+      },
+      "Yr": {
+        "before": -160,
+        "after": -65,
+        "inkGap": 108.6
+      },
+      "Ys": {
+        "before": 0,
+        "after": -130,
+        "inkGap": 108.67
+      },
+      "Yt": {
+        "before": 0,
+        "after": -65,
+        "inkGap": 106.38
+      },
+      "Yu": {
+        "before": -160,
+        "after": -70,
+        "inkGap": 108.6
+      },
+      "Yv": {
+        "before": 0,
+        "after": -60,
+        "inkGap": 108.6
+      },
+      "Yw": {
+        "before": -145,
+        "after": -60,
+        "inkGap": 106.84
+      },
+      "Yx": {
+        "before": 0,
+        "after": -60,
+        "inkGap": 106.84
+      },
+      "Yy": {
+        "before": 0,
+        "after": -60,
+        "inkGap": 108.6
+      },
+      "Yz": {
+        "before": 0,
+        "after": -70,
+        "inkGap": 108.6
+      }
+    }
+  }
 }

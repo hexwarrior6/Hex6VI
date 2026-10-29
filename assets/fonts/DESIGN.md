@@ -1,10 +1,10 @@
 # Hex6 Sans Regular design rules
 
-Regular is the only supported Hex6 Sans weight. Its approved 1.1.8 outlines remain unchanged. Use it for identity headings, video titles, covers and short watermark captions. Long body text keeps a mature reading font. A CSS weight value of 400 identifies this face; it does not define the same apparent thickness across different families.
+Regular is the only supported Hex6 Sans weight. Its approved 1.1.9 outlines remain unchanged. Use it for identity headings, video titles, covers and short watermark captions. Long body text keeps a mature reading font. A CSS weight value of 400 identifies this face; it does not define the same apparent thickness across different families.
 
 ## Shape and spacing
 
-Preserve the wide proportional letter silhouettes, slanted terminals and individual spacing from the supplied sketch. Keep the fixed wordmark SVG independent. H–A has -75 units of kerning; Y–o has -210. These compensate for optical white space without changing the accepted letter skeletons. Regular H/U stems are about 157 units, n/u about 154. W/w/x use continuous parallel diagonal strokes.
+Preserve the wide proportional letter silhouettes, slanted terminals and individual spacing from the supplied sketch. Keep the fixed wordmark SVG independent. H–A has -75 units of kerning; Y–o has -130. These compensate for optical white space without changing the accepted letter skeletons. Regular H/U stems are about 157 units, n/u about 154. W/w/x use continuous parallel diagonal strokes.
 
 Zero's master is 740 units wide, with a centered 90-unit dot. Its right edge and counter move together, preserving stem thickness and chamfers. O stays unmarked.
 
@@ -29,3 +29,9 @@ The compiled font retains Oxanium attribution and SIL OFL metadata; its license 
 Only Regular TTF/WOFF2 files and a Regular ZIP are produced. Checks confirm coverage, bounds, kerning clearance, sampled stroke weight, dotted-zero placement, curved symbol topology, exact mirrored pairs and archive contents. Inspect the Regular SVG specimens at actual reading sizes as well as enlarged contours.
 
 Reference methods: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing), [stroke construction handbook](https://handbook.glyphsapp.com/strokes/) and [Oxanium project](https://sev.dev/fonts/oxanium/).
+
+## Y pair review
+
+Y with all 26 lowercase letters is explicitly recorded in the master kerning table. The six requested pairs Yy/Yv/Yc/Yu/Ye/Yo use -60/-60/-125/-70/-130/-130 units, respectively. The previously open pairs tighten and the previously tight pairs loosen, producing minimum ink clearances of about 105–109 units. This is a local project target, not a rule that every letter pair must have identical numerical spacing. Left ascenders and dots retain independently judged spacing.
+
+`y-spacing-proof.svg` includes all lowercase pairs, the exact requested test row, common words and uppercase/digit/punctuation controls. Automated tests check ink separation for 94 Y combinations, with a tighter consistency range for the six requested pairs. Glyph geometry and advance widths remain unchanged; only pair positioning changes.

@@ -63,9 +63,18 @@ symbolproof+=text(' '.join(symbols),55,165,64)
 symbolproof+=text('( )   [ ]   { }   < >   / \\   + =   ! ?   , ;',55,270,58)
 symbolproof+=text('0 O / Hello, world! (Hex6) [01] {x=1} 50% / $100 @home #6',55,365,38)
 save('symbols-proof.svg',2600,430,symbolproof,'All forty Regular symbols')
+yp=label('HEX6 SANS / REGULAR / Y SPACING',55,55)
+yp+=text('Yy Yv Yc || Yu Ye Yo',55,175,100)
+letters='abcdefghijklmnopqrstuvwxyz'
+for index,char in enumerate(letters):
+    yp+=text('Y'+char,55+(index%6)*285,315+(index//6)*110,68)
+yp+=text('Your Next / Yellow / Young / Yoga',55,910,60)
+yp+=text('Year / Yard / Yesterday / Yummy / Yvonne',55,1000,53)
+yp+=text('YA YE YO YU YV YY / Y0 Y1 Y9 / Y! Y? Y( Y)',55,1090,40)
+save('y-spacing-proof.svg',1800,1160,yp,'Y with all 26 lowercase letters and common words')
 with zipfile.ZipFile(OUT/'Hex6Sans-Regular.zip','w',zipfile.ZIP_DEFLATED) as archive:
     def add(name,data):
         entry=zipfile.ZipInfo(name);entry.compress_type=zipfile.ZIP_DEFLATED;entry.external_attr=0o644<<16;archive.writestr(entry,data)
-    for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg','proportion-audit.json','proportion-proof.svg','rhythm-proof.svg','symbols-proof.svg','OFL-Oxanium.txt']:add(name,(OUT/name).read_bytes())
+    for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg','proportion-audit.json','proportion-proof.svg','rhythm-proof.svg','symbols-proof.svg','y-spacing-proof.svg','OFL-Oxanium.txt']:add(name,(OUT/name).read_bytes())
     add('README.txt',b'Hex6 Sans Regular - the sole approved weight.\nTTF for installation; WOFF2 for web use. 104 mapped characters. Symbols adapted from Oxanium under SIL OFL 1.1; see OFL-Oxanium.txt. Zero has a central dot.\n')
 print('Built Regular-only specimens and font package.')

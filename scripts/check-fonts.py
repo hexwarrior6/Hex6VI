@@ -77,7 +77,8 @@ for char in 'wWx':
         extent=thickness/2+8
         measured=outline.intersection(LineString([(cx-nx*extent,cy-ny*extent),(cx+nx*extent,cy+ny*extent)])).length
         assert abs(measured-thickness)<3,(char,t,'uneven diagonal',measured,thickness)
-assert manifest['kerningPairs']['Yo']==-210
+assert manifest['kerningPairs']['Yo']==-130
+assert all('Y'+c in manifest['kerningPairs'] for c in string.ascii_lowercase)
 print('W/w/x diagonal thickness sampled at two positions; Yo spacing correction verified.')
 
 # Check actual ink separation, not just bounding-box or advance differences.
@@ -89,10 +90,12 @@ for entry in manifest['weights']:
         for end in glyph.endPtsOfContours:
             result=result.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
         return result
-    for pair in ['HA','Yo','Ya','Ye','Yu','Yi','Yn','Yr','Yw']:
-        left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'][pair]
-        assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
-print('HA and Y/lowercase ink separation verified in Regular, including the i dot.')
+    for pair in ['HA']+['Y'+c for c in string.ascii_letters+string.digits+string.punctuation]:
+        left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'].get(pair,0)
+        gap=ink(left).distance(translate(ink(right),xoff=advance))
+        assert gap>10,(entry['style'],pair,'ink collision')
+        if pair in ['Yy','Yv','Yc','Yu','Ye','Yo']:assert 100<=gap<=115,(pair,'inconsistent middle spacing',gap)
+print('HA and 94 Y combinations verified; six requested pairs have intermediate ink clearance.')
 
 # Mature symbol outlines retain quadratic curves and native spacing. Compare
 # the compiled geometry/metrics against the source at the chosen weight.
