@@ -49,7 +49,7 @@
 @font-face{font-family:"Hex6 Sans";src:url("assets/fonts/hex6-sans/Hex6Sans-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Hex6 Sans";src:url("assets/fonts/hex6-sans/Hex6Sans-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Hex6 Sans";src:url("assets/fonts/hex6-sans/Hex6Sans-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-:root{--font-display-cn:"Smiley Sans","PingFang SC",sans-serif;--font-display-en:"Hex6 Mono",monospace;--font-display-weight:400}
+:root{--font-display-cn:"Smiley Sans","PingFang SC",sans-serif;--font-display-en:"Hex6 Sans",sans-serif;--font-display-weight:400}
 .section-title h1,.cover-bottom h1,.motion-content h2,.reference-closing{font-family:var(--font-display-cn);font-weight:400;font-synthesis:none;letter-spacing:.01em}
 .cover-art .art-caption,.composition-ink b{font-family:var(--font-display-en);font-weight:400;font-synthesis:none;letter-spacing:0}
 .cover-tagline{font-family:var(--font-display-en);font-weight:400;letter-spacing:.04em;font-size:12px}
@@ -103,14 +103,3 @@
 .cover-art .art-caption,.composition-ink b,.cover-tagline,.motion-content p,.latin-poster h2,.latin-alphabet p,.latin-live-preview{font-weight:var(--font-display-weight)}
 .latin-controls{grid-template-columns:minmax(0,1fr) 180px 110px;gap:14px}
 @media screen and (max-width:760px){.latin-controls{grid-template-columns:1fr}.latin-poster h2{font-size:42px}.composition-ink b{font-size:30px}.motion-content p{font-size:5px}}
-
-@font-face{font-family:"Hex6 Mono";src:url("assets/fonts/hex6-mono/Hex6Mono-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:"Hex6 Mono";src:url("assets/fonts/hex6-mono/Hex6Mono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Hex6 Mono";src:url("assets/fonts/hex6-mono/Hex6Mono-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Hex6 Mono";src:url("assets/fonts/hex6-mono/Hex6Mono-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Hex6 Mono";src:url("assets/fonts/hex6-mono/Hex6Mono-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-.latin-code-proof{font:var(--font-display-weight) 17px/1.55 var(--font-display-en);font-synthesis:none;letter-spacing:0;font-kerning:none;margin:10px 0;white-space:pre;color:var(--ink)}
-.latin-alphabet p{letter-spacing:0}
-[data-latin-download][hidden]{display:none}
-@media print{.latin-poster{padding-top:32px;padding-bottom:20px}.latin-poster h2{font-size:59px}.latin-alphabet{margin-top:18px;gap:9px}.latin-live-preview{min-height:45px;padding:8px 0}.latin-code-proof{font-size:14px;line-height:1.3}}

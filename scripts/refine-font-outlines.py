@@ -57,7 +57,7 @@ w=W('T');put('T',[(0,0),(w,0),(w-45,145),(w/2+85,145),(w/2+85,630),(w/2-85,700),
 w=W('U');put('U',[(0,75),(180,0),(180,555),(w-180,555),(w-180,75),(w,0),(w,605),(w-95,700),(95,700),(0,605)])
 w=W('V');put('V',[(0,0),(195,0),(w/2,530),(w-195,0),(w,0),(w/2+120,700),(w/2-120,700)])
 w=W('W');put('W',[(0,0),(180,0),(.255*w,500),(.42*w,0),(.58*w,0),(.745*w,500),(w-180,0),(w,0),(.805*w,700),(.62*w,700),(.5*w,300),(.38*w,700),(.195*w,700)])
-w=W('X');put('X',[(0,0),(210,0),(w/2,245),(w-210,0),(w,0),(w/2+105,350),(w,700),(w-210,700),(w/2,455),(210,700),(0,700),(w/2-105,350)])
+w=W('X');put('X',[(0,0),(230,0),(w/2,225),(w-230,0),(w,0),(w/2+115,350),(w,700),(w-230,700),(w/2,475),(230,700),(0,700),(w/2-115,350)])
 w=W('Y');put('Y',[(0,0),(.24*w,0),(.50*w,270),(.76*w,0),(w,0),(.63*w,390),(.42*w,700),(.20*w,700),(.41*w,390)])
 w=W('Z');put('Z',[(0,0),(w,0),(w,145),(255,550),(w,550),(w-50,700),(0,700),(0,555),(w-255,150),(0,150)])
 
@@ -126,7 +126,7 @@ for char,definition in glyphs.items():
         cleaned.append(points)
     definition['contours']=cleaned
 
-master['version']='1.1.0'
+master['version']='1.1.1'
 master['refinement']='Straight-edged geometric reconstruction of all letters and digits. No raster stair steps, per-corner rounding, or decorative micro-notches. Source proportions and reference boxes retained.'
 PATH.write_text(json.dumps(master,ensure_ascii=False,indent=2)+'\n')
 print('Refined all 52 letters, 10 digits and primary punctuation into clean geometric contours.')

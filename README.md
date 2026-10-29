@@ -45,7 +45,7 @@ The name, visual direction and palette values follow the supplied reference. Col
 
 Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
 
-**Hex6 Sans 1.2** is a proportional geometric display face; **Hex6 Mono 0.1** tests the same direction in fixed-width cells. Both use coordinated stroke dimensions and five original masters, with 104 characters in TTF and WOFF2. The reader starts with the Mono trial and offers revised Sans, unmodified JetBrains Mono and Smiley Sans for comparison. Static application SVGs retain Sans. See [type design rules and references](assets/fonts/DESIGN.md). The approved SVG wordmark remains separate.
+**Hex6 Sans** replaces the former Explorer Display prototype and is reconstructed from the new user-supplied glyph sheet. It maps 104 characters, including 86 traced glyphs. Version 1.1.1 restores the expressive proportional sketch-based construction, with a local X/x arm correction. Regular is the refined base; Light, Medium, Bold and ExtraBold derive from it with optical corrections. Each weight is available as TTF and WOFF2, with a complete ZIP and actual-font SVG specimen. This remains a personal typeface prototype; the raster reference is not an original vector master. The approved SVG wordmark remains separate.
 
 ## Rebuild the original font and application SVGs
 
@@ -55,14 +55,13 @@ Running the reader requires only Node.js. Rebuilding font sources additionally r
 python3 -m venv .venv-fonts
 .venv-fonts/bin/python -m pip install -r scripts/requirements-fonts.txt
 npm run assets:wordmark
-.venv-fonts/bin/python scripts/design-font-masters.py
 .venv-fonts/bin/python scripts/build-display-font.py
 .venv-fonts/bin/python scripts/build-application-assets.py
 .venv-fonts/bin/python scripts/build-font-specimen.py
 .venv-fonts/bin/python scripts/check-fonts.py
 ```
 
-The shared design source is `assets/fonts/design-rules.json` plus `scripts/design-font-masters.py`; both family folders store all five generated outline masters. The historical trace/refine scripts are not part of the normal rebuild.
+The editable master is `assets/fonts/hex6-sans/outlines.json`. Run `scripts/trace-font-sketch.py` followed by `scripts/refine-font-outlines.py` only when intentionally regenerating that master from the supplied PNG.
 
 The application SVGs contain actual paths, with no font installation or external resources required. Templates and font sources remain editable. Original third-party fonts and their license notices remain together in the repository.
 
