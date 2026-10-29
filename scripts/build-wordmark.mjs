@@ -6,13 +6,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 const brand = JSON.parse(await readFile(new URL('../tokens/brand.json', import.meta.url), 'utf8'));
 const colors = Object.fromEntries(Object.entries(brand.colors).map(([key, color]) => [key, color.value]));
 
-// Keep the natural 6 outline; tighten only its optical spacing against x.
+// Balance upper/lower optical gaps without forcing parallel edges.
+// Retain the short 35-unit chamfer and the tightened horizontal placement.
 const sixOffsetX = -8;
 const shapes = {
   h: 'M46 106L115 56V177L230 142V110L295 43V269Q290 278 275 287L249 299H230V194L116 227V255L46 299Z',
   e: 'M384 128H448C490 128 514 151 514 190C514 217 495 235 466 235H369C373 249 381 256 398 256H510L474 299H384C335 299 306 268 306 217V210C306 160 336 128 384 128ZM368 194H456C456 181 452 174 443 174H386C375 174 370 181 368 194Z',
   x: 'M501 128H572L614 171L655 128H726L650 210L731 299H657L610 248L560 299H489L572 209Z',
-  six: 'M839.357 41H920L843 140H886C930 140 958 169 958 210V244C958 286 929 319 885 319H781.654L708 239V204ZM799 195L775 226V233L800 254H867C885 254 895 244 895 230V222C895 205 886 195 868 195Z',
+  six: 'M839.357 41H920L843 140H886C930 140 958 169 958 210V244C958 286 929 319 885 319H781.654L708 225.73V190.73ZM799 195L775 226V233L800 254H867C885 254 895 244 895 230V222C895 205 886 195 868 195Z',
 };
 
 function svg(foreground, variant, accent = colors.orange) {
