@@ -31,7 +31,7 @@ Reference methods: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing), 
 
 ## Y pair review
 
-Y with all 26 lowercase letters is explicitly recorded in the master kerning table. The six requested pairs Yy/Yv/Yc/Yu/Ye/Yo use -60/-60/-125/-70/-130/-130 units, respectively. The previously open pairs tighten and the previously tight pairs loosen, producing minimum ink clearances of about 105–109 units. This is a local project target, not a rule that every letter pair must have identical numerical spacing. Left ascenders and dots retain independently judged spacing.
+Y with all 26 lowercase letters is explicitly recorded in the master kerning table. The six requested pairs Yy/Yv/Yc/Yu/Ye/Yo use -60/-60/-125/-70/-130/-130 units, respectively. These pairs have minimum ink clearances of about 105–109 units. This is a local project target, not a rule that every letter pair must have identical numerical spacing. Left ascenders and dots retain independently judged spacing.
 
 Automated tests check ink separation for 94 Y combinations, with a tighter consistency range for the six requested pairs. Glyph geometry and advance widths remain unchanged; only pair positioning changes.
 
@@ -39,6 +39,6 @@ Automated tests check ink separation for 94 Y combinations, with a tighter consi
 
 All 52 × 52 uppercase/lowercase combinations, including repeats, are measured. The regression check computes minimum geometric ink clearance and average facing-edge gaps sampled in the 80–460-unit body band. Body-band averages expose the hidden space before j's upright stroke; they are descriptive measurements, not a target every pair must share.
 
-Most letter+j combinations move together by 100 units through pair kerning. Y+j retains its previously reviewed correction. Descending hooks in gj/jj/qj/yj/Qj limit tightening to preserve at least 50 units of ink clearance. ji/jl/jI receive 10 additional units to balance narrow-letter rhythm. The ij/ji body gaps are about 92/87 units, compared with 192/77 previously. No glyph contours or advance widths change.
+Most letter+j combinations move together by 100 units through pair kerning. Y+j retains its previously reviewed correction. Descending hooks in gj/jj/qj/yj/Qj limit tightening to preserve at least 50 units of ink clearance. ji/jl/jI receive 10 additional units to balance narrow-letter rhythm. The ij/ji body gaps are about 92/87 units. No glyph contours or advance widths change.
 
 Automated checks cover all 2,704 pairs, narrow-letter rhythm, descender clearances and preservation of the approved Y table. These measurements are computed directly from compiled outlines. Only the complete specimen is retained; separate development proofs and comparisons are not generated.

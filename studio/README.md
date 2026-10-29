@@ -12,6 +12,6 @@ npm run studio:check
 
 Open the Studio URL printed in the terminal, normally http://localhost:3000.
 
-Five compositions cover a cover still, opener, chapter, footage label and sign-off. Canonical components live in `../remotion/` and share `../motion/artwork.js` with the VI reader. Edit the shared files to keep both previews consistent. Runtime assets in `public/hex6/` are generated on launch and ignored by Git.
+Five compositions cover a cover still, main title, chapter, information label and sign-off. Each role supports footage, transparency and solid MG backgrounds; registrations explicitly use the example photo. Components imported without a background default to transparent. Canonical components live in `../remotion/` and share `../motion/artwork.js` with the VI reader. Change shared artwork there when maintaining the VI. Edit `src/Root.tsx` for this host’s example text, background and duration; `../remotion/Compositions.js` is a separate portable registration example. Neither file is a complete edited video. Runtime assets in `public/hex6/` are generated on launch and ignored by Git.
 
 See [motion rules](../docs/MOTION.md) and [component usage](../remotion/README.md). Export video explicitly when needed; previewing does not render a video file.

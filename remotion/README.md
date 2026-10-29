@@ -1,10 +1,10 @@
 # Hex6 motion components for Remotion
 
-Five reusable components share the same deterministic SVG frame renderer as the VI reader. This folder is an adapter for an **existing Remotion 4 project**, not a separate installed Studio project. The reader remains dependency-free HTML/CSS/JS.
+Five reusable components share the same deterministic SVG frame renderer as the VI reader. This folder is an adapter for an **existing Remotion 4 project**, while `../studio/` in the full VI checkout is the local preview host. The reader remains dependency-free HTML/CSS/JS.
 
 ## Preview in this repository
 
-Run `npm run studio` from the repository root, then open the URL printed by Remotion (normally http://localhost:3000). The installed project in `studio/` registers all five examples and automatically copies local runtime assets. Run `npm --prefix studio ci` to restore dependencies on another machine. The VI reader itself remains buildless.
+In the full VI checkout, run `npm run studio` from the repository root, then open the URL printed by Remotion (normally http://localhost:3000). The installed project in `studio/` registers all five examples and automatically copies local runtime assets. Run `npm --prefix studio ci` to restore dependencies on another machine. The VI reader itself remains buildless. The downloadable motion ZIP does not include `studio/`; serve its `index.html` for a browser preview or follow the integration steps below in an existing video project.
 
 ## Add to a video project
 
@@ -25,7 +25,7 @@ Run `npm run studio` from the repository root, then open the URL printed by Remo
 
    ```tsx
    import {Sequence} from 'remotion';
-   import {Hex6Label, Hex6Chapter} from './hex6/remotion/Hex6Motion';
+   import {Hex6Label} from './hex6/remotion/Hex6Motion';
 
    // Components inside a Sequence receive a local frame, starting at zero.
    // Pass the Sequence duration so the exit occurs at the correct time.
@@ -51,7 +51,7 @@ For ready-made registrations, include `Hex6Compositions` from `Compositions.js` 
 | `theme` | `paper` or `ink` for light/dark text; inferred from background when omitted |
 | `position` | Label only: `lower-left`, `upper-left`, `lower-right` |
 | `background` | `transparent`, `photo`, `bright`, `dark`, `paper`; all roles default to transparent |
-| `outline` | Optional fine contrasting contour; default true for footage roles |
+| `outline` | Optional fine contrasting contour; default true; applied to footage and transparent backgrounds |
 | `dim` | Optional uniform full-frame dim, 0–0.35; default 0, no diffuse shadow |
 | `fontFamily` | `Smiley Sans` by default; `Hex6 Sans` for brand-led English |
 | `assetRoot` | Folder inside `public/`, default `hex6` |
@@ -65,4 +65,4 @@ For ready-made registrations, include `Hex6Compositions` from `Compositions.js` 
 
 Coordinates use a 1920 × 1080 design space and scale uniformly for 16:9, including 4K. Portrait frames require new layouts and are rejected rather than stretched. The reader offers reduced-motion support; video rendering itself is deterministic and independent of OS animation preferences.
 
-The reference design and usage rules are in [docs/MOTION.md](../docs/MOTION.md). The browser preview validates the shared frame artwork; an actual Studio/render pass in the consuming project remains necessary before final video delivery. No MP4 export is included.
+The reference design and usage rules are in [docs/MOTION.md](../docs/MOTION.md). Validate the actual timeline and output in the consuming project before final video delivery. Local previews do not verify another project’s footage, timing, codecs or alpha channel. No MP4 export is included.

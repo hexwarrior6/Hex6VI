@@ -9,10 +9,11 @@
 ## 开始前读什么
 
 1. `README.md`：目录结构、使用方式和现有能力。
-2. `tokens/brand.json`：颜色、字体、标识路径与动态参数的统一配置。
-3. `assets/fonts/README.md`：按内容和氛围选字体的规则。
-4. `.impeccable.md`：视觉气质、排版方向与已确认的设计约定。
-5. 视频与 MG 任务读 `docs/MOTION.md` 和 `remotion/README.md`；根据任务读取下表中的模板和资产。修改字体构造时再读 `assets/fonts/DESIGN.md`。
+2. `docs/USAGE.md`：首次调用、按用途选资产、目标项目与示例的边界。
+3. `tokens/brand.json`：颜色、字体、标识路径与动态参数的统一配置。
+4. `assets/fonts/README.md`：按内容和氛围选字体的规则。
+5. `.impeccable.md`：视觉气质、排版方向与已确认的设计约定。
+6. 视频与 MG 任务读 `docs/MOTION.md` 和 `remotion/README.md`；根据任务读取下表中的模板和资产。修改字体构造时再读 `assets/fonts/DESIGN.md`。
 
 设计前查看相关 SVG、字体样张或网页的实际效果，不只凭文件名推断风格。若本任务无法读取仓库或必要资产，说明缺少的访问条件，不声称已完整套用。
 
@@ -53,10 +54,18 @@ Hex6 Sans 只保留 Regular（400）。不要伪造其他字重、额外倾斜�
 | 完整英文字体样张 | `assets/fonts/hex6-sans/specimen.svg` |
 | 摄影水印 | `templates/watermark.json`、`assets/lockups/`、`watermark.js` |
 | 文章封面 | `templates/article-cover.json`、`assets/templates/article-cover.svg` |
-| 视频章节 | `templates/motion-system.json`、`motion/artwork.js`、`remotion/Hex6Motion.js` |
+| 视频、MG 与透明叠字 | `templates/motion-system.json`、`motion/artwork.js`、`remotion/Hex6Motion.js` |
 | 原始视觉方向与字体手稿 | `assets/reference/` |
 
 原始生成图中的头像、插画、壁纸是视觉参考，不是已经拆分好的成品资产。示例照片来自 Picsum，不是用户的摄影作品。字体原始授权和来源随源文件保存，无需把这些过程说明铺进作品页面。
+
+## 调用与修改边界
+
+- 在其他仓库执行时，请显式读取本文件；外部目录的 `AGENTS.md` 不保证被自动发现。首次调用可使用 `docs/USAGE.md` 的任务示例。
+- VI 手册是阅读与预览入口，`studio/` 是 Remotion 示例宿主；二者都不是必须照搬的成片或版式。按本次任务选择需要的部分，不为静态设计安装视频依赖。
+- 文案、布局、尺寸、时长和背景可以在目标作品中调整；固定 Logo 与字体不随新作品重做。JSON 中的版本按资产独立维护。文章封面 JSON 是规格说明，当前不直接驱动生成器。
+- 修改动画核心用 `motion/artwork.js`；网页播放器与 Remotion 接入层分别在 `motion.js`、`remotion/Hex6Motion.js`。`studio/src/Root.tsx` 与 `remotion/Compositions.js` 是两个宿主的示例注册，参数可因作品不同而不同。
+- `studio/public/hex6/` 与 `studio/dist/` 是生成目录，不作为源资产编辑。维护共享 VI 后，按 README 重建受影响的样张和下载包；普通新作品不重建字体。
 
 ## 制作与交付
 
