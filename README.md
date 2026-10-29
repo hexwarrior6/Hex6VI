@@ -45,7 +45,7 @@ The name, visual direction and palette values follow the supplied reference. Col
 
 Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
 
-**Hex6 Explorer Display** is an original, working Latin display-font prototype: 104 mapped characters (uppercase, lowercase, digits and punctuation), one weight and 20 initial kerning pairs. Downloadable TTF and WOFF2 are included. It is intended for titles and short captions; it is not a finished multilingual family. The accepted SVG wordmark remains a fixed composition independent of the font. Revision 0.2 gives H, e, x and 6 consistent display-text skeletons instead of importing the logo outlines.
+**Hex6 Sans** replaces the former Explorer Display prototype and is reconstructed from the new user-supplied glyph sheet. It maps 104 characters, including 86 traced glyphs. Regular is the normalized base; Light, Medium, Bold and ExtraBold derive from it with optical corrections. Each weight is available as TTF and WOFF2, with a complete ZIP and actual-font SVG specimen. This remains a personal typeface prototype; the raster reference is not an original vector master. The approved SVG wordmark remains separate.
 
 ## Rebuild the original font and application SVGs
 
@@ -57,7 +57,11 @@ python3 -m venv .venv-fonts
 npm run assets:wordmark
 .venv-fonts/bin/python scripts/build-display-font.py
 .venv-fonts/bin/python scripts/build-application-assets.py
+.venv-fonts/bin/python scripts/build-font-specimen.py
+.venv-fonts/bin/python scripts/check-fonts.py
 ```
+
+The editable master is `assets/fonts/hex6-sans/outlines.json`. Run `scripts/trace-font-sketch.py` only when intentionally regenerating that master from the supplied PNG.
 
 The application SVGs contain actual paths, with no font installation or external resources required. Templates and font sources remain editable. Original third-party fonts and their license notices remain together in the repository.
 

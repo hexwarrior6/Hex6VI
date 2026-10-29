@@ -30,14 +30,22 @@
   },
   "typography": {
     "latin": {
-      "family": "Hex6 Explorer Display",
-      "status": "experimental-original-display-font",
-      "ttf": "assets/fonts/hex6-explorer/Hex6ExplorerDisplay-Regular.ttf",
-      "woff2": "assets/fonts/hex6-explorer/Hex6ExplorerDisplay-Regular.woff2",
-      "coverage": "Basic Latin uppercase, lowercase, digits, punctuation; 104 mapped characters",
-      "usage": "Titles, chapter headings and short captions. Use the fixed SVG for the Hex6 wordmark.",
-      "fallback": "Arial, sans-serif",
-      "version": "0.2.0"
+      "family": "Hex6 Sans",
+      "version": "1.0.0",
+      "status": "sketch-based-typeface-prototype",
+      "reference": "assets/reference/hex6-sans-sketch.png",
+      "ttf": "assets/fonts/hex6-sans/Hex6Sans-Regular.ttf",
+      "woff2": "assets/fonts/hex6-sans/Hex6Sans-Regular.woff2",
+      "weights": [
+        300,
+        400,
+        500,
+        700,
+        800
+      ],
+      "coverage": "104 mapped characters; 86 glyphs traced from the supplied sketch, 18 supplementary characters",
+      "usage": "Display titles and short captions. Use the separate fixed SVG for the Hex6 wordmark.",
+      "fallback": "Arial, sans-serif"
     },
     "chinese": {
       "primary": "Smiley Sans",

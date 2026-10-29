@@ -9,8 +9,9 @@
   "opacityPercent": 85,
   "marginPercent": 5,
   "colorToken": "brand",
-  "fontFamily": "Hex6 Explorer Display",
+  "fontFamily": "Hex6 Sans",
   "wordmarkSource": "tokens/brand.json#marks",
   "notes": "Logo width and margin are relative to the image short edge. Shared SVG logo and original display font; preview, photo export and transparent export use one renderer.",
-  "chineseFontFamily": "Smiley Sans"
+  "chineseFontFamily": "Smiley Sans",
+  "fontWeight": 400
 }

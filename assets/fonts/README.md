@@ -1,12 +1,17 @@
 # Typography sources
 
-## Hex6 Explorer Display — original prototype
+## Hex6 Sans — sketch-based family
 
-An original geometric display face built in this project. Basic Latin uppercase and lowercase, digits and punctuation: 104 mapped characters, one weight, 20 initial kerning pairs. Revision 0.2 uses independent, coordinated structures for `H`, `e`, `x` and `6`; the distinctive logo glyphs are kept in the fixed SVG wordmark. All display-font glyphs use original paths in `scripts/build-display-font.py`; no third-party font outlines were copied.
+The previous Explorer Display prototype has been replaced. The new family follows the user-supplied `assets/reference/hex6-sans-sketch.png`: wide proportions, short chamfers, open counters and the supplied uppercase/lowercase structures.
 
-Use it for titles, short captions and chapter graphics. It is an experimental display prototype, not a complete multilingual or body-text family. The fixed SVG remains the source for the brand wordmark.
+- 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
+- `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
+- Raster stair steps are simplified and intended straight edges are regularized. Baselines and proportions are normalized for typesetting; this is a reconstruction, not an original vector master.
+- Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
+- Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
+- The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
 
-Installable TTF, web WOFF2 and a coverage manifest are in `hex6-explorer/`. Rebuild with Python and `scripts/requirements-fonts.txt`.
+To regenerate contours from the image, use `scripts/trace-font-sketch.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py` and `scripts/build-font-specimen.py`. Re-tracing overwrites the normalized contour file, so keep deliberate edits in Git.
 
 ## 得意黑 / Smiley Sans v2.0.1
 
@@ -23,4 +28,4 @@ Installable TTF, web WOFF2 and a coverage manifest are in `hex6-explorer/`. Rebu
 - The reader loads the repository copy directly, without requiring a system installation. The optional chooser can temporarily preview a locally supplied copy.
 - A missing font is labeled as unavailable rather than silently presented as a genuine specimen.
 
-The custom English face is independent of both Chinese font files. The English specimen also offers Smiley Sans as a live alternative for comparison.
+The sketch-based English face is independent of both Chinese font files. The English specimen also offers Smiley Sans as a live alternative for comparison.

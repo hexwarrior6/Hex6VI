@@ -1,0 +1,87 @@
+{
+  "family": "Hex6 Sans",
+  "version": "1.0.0",
+  "status": "sketch-based-typeface-prototype",
+  "reference": "assets/reference/hex6-sans-sketch.png",
+  "outlines": "assets/fonts/hex6-sans/outlines.json",
+  "characters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ –—‘’“”·•",
+  "characterCount": 104,
+  "tracedCharacterCount": 86,
+  "capHeight": 700,
+  "xHeight": 500,
+  "unitsPerEm": 1000,
+  "weights": [
+    {
+      "style": "Light",
+      "weight": 300,
+      "offsetUnits": -45
+    },
+    {
+      "style": "Regular",
+      "weight": 400,
+      "offsetUnits": 0
+    },
+    {
+      "style": "Medium",
+      "weight": 500,
+      "offsetUnits": 10
+    },
+    {
+      "style": "Bold",
+      "weight": 700,
+      "offsetUnits": 20
+    },
+    {
+      "style": "ExtraBold",
+      "weight": 800,
+      "offsetUnits": 30
+    }
+  ],
+  "kerningPairs": {
+    "AV": -65,
+    "AW": -40,
+    "AY": -60,
+    "AT": -35,
+    "FA": -30,
+    "LT": -40,
+    "PA": -30,
+    "Ta": -35,
+    "Te": -35,
+    "To": -35,
+    "Tr": -25,
+    "VA": -60,
+    "Va": -40,
+    "Vo": -40,
+    "WA": -35,
+    "Wa": -25,
+    "YA": -60,
+    "Ya": -45,
+    "Ye": -45,
+    "Yo": -45,
+    "Ex": -15,
+    "pl": -10,
+    "lo": -10,
+    "or": -10,
+    "re": -10,
+    "Cr": -15,
+    "Co": -10,
+    "Bu": -10,
+    "Ne": -15,
+    "xt": -10,
+    "Th": -15
+  },
+  "files": [
+    "Hex6Sans-Light.ttf",
+    "Hex6Sans-Light.woff2",
+    "Hex6Sans-Regular.ttf",
+    "Hex6Sans-Regular.woff2",
+    "Hex6Sans-Medium.ttf",
+    "Hex6Sans-Medium.woff2",
+    "Hex6Sans-Bold.ttf",
+    "Hex6Sans-Bold.woff2",
+    "Hex6Sans-ExtraBold.ttf",
+    "Hex6Sans-ExtraBold.woff2"
+  ],
+  "source": "scripts/build-display-font.py",
+  "notes": "Regular is reconstructed from the supplied glyph grid, not the former Explorer Display design. Other weights derive from its outlines with counter-preserving corrections. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed."
+}

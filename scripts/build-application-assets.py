@@ -11,7 +11,7 @@ brand=json.loads((ROOT/'tokens/brand.json').read_text())
 colors={k:v['value'] for k,v in brand['colors'].items()}
 font=TTFont(ROOT/brand['typography']['latin']['ttf'])
 cmap=font.getBestCmap();glyphs=font.getGlyphSet()
-pairs=json.loads((ROOT/'assets/fonts/hex6-explorer/specimen.json').read_text())['kerningPairs']
+pairs=json.loads((ROOT/'assets/fonts/hex6-sans/specimen.json').read_text())['kerningPairs']
 
 def text(text,x,y,size,color):
     paths=[];scale=size/1000;previous=''
@@ -41,7 +41,7 @@ ink,paper,orange=colors['ink'],colors['paper'],colors['orange']
 cover=f'<rect width="1600" height="900" fill="{paper}"/><path d="M1250 0H1600V900H1090L1330 580L1100 310Z" fill="{orange}"/>'
 cover+=logo(brand['marks']['wordmarkOnLight'],80,65,250)
 cover+=f'<path d="M80 240H1135" stroke="{ink}" stroke-opacity=".2"/>'
-cover+=text('NOTES FROM',70,440,140,ink)[0]+text('THE JOURNEY.',70,590,140,ink)[0]
+cover+=text('Build',70,440,140,ink)[0]+text('Your Next',70,590,140,ink)[0]
 cover+=text('EXPLORE MORE. BUILD A BETTER ME.',80,785,28,ink)[0]
 save('templates/article-cover.svg',1600,900,cover,'Hex6 article cover — original display lettering')
 

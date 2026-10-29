@@ -4,7 +4,7 @@ export async function createWatermarkPainter(brand) {
     const image = new Image(); image.src = path; await image.decode(); return [key,image];
   })));
   function font(size, settings) {
-    return `400 ${size}px ${JSON.stringify(settings.fontFamily || brand.typography.latin.family)}, ${JSON.stringify(settings.chineseFontFamily || 'Smiley Sans')}, sans-serif`;
+    return `${settings.fontWeight || 400} ${size}px ${JSON.stringify(settings.fontFamily || brand.typography.latin.family)}, ${JSON.stringify(settings.chineseFontFamily || 'Smiley Sans')}, sans-serif`;
   }
   function measure(ctx,short,settings) {
     const width = short*settings.sizePercent/100, logoHeight = width*300/930;

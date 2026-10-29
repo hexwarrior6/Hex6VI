@@ -4,7 +4,7 @@
   "status": "proposed",
   "canvas": { "width": 1600, "height": 900 },
   "wordmark": "tokens/brand.json#marks.wordmark",
-  "headingFont": "Hex6 Explorer Display",
+  "headingFont": "Hex6 Sans",
   "chineseHeadingCandidates": ["Smiley Sans", "DingTalk JinBuTi"],
   "bodyFont": "system sans-serif",
   "palette": "tokens/brand.json#colors",
