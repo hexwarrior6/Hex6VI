@@ -20,7 +20,7 @@ npm run check
 
 Nine chapters cover the introduction, identity, color, Chinese typography, English typography, motion, photography, assets and original visual direction. Navigate by chapter, read continuously, or print the complete manual as nine A4 pages. For PDF output, enable background graphics and disable browser headers and footers.
 
-Chinese display text uses **Smiley Sans / 得意黑**; English display text uses **Hex6 Sans Regular**. Body copy and controls use a shared system font stack. The fixed SVG wordmark is independent of the fonts.
+Display fonts are chosen by content: **Smiley Sans / 得意黑** supports Chinese, English and mixed-language titles, while **Hex6 Sans Regular** adds a stronger brand character to English display text. Keep each title in one face where possible. Body copy and controls use a shared system font stack. See the [font selection rules](assets/fonts/README.md#font-selection). The fixed SVG wordmark is independent of the fonts.
 
 The photography chapter starts with a bundled landscape from Lorem Picsum. Upload a local photograph to adjust the signature's style, color, position, size, opacity and margin. Export a signed photo, transparent watermark or reusable JSON settings. Images stay on the local machine; uploads are not added to the repository. PNG export keeps the input aspect ratio, limits the long edge to 4096 px, and does not preserve HDR or original metadata.
 

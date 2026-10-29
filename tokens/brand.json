@@ -40,7 +40,7 @@
         400
       ],
       "coverage": "104 mapped characters, including printable Basic Latin",
-      "usage": "Display titles and short captions. Use the separate fixed SVG for the Hex6 wordmark.",
+      "usage": "Brand-focused English titles, covers, chapter numbers and short signature captions. Smiley Sans may also be used for English display text according to content and tone. Use the fixed SVG for the Hex6 wordmark.",
       "fallback": "system-ui, sans-serif"
     },
     "chinese": {
@@ -48,8 +48,16 @@
       "primaryName": "得意黑",
       "status": "active",
       "woff2": "assets/fonts/smiley-sans/SmileySans-Oblique.woff2",
-      "usage": "Display titles only; body text and interface use system fonts.",
+      "usage": "Chinese, English and mixed-language display titles, covers and short captions; preferred for everyday or lighter content. Body text and interface use system fonts.",
       "fallback": "PingFang SC, Microsoft YaHei, sans-serif"
+    },
+    "selection": {
+      "basis": "content-and-tone",
+      "everydayAndMixedLanguage": "Smiley Sans",
+      "brandFocusedEnglish": "Hex6 Sans",
+      "bodyAndInterface": "system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+      "consistency": "Prefer one typeface within a single title.",
+      "guide": "assets/fonts/README.md#font-selection"
     }
   },
   "motion": {
