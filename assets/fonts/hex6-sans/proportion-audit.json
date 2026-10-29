@@ -1,5 +1,5 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "reference": "Oxanium SemiBold, unmodified official TTF",
   "method": "Actual compiled font ink bounds, advance and signed contour area; relative widths compare within each face. Reference is a guide, not a matching target.",
   "glyphs": [
@@ -377,12 +377,12 @@
     {
       "character": "0",
       "hex6": {
-        "advance": 867,
-        "inkWidth": 797,
+        "advance": 810,
+        "inkWidth": 740,
         "height": 700,
         "left": 35,
         "right": 35,
-        "inkCoverage": 0.6532
+        "inkCoverage": 0.6716
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -394,7 +394,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.994,
+        "hex6": 0.923,
         "reference": 0.871
       }
     },

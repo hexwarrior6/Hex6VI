@@ -1,6 +1,6 @@
 # Typography sources
 
-## Hex6 Sans 1.1.7
+## Hex6 Sans 1.1.8
 
 The accepted Latin letter and numeral direction comes from `assets/reference/hex6-sans-sketch.png`. The family covers 104 characters in five weights, with TTF/WOFF2 files, an archive and actual-font SVG proofs.
 
@@ -38,3 +38,5 @@ The unmodified SemiBold TTF is retained as a live comparison; the unmodified var
 JetBrains Mono Regular and its original OFL remain in `jetbrains-mono/` as an archived comparison. The Hex6 monospaced experiment is recoverable in Git history and is not the active font.
 
 `symbol-weight-proof.svg` compares symbols and letters in real phrases across all weights. The build-only `skia-pathops` dependency preserves curved outline geometry during optical expansion. Normal reading still requires only Node.js. Intentional master regeneration ends with `calibrate-font-symbol-weight.py`.
+
+Zero is narrowed by about 7% in 1.1.8, with stem thickness, cut corners and centered dot retained. The correction is recorded in the saved master.

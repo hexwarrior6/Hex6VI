@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "capHeight": 700,
   "xHeight": 500,
@@ -88,7 +88,7 @@
       "referenceCodepoint": 47
     },
     "0": {
-      "width": 796.552,
+      "width": 740,
       "contours": [
         [
           [
@@ -96,19 +96,19 @@
             0
           ],
           [
-            686.552,
+            630.0,
             0
           ],
           [
-            796.552,
+            740.0,
             110
           ],
           [
-            796.552,
+            740.0,
             590
           ],
           [
-            686.552,
+            630.0,
             700
           ],
           [
@@ -138,19 +138,19 @@
             555
           ],
           [
-            586.552,
+            530.0,
             555
           ],
           [
-            616.552,
+            560.0,
             525
           ],
           [
-            616.552,
+            560.0,
             175
           ],
           [
-            586.552,
+            530.0,
             145
           ],
           [
@@ -4976,5 +4976,10 @@
       "Bold": 104,
       "ExtraBold": 112
     }
+  },
+  "zeroWidthCorrection": {
+    "before": 796.552,
+    "after": 740,
+    "method": "Translate the right edge and its counter together; preserve stems, chamfers and dot size."
   }
 }

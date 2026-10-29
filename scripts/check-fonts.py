@@ -136,5 +136,7 @@ for entry in manifest['weights']:
     dot=min(areas,key=lambda r:r.area);expected=manifest['zeroMark']['sizes'][entry['style']]
     assert dot.bounds[2]-dot.bounds[0]==dot.bounds[3]-dot.bounds[1]==expected
     assert abs(dot.centroid.y-350)<=1
+    assert abs(dot.centroid.x-(zero.xMin+zero.xMax)/2)<=1
+    assert (zero.xMax-zero.xMin)<.95*(letter.xMax-letter.xMin)
 assert pipe_widths==sorted(set(pipe_widths))
 print('All 200 symbols retain reference topology and mirror curves; open-symbol stems track letter weight; dotted 0 remains distinct from O.')

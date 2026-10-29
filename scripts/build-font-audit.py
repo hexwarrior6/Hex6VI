@@ -33,7 +33,7 @@ def text(font,value,x,y,size,color='#080b0c'):
         result+=f'<path fill="{color}" d="{pen.getCommands()}"/>';x+=font['hmtx'][name][0]*scale;previous=c
     return result
 s='<rect width="1600" height="1040" fill="#f7f5ef"/>'
-for i,(label,font) in enumerate([('HEX6 SANS 1.1.7 / PROPORTIONAL',hex6),('OXANIUM SEMIBOLD / PROPORTION REFERENCE',ref)]):
+for i,(label,font) in enumerate([('HEX6 SANS 1.1.8 / PROPORTIONAL',hex6),('OXANIUM SEMIBOLD / PROPORTION REFERENCE',ref)]):
     y=55+i*500
     s+=f'<text x="55" y="{y}" font-family="sans-serif" font-size="22" fill="#a7471f">{label}</text>'
     for j,line in enumerate(['HAMBURGEFONTS  U VW','minimum uuu www xxx','Build Your Next / Explore','AVATAR  WAVE  noononno']):s+=text(font,line,55,y+95+j*95,70)

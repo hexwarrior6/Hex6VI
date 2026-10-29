@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.7 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.8 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -88,3 +88,7 @@ Directly importing the source style left Regular's vertical bar at 99 units agai
 Skia PathOps unions the original outline with an outline stroke; it does not horizontally stretch the glyph. Quadratic/cubic curve geometry is retained, with cubic results converted to quadratic within 0.5 font units for TrueType. Advances grow with outline width to retain usable margins. Exact mirrored pair generation remains the last symbol step. Tests confirm the bar-to-H stem ratio is 0.87–0.93 at all weights and reference contour counts are retained, so counters and separate marks are not merged.
 
 The alphabet and dotted zero are unchanged. `symbol-weight-proof.svg` shows H | n + = and common mixed phrases at large sizes in every weight. Intentional regeneration adds `calibrate-font-symbol-weight.py` after reference-symbol preparation; normal builds consume the saved profiles.
+
+## Zero width in 1.1.8
+
+The zero master narrows from 796.552 to 740 units (about 7%). Its right outer edge and right counter edge translate together, retaining stem thickness and chamfer dimensions. The center dot is placed from the new frame center during compilation. Other glyphs and pair spacing are unchanged. The saved master records this correction; preserve it when intentionally regenerating contours.
