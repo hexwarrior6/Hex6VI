@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.2 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.3 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -21,7 +21,7 @@ Hex6 Sans 1.1.2 retains the accepted wide, proportional sketch-based silhouettes
 
 Values are rounded design-space units, not character advances. Forty-two letters receive individual width corrections. Other letters, numbers and punctuation were reviewed through the complete proof and retain their master geometry. Most corrections are smaller than the explicit u/w changes. M/m remain relatively wide to preserve their internal structure. Proportional widths are intentional.
 
-Width fitting keeps outer stem zones intact and adjusts the interior space. W/w are redrawn with the same zigzag and retained terminal widths, rather than horizontally squeezing their oblique strokes. U's stems are 165 units in Regular; sampled H, n and u stems are 165, 160 and 160. These are project-specific optical choices, not a universal type standard. Tiny offset bevels are removed across all weights.
+Width fitting keeps outer stem zones intact and adjusts the interior space. W/w are redrawn with the same zigzag and retained terminal widths, rather than horizontally squeezing their oblique strokes. U's stems are 165 units in Regular; sampled H, n and u stems are 165, 154 and 154. These are project-specific optical choices, not a universal type standard. Tiny offset bevels are removed across all weights.
 
 Margins now depend on edge shape: diagonal and open edges use less added space than full upright stems; narrow i/l/I retain slightly larger margins. Pair kerning is applied separately. Inspect mixed-case words and repeated letters at actual title/caption sizes, as well as enlarged outlines.
 
@@ -40,3 +40,15 @@ Normal rebuild order:
 The editable master is `hex6-sans/outlines.json`. To intentionally regenerate it, run the historical trace script, `refine-font-outlines.py`, then `refine-font-proportions.py`; these overwrite contour edits. The latter is guarded against applying width corrections twice. Routine builds use the saved master directly.
 
 Further methodological references: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing) and [stroke construction handbook](https://handbook.glyphsapp.com/strokes/). Apply optical corrections to the chosen design rather than substituting a generic skeleton. This personal display prototype covers 104 characters and five weights; further visual refinement remains possible.
+
+## Diagonal and mixed-case corrections in 1.1.3
+
+W/w now use parallel offsets around the retained zigzag, with flat clipped terminals and a short flat central bridge. Regular perpendicular thickness is 160/142 units. The lowercase x uses two continuous 150-unit diagonal strokes. This replaces uneven edge pairs whose separation changed down the stem. Skeleton paths and clipping bounds are recorded in the outline master for repeatable perpendicular sampling.
+
+Most lowercase letters receive a three-unit inward optical correction before weight generation, reducing apparent heaviness by six units across a stem. The newly constructed x/w are excluded. Capitals retain their existing optical weight. This is a small mixed-case adjustment, not a new alphabet construction.
+
+Y retains its inclined stem. Its shape needs larger pair-specific optical compensation than upright letters: Yo is -210 units (previously -45), with Ya/Ye/Yu and related pairs adjusted separately. These pairs can overlap bounding boxes because the blank area below Y's right arm is not ink. The browser and Canvas explicitly enable kerning; SVG proofs and application assets consume the same pair table.
+
+`rhythm-proof.svg` shows actual compiled Regular and Bold outlines at headline and smaller sizes, including Your Next, Explore, Create, Build, Hello, Wave and Type. Automated tests sample diagonal thickness at two points per letter, assert stroke connectivity in all weights and check the Yo pair. Visual proofing remains necessary.
+
+When intentionally regenerating contours, run `refine-font-rhythm.py` after `refine-font-proportions.py`. Normal builds consume the saved 1.1.3 master directly.

@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "capHeight": 700,
   "xHeight": 500,
@@ -3621,56 +3621,64 @@
       "contours": [
         [
           [
-            0,
-            0
-          ],
-          [
-            180,
-            0
-          ],
-          [
-            275.4,
-            500.0
-          ],
-          [
-            453.6,
-            0
-          ],
-          [
-            626.4,
-            0
-          ],
-          [
-            804.6,
-            500.0
-          ],
-          [
-            900,
-            0
-          ],
-          [
-            1080,
-            0
-          ],
-          [
-            869.4,
-            700
-          ],
-          [
-            669.6,
-            700
-          ],
-          [
             540.0,
-            300.0
+            194.662
           ],
           [
-            410.4,
-            700
+            336.092,
+            700.0
           ],
           [
-            210.6,
-            700
+            201.219,
+            700.0
+          ],
+          [
+            0.0,
+            7.433
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            164.457,
+            0.0
+          ],
+          [
+            282.321,
+            405.672
+          ],
+          [
+            446.013,
+            0.0
+          ],
+          [
+            633.987,
+            0.0
+          ],
+          [
+            797.679,
+            405.672
+          ],
+          [
+            915.543,
+            0.0
+          ],
+          [
+            1080.0,
+            0.0
+          ],
+          [
+            1080.0,
+            7.433
+          ],
+          [
+            878.781,
+            700.0
+          ],
+          [
+            743.908,
+            700.0
           ]
         ]
       ],
@@ -5501,56 +5509,56 @@
       "contours": [
         [
           [
-            0,
-            200
-          ],
-          [
-            172,
-            200
-          ],
-          [
-            226.95,
-            557.143
-          ],
-          [
-            373.8,
-            200
-          ],
-          [
-            516.2,
-            200
-          ],
-          [
-            663.05,
-            557.143
-          ],
-          [
-            718,
-            200
-          ],
-          [
-            890,
-            200
-          ],
-          [
-            716.45,
-            700
-          ],
-          [
-            551.8,
-            700
-          ],
-          [
             445.0,
-            414.286
+            351.582
           ],
           [
-            338.2,
-            700
+            277.226,
+            700.0
           ],
           [
-            173.55,
-            700
+            163.672,
+            700.0
+          ],
+          [
+            8.579,
+            200.0
+          ],
+          [
+            157.254,
+            200.0
+          ],
+          [
+            236.839,
+            456.572
+          ],
+          [
+            360.386,
+            200.0
+          ],
+          [
+            529.614,
+            200.0
+          ],
+          [
+            653.161,
+            456.572
+          ],
+          [
+            732.746,
+            200.0
+          ],
+          [
+            881.421,
+            200.0
+          ],
+          [
+            726.328,
+            700.0
+          ],
+          [
+            612.774,
+            700.0
           ]
         ]
       ],
@@ -5567,43 +5575,27 @@
       "contours": [
         [
           [
-            0.0,
-            200.0
-          ],
-          [
-            189.527,
-            200.0
-          ],
-          [
-            332.5,
-            360.714
-          ],
-          [
-            475.473,
-            200.0
-          ],
-          [
-            665.0,
-            200.0
-          ],
-          [
-            419.036,
+            436.515,
             450.0
           ],
           [
             665.0,
+            687.773
+          ],
+          [
+            665.0,
             700.0
           ],
           [
-            475.473,
+            468.719,
             700.0
           ],
           [
             332.5,
-            539.286
+            558.243
           ],
           [
-            189.527,
+            196.281,
             700.0
           ],
           [
@@ -5611,8 +5603,40 @@
             700.0
           ],
           [
-            245.964,
+            0.0,
+            687.773
+          ],
+          [
+            228.485,
             450.0
+          ],
+          [
+            0.0,
+            212.227
+          ],
+          [
+            0.0,
+            200.0
+          ],
+          [
+            196.281,
+            200.0
+          ],
+          [
+            332.5,
+            341.757
+          ],
+          [
+            468.719,
+            200.0
+          ],
+          [
+            665.0,
+            200.0
+          ],
+          [
+            665.0,
+            212.227
           ]
         ]
       ],
@@ -6242,7 +6266,7 @@
       "source": "supplementary-construction"
     }
   },
-  "refinement": "Straight-edged geometric reconstruction of all letters and digits. No raster stair steps, per-corner rounding, or decorative micro-notches. Source proportions and reference boxes retained. Local X/x arm correction only; all other glyphs and original proportional widths retained. Optical proportional-width corrections against Oxanium: retained silhouettes, edge stems and individual margins; no fixed character grid.",
+  "refinement": "Straight-edged geometric reconstruction of all letters and digits. No raster stair steps, per-corner rounding, or decorative micro-notches. Source proportions and reference boxes retained. Local X/x arm correction only; all other glyphs and original proportional widths retained. Optical proportional-width corrections against Oxanium: retained silhouettes, edge stems and individual margins; no fixed character grid. Constant-width W/w diagonals and stronger x; slight lowercase optical reduction for mixed-case balance.",
   "spacing": {
     " ": [
       35,
@@ -6830,5 +6854,138 @@
       "before": 659.091,
       "after": 610
     }
+  },
+  "strokeSkeletons": {
+    "w": {
+      "paths": [
+        [
+          [
+            55,
+            110
+          ],
+          [
+            222.5,
+            650
+          ],
+          [
+            405.0,
+            271.0
+          ],
+          [
+            485.0,
+            271.0
+          ],
+          [
+            667.5,
+            650
+          ],
+          [
+            835,
+            110
+          ]
+        ]
+      ],
+      "perpendicularThickness": 142,
+      "clip": [
+        0,
+        200,
+        890,
+        700
+      ]
+    },
+    "W": {
+      "paths": [
+        [
+          [
+            55,
+            -90
+          ],
+          [
+            270.0,
+            650
+          ],
+          [
+            500.0,
+            80.0
+          ],
+          [
+            580.0,
+            80.0
+          ],
+          [
+            810.0,
+            650
+          ],
+          [
+            1025,
+            -90
+          ]
+        ]
+      ],
+      "perpendicularThickness": 160,
+      "clip": [
+        0,
+        0,
+        1080,
+        700
+      ]
+    },
+    "x": {
+      "paths": [
+        [
+          [
+            25,
+            130
+          ],
+          [
+            640,
+            770
+          ]
+        ],
+        [
+          [
+            640,
+            130
+          ],
+          [
+            25,
+            770
+          ]
+        ]
+      ],
+      "perpendicularThickness": 150,
+      "clip": [
+        0,
+        200,
+        665,
+        700
+      ]
+    }
+  },
+  "opticalOffsets": {
+    "a": -3,
+    "b": -3,
+    "c": -3,
+    "d": -3,
+    "e": -3,
+    "f": -3,
+    "g": -3,
+    "h": -3,
+    "i": -3,
+    "j": -3,
+    "k": -3,
+    "l": -3,
+    "m": -3,
+    "n": -3,
+    "o": -3,
+    "p": -3,
+    "q": -3,
+    "r": -3,
+    "s": -3,
+    "t": -3,
+    "u": -3,
+    "v": -3,
+    "y": -3,
+    "z": -3
   }
 }

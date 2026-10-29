@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "status": "sketch-based-typeface-prototype",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "outlines": "assets/fonts/hex6-sans/outlines.json",
@@ -56,9 +56,14 @@
     "WA": -35,
     "Wa": -25,
     "YA": -35,
-    "Ya": -45,
-    "Ye": -45,
-    "Yo": -45,
+    "Ya": -190,
+    "Ye": -190,
+    "Yo": -210,
+    "Yu": -160,
+    "Yi": -20,
+    "Yn": -150,
+    "Yr": -160,
+    "Yw": -145,
     "Ex": -15,
     "pl": -10,
     "lo": -10,
@@ -675,6 +680,139 @@
     "z": {
       "before": 659.091,
       "after": 610
+    }
+  },
+  "opticalOffsets": {
+    "a": -3,
+    "b": -3,
+    "c": -3,
+    "d": -3,
+    "e": -3,
+    "f": -3,
+    "g": -3,
+    "h": -3,
+    "i": -3,
+    "j": -3,
+    "k": -3,
+    "l": -3,
+    "m": -3,
+    "n": -3,
+    "o": -3,
+    "p": -3,
+    "q": -3,
+    "r": -3,
+    "s": -3,
+    "t": -3,
+    "u": -3,
+    "v": -3,
+    "y": -3,
+    "z": -3
+  },
+  "strokeSkeletons": {
+    "w": {
+      "paths": [
+        [
+          [
+            55,
+            110
+          ],
+          [
+            222.5,
+            650
+          ],
+          [
+            405.0,
+            271.0
+          ],
+          [
+            485.0,
+            271.0
+          ],
+          [
+            667.5,
+            650
+          ],
+          [
+            835,
+            110
+          ]
+        ]
+      ],
+      "perpendicularThickness": 142,
+      "clip": [
+        0,
+        200,
+        890,
+        700
+      ]
+    },
+    "W": {
+      "paths": [
+        [
+          [
+            55,
+            -90
+          ],
+          [
+            270.0,
+            650
+          ],
+          [
+            500.0,
+            80.0
+          ],
+          [
+            580.0,
+            80.0
+          ],
+          [
+            810.0,
+            650
+          ],
+          [
+            1025,
+            -90
+          ]
+        ]
+      ],
+      "perpendicularThickness": 160,
+      "clip": [
+        0,
+        0,
+        1080,
+        700
+      ]
+    },
+    "x": {
+      "paths": [
+        [
+          [
+            25,
+            130
+          ],
+          [
+            640,
+            770
+          ]
+        ],
+        [
+          [
+            640,
+            130
+          ],
+          [
+            25,
+            770
+          ]
+        ]
+      ],
+      "perpendicularThickness": 150,
+      "clip": [
+        0,
+        200,
+        665,
+        700
+      ]
     }
   },
   "notes": "Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed."

@@ -105,3 +105,5 @@
 @media screen and (max-width:760px){.latin-controls{grid-template-columns:1fr}.latin-poster h2{font-size:42px}.composition-ink b{font-size:30px}.motion-content p{font-size:5px}}
 
 @font-face{font-family:"Oxanium Reference";src:url("assets/fonts/oxanium/Oxanium-SemiBold.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+.latin-poster h2,.latin-live-preview,.latin-alphabet p{font-kerning:normal}

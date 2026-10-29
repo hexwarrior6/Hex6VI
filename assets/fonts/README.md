@@ -6,7 +6,7 @@ The previous Explorer Display prototype has been replaced. The new family follow
 
 - 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
 - `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
-- Version 1.1.2 retains the proportional sketch silhouettes and locally corrects individual widths, edge spacing and U stem weight, with Oxanium as a reference. See [design decisions and actual-font audit](DESIGN.md).
+- Version 1.1.3 retains the proportional sketch silhouettes and locally corrects individual widths, edge spacing and U stem weight, with Oxanium as a reference. See [design decisions and actual-font audit](DESIGN.md).
 - Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
 - Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
 - The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
@@ -33,3 +33,5 @@ The sketch-based English face is independent of both Chinese font files. The Eng
 JetBrains Mono Regular and its original OFL are retained in `jetbrains-mono/` as an archived reference, not as the active font. The monospaced Hex6 experiment remains available in Git history. See [refinement principles](DESIGN.md).
 
 Oxanium SemiBold is an unmodified live reference from the author’s official repository, bundled with OFL.txt. It is used for comparison; Hex6 retains its own contours. Apply `scripts/refine-font-proportions.py` after the historical refinement script only when intentionally regenerating the master.
+
+The 1.1.3 refinement fixes x/W/w diagonal weight, Y-to-lowercase kerning and mixed-case optical balance. See `assets/fonts/hex6-sans/rhythm-proof.svg` for common-word proofs. Intentional master regeneration additionally runs `scripts/refine-font-rhythm.py` after proportion refinement.

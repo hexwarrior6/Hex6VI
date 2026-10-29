@@ -26,13 +26,14 @@ for c in source['glyphs']:
     rows.append(row)
 (out/'proportion-audit.json').write_text(json.dumps({'version':source['version'],'reference':'Oxanium SemiBold, unmodified official TTF','method':'Actual compiled font ink bounds, advance and signed contour area; relative widths compare within each face. Reference is a guide, not a matching target.','glyphs':rows},ensure_ascii=False,indent=2)+'\n')
 def text(font,value,x,y,size,color='#080b0c'):
-    glyphs=font.getGlyphSet();cmap=font.getBestCmap();scale=size/font['head'].unitsPerEm;result=''
+    glyphs=font.getGlyphSet();cmap=font.getBestCmap();scale=size/font['head'].unitsPerEm;result='';previous='';pairs=json.loads((out/'specimen.json').read_text())['kerningPairs'] if font is hex6 else {}
     for c in value:
+        x+=pairs.get(previous+c,0)*scale
         name=cmap[ord(c)];pen=SVGPathPen(glyphs);glyphs[name].draw(TransformPen(pen,(scale,0,0,-scale,x,y)))
-        result+=f'<path fill="{color}" d="{pen.getCommands()}"/>';x+=font['hmtx'][name][0]*scale
+        result+=f'<path fill="{color}" d="{pen.getCommands()}"/>';x+=font['hmtx'][name][0]*scale;previous=c
     return result
 s='<rect width="1600" height="1040" fill="#f7f5ef"/>'
-for i,(label,font) in enumerate([('HEX6 SANS 1.1.2 / PROPORTIONAL',hex6),('OXANIUM SEMIBOLD / PROPORTION REFERENCE',ref)]):
+for i,(label,font) in enumerate([('HEX6 SANS 1.1.3 / PROPORTIONAL',hex6),('OXANIUM SEMIBOLD / PROPORTION REFERENCE',ref)]):
     y=55+i*500
     s+=f'<text x="55" y="{y}" font-family="sans-serif" font-size="22" fill="#a7471f">{label}</text>'
     for j,line in enumerate(['HAMBURGEFONTS  U VW','minimum uuu www xxx','Build Your Next / Explore','AVATAR  WAVE  noononno']):s+=text(font,line,55,y+95+j*95,70)

@@ -10,7 +10,7 @@ export async function createWatermarkPainter(brand) {
     const width = short*settings.sizePercent/100, logoHeight = width*300/930;
     const hasLabel = settings.style !== 'logo' && settings.label.trim().length > 0;
     let fontSize = width*(settings.style === 'text' ? .16 : .1);
-    ctx.save(); ctx.font = font(fontSize,settings);
+    ctx.save(); ctx.fontKerning = "normal"; ctx.font = font(fontSize,settings);
     if (settings.style !== 'text' && hasLabel) {
       fontSize *= Math.min(1,width/Math.max(1,ctx.measureText(settings.label).width));
       ctx.font = font(fontSize,settings);
@@ -28,7 +28,7 @@ export async function createWatermarkPainter(brand) {
     if (settings.style !== 'text') ctx.drawImage(images[settings.colorToken],x,y,width,logoHeight);
     if (hasLabel) {
       ctx.fillStyle = brand.colors[settings.colorToken === 'brand' ? 'paper' : settings.colorToken].value;
-      ctx.font = font(fontSize,settings); ctx.textBaseline='top';
+      ctx.font = font(fontSize,settings); ctx.fontKerning = "normal"; ctx.textBaseline='top';
       ctx.textAlign = settings.style === 'text' ? 'left' : 'center';
       ctx.fillText(settings.label, settings.style === 'text' ? x : x+width/2, settings.style === 'text' ? y : y+logoHeight+gap);
     }

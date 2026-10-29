@@ -50,7 +50,7 @@ print('Five distinct weights and complete ZIP verified.')
 # Sample compiled vertical stems, away from crossbars and terminal cuts.
 from shapely.geometry import Polygon,LineString
 font=TTFont(OUT/'Hex6Sans-Regular.ttf')
-for char,y,expected in [('H',550,165),('U',450,165),('n',300,160),('u',300,160)]:
+for char,y,expected in [('H',550,165),('U',450,165),('n',300,154),('u',300,154)]:
     glyph=font['glyf'][font.getBestCmap()[ord(char)]];outline=Polygon();start=0
     for end in glyph.endPtsOfContours:
         outline=outline.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
@@ -58,3 +58,35 @@ for char,y,expected in [('H',550,165),('U',450,165),('n',300,160),('u',300,160)]
     assert abs(measured-expected)<=1,(char,'stem thickness',measured)
 assert len({font['hmtx'][font.getBestCmap()[ord(c)]][0] for c in 'Uuwmnix'})>4
 print('Sampled H/U/n/u stems retain intended weight; proportional widths remain distinct.')
+
+# Measure perpendicular thickness on separate portions of the compiled legs.
+source=json.loads((OUT/'outlines.json').read_text())
+for char in 'wWx':
+    spec=source['strokeSkeletons'][char];path=spec['paths'][0]
+    a,b=path[0],path[1];dx,dy=b[0]-a[0],b[1]-a[1];length=math.hypot(dx,dy)
+    glyph=font['glyf'][font.getBestCmap()[ord(char)]];outline=Polygon();start=0
+    for end in glyph.endPtsOfContours:
+        outline=outline.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
+    raw_min=min(x for ring in source['glyphs'][char]['contours'] for x,y in ring)
+    offset=glyph.xMin-raw_min;thickness=spec['perpendicularThickness']
+    for t in ([.25,.75] if char=='x' else [.35,.55]):
+        cx=a[0]+dx*t+offset;cy=700-(a[1]+dy*t);nx=dy/length;ny=dx/length
+        extent=thickness/2+8
+        measured=outline.intersection(LineString([(cx-nx*extent,cy-ny*extent),(cx+nx*extent,cy+ny*extent)])).length
+        assert abs(measured-thickness)<3,(char,t,'uneven diagonal',measured,thickness)
+assert manifest['kerningPairs']['Yo']==-210
+print('W/w/x diagonal thickness sampled at two positions; Yo spacing correction verified.')
+
+# Check actual ink separation, not just bounding-box or advance differences.
+from shapely.affinity import translate
+for entry in manifest['weights']:
+    f=TTFont(OUT/f'Hex6Sans-{entry["style"]}.ttf')
+    def ink(char):
+        glyph=f['glyf'][f.getBestCmap()[ord(char)]];result=Polygon();start=0
+        for end in glyph.endPtsOfContours:
+            result=result.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
+        return result
+    for pair in ['Yo','Ya','Ye','Yu','Yi','Yn','Yr','Yw']:
+        left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'][pair]
+        assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
+print('Y/lowercase ink separation verified in all five weights, including the i dot.')
