@@ -1,13 +1,13 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "status": "sketch-based-typeface-prototype",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "outlines": "assets/fonts/hex6-sans/outlines.json",
   "characters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ –—‘’“”·•",
   "characterCount": 104,
-  "tracedCharacterCount": 90,
-  "refinedCharacterCount": 69,
+  "tracedCharacterCount": 62,
+  "refinedCharacterCount": 62,
   "capHeight": 700,
   "xHeight": 500,
   "unitsPerEm": 1000,
@@ -101,64 +101,64 @@
       35
     ],
     "!": [
-      35,
-      35
+      38,
+      38
     ],
     "\"": [
-      35,
-      35
+      38,
+      38
     ],
     "#": [
-      35,
-      35
+      38,
+      38
     ],
     "$": [
-      35,
-      35
+      38,
+      38
     ],
     "%": [
-      35,
-      35
+      38,
+      38
     ],
     "&": [
-      35,
-      35
+      38,
+      38
     ],
     "'": [
-      35,
-      35
+      38,
+      38
     ],
     "(": [
-      35,
-      35
+      38,
+      38
     ],
     ")": [
-      35,
-      35
+      38,
+      38
     ],
     "*": [
-      35,
-      35
+      38,
+      38
     ],
     "+": [
-      35,
-      35
+      38,
+      38
     ],
     ",": [
-      35,
-      35
+      38,
+      38
     ],
     "-": [
-      35,
-      35
+      38,
+      38
     ],
     ".": [
-      35,
-      35
+      38,
+      38
     ],
     "/": [
-      35,
-      35
+      38,
+      38
     ],
     "0": [
       35,
@@ -201,32 +201,32 @@
       35
     ],
     ":": [
-      35,
-      35
+      38,
+      38
     ],
     ";": [
-      35,
-      35
+      38,
+      38
     ],
     "<": [
-      35,
-      35
+      38,
+      38
     ],
     "=": [
-      35,
-      35
+      38,
+      38
     ],
     ">": [
-      35,
-      35
+      38,
+      38
     ],
     "?": [
-      35,
-      35
+      38,
+      38
     ],
     "@": [
-      35,
-      35
+      38,
+      38
     ],
     "A": [
       25,
@@ -333,28 +333,28 @@
       35
     ],
     "[": [
-      35,
-      35
+      38,
+      38
     ],
     "\\": [
-      35,
-      35
+      38,
+      38
     ],
     "]": [
-      35,
-      35
+      38,
+      38
     ],
     "^": [
-      35,
-      35
+      38,
+      38
     ],
     "_": [
-      35,
-      35
+      38,
+      38
     ],
     "`": [
-      35,
-      35
+      38,
+      38
     ],
     "a": [
       35,
@@ -461,56 +461,56 @@
       35
     ],
     "{": [
-      35,
-      35
+      38,
+      38
     ],
     "|": [
-      35,
-      35
+      38,
+      38
     ],
     "}": [
-      35,
-      35
+      38,
+      38
     ],
     "~": [
-      35,
-      35
+      38,
+      38
     ],
     " ": [
       35,
       35
     ],
     "–": [
-      35,
-      35
+      38,
+      38
     ],
     "—": [
-      35,
-      35
+      38,
+      38
     ],
     "‘": [
-      35,
-      35
+      38,
+      38
     ],
     "’": [
-      35,
-      35
+      38,
+      38
     ],
     "“": [
-      35,
-      35
+      38,
+      38
     ],
     "”": [
-      35,
-      35
+      38,
+      38
     ],
     "·": [
-      35,
-      35
+      38,
+      38
     ],
     "•": [
-      35,
-      35
+      38,
+      38
     ]
   },
   "proportionCorrections": {
@@ -842,5 +842,67 @@
       ]
     }
   },
+  "symbolMirrorPairs": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "<",
+      ">"
+    ],
+    [
+      "/",
+      "\\"
+    ],
+    [
+      "‘",
+      "’"
+    ],
+    [
+      "“",
+      "”"
+    ]
+  ],
+  "symbolStrokeWeights": [
+    {
+      "style": "Light",
+      "stem": 65,
+      "bar": 56,
+      "dot": 72
+    },
+    {
+      "style": "Regular",
+      "stem": 120,
+      "bar": 100,
+      "dot": 110
+    },
+    {
+      "style": "Medium",
+      "stem": 132,
+      "bar": 110,
+      "dot": 118
+    },
+    {
+      "style": "Bold",
+      "stem": 145,
+      "bar": 120,
+      "dot": 128
+    },
+    {
+      "style": "ExtraBold",
+      "stem": 160,
+      "bar": 132,
+      "dot": 140
+    }
+  ],
   "notes": "Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed."
 }

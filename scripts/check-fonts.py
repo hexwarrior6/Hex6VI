@@ -90,3 +90,28 @@ for entry in manifest['weights']:
         left,right=pair;advance=f['hmtx'][f.getBestCmap()[ord(left)]][0]+manifest['kerningPairs'][pair]
         assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
 print('HA and Y/lowercase ink separation verified in all five weights, including the i dot.')
+
+# Every symbol is native straight geometry, and pairs must match exactly after
+# integer rounding, not merely share a nominal stroke width or bounding box.
+from shapely.affinity import scale
+symbols=[c for c in manifest['characters'] if not c.isalnum() and not c.isspace()]
+assert len(symbols)==40
+for entry in manifest['weights']:
+    f=TTFont(OUT/f'Hex6Sans-{entry["style"]}.ttf')
+    for c in symbols:
+        g=f['glyf'][f.getBestCmap()[ord(c)]]
+        assert all(flag&1 for flag in g.flags),(entry['style'],c,'symbol curve')
+        start=0
+        for end in g.endPtsOfContours:
+            points=list(g.coordinates[start:end+1]);start=end+1
+            assert min(math.dist(a,b) for a,b in zip(points,points[1:]+points[:1]))>=12,(entry['style'],c,'symbol micro edge')
+    for a,b in manifest['symbolMirrorPairs']:
+        left=ink(a);right=ink(b)
+        reflected=scale(left,xfact=-1,yfact=1,origin=((left.bounds[0]+left.bounds[2])/2,0))
+        assert reflected.symmetric_difference(right).area==0,(entry['style'],a+b,'asymmetric pair')
+        assert f['hmtx'][f.getBestCmap()[ord(a)]]==f['hmtx'][f.getBestCmap()[ord(b)]],(a,b,'paired metrics')
+    rule=next(r for r in manifest['symbolStrokeWeights'] if r['style']==entry['style'])
+    assert f['glyf'][f.getBestCmap()[ord('|')]].xMax-f['glyf'][f.getBestCmap()[ord('|')]].xMin==rule['stem']
+    plus=ink('+');x=plus.bounds[0]+100
+    assert abs(plus.intersection(LineString([(x,150),(x,550)])).length-rule['bar'])<=1
+print('All 200 symbol glyphs: clean straight contours, seven exact mirrored pairs and sampled stroke weights pass.')

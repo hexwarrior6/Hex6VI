@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.4 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.5 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -60,3 +60,13 @@ H–A receives -75 units of pair kerning. A's inclined left edge creates a large
 Uppercase base outlines receive a four-unit inward optical correction, reducing stem thickness by approximately eight units. Regular H changes from 165 to 157 units, close to lowercase n's 154. This is not a numerical change to the CSS weight setting; all five named weights remain available. Lowercase geometry, its optical correction, and the x/w construction remain unchanged. The wordmark is independent.
 
 The word proof now includes HAM and HA beside mixed-case phrases. Intentional master regeneration adds `scripts/refine-font-capitals.py` after `scripts/refine-font-rhythm.py`.
+
+## Complete symbol reconstruction in 1.1.5
+
+All 32 printable ASCII punctuation characters and the eight existing additional marks (en/em dash, left/right single/double quotation marks, middle dot and bullet) now have native straight-edged geometry in all five weights. Letters, digits, their spacing and pair kerning retain the accepted 1.1.4 data.
+
+`refine-font-symbols.py` records five symbol masters rather than deriving small punctuation through global offsets. Regular stems, horizontal bars and dots use 120, 100 and 110 units; each weight has explicit dimensions. Dense forms such as the percent counters and asterisk use optical reductions to avoid congestion. Brackets share an 800-unit vertical span; each closing pair is reflected from its opening master. The compiler repeats the reflection after rounding/cleanup so both final glyphs and advances are exact matches. Horizontal or diagonal terminal cuts are deliberate; raster stair steps are removed.
+
+The complete 40-character row appears in the reader, with horizontal scrolling when needed. `symbols-proof.svg` shows the complete row, paired symbols and real text in all five weights. Tests verify 200 symbol glyphs, straight segments, absence of micro edges, exact mirror geometry/metrics and sampled vertical/horizontal thickness. Inspect complex &, @, $ and % at intended sizes as well as enlarged outlines.
+
+To intentionally regenerate the full master, run `refine-font-symbols.py` after the capital correction step. Normal builds continue to use the saved master; no new runtime dependency is required.

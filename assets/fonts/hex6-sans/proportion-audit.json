@@ -1,5 +1,5 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "reference": "Oxanium SemiBold, unmodified official TTF",
   "method": "Actual compiled font ink bounds, advance and signed contour area; relative widths compare within each face. Reference is a guide, not a matching target.",
   "glyphs": [
@@ -17,12 +17,12 @@
     {
       "character": "!",
       "hex6": {
-        "advance": 192,
-        "inkWidth": 122,
+        "advance": 196,
+        "inkWidth": 120,
         "height": 700,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.8214
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.8155
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -34,19 +34,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.152,
+        "hex6": 0.15,
         "reference": 0.243
       }
     },
     {
       "character": "\"",
       "hex6": {
-        "advance": 280,
-        "inkWidth": 210,
-        "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.619
+        "advance": 394,
+        "inkWidth": 318,
+        "height": 205,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.524
       },
       "oxaniumSemiBold": {
         "advance": 433,
@@ -58,19 +58,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.262,
+        "hex6": 0.397,
         "reference": 0.568
       }
     },
     {
       "character": "#",
       "hex6": {
-        "advance": 800,
-        "inkWidth": 730,
-        "height": 730,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5175
+        "advance": 626,
+        "inkWidth": 550,
+        "height": 716,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5866
       },
       "oxaniumSemiBold": {
         "advance": 675,
@@ -82,19 +82,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.91,
+        "hex6": 0.686,
         "reference": 1.075
       }
     },
     {
       "character": "$",
       "hex6": {
-        "advance": 903,
-        "inkWidth": 833,
-        "height": 820,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.6117
+        "advance": 616,
+        "inkWidth": 540,
+        "height": 855,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5115
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -106,19 +106,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 1.039,
+        "hex6": 0.673,
         "reference": 0.852
       }
     },
     {
       "character": "%",
       "hex6": {
-        "advance": 907,
-        "inkWidth": 837,
-        "height": 715,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.362
+        "advance": 648,
+        "inkWidth": 572,
+        "height": 758,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.3437
       },
       "oxaniumSemiBold": {
         "advance": 874,
@@ -130,19 +130,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 1.044,
+        "hex6": 0.713,
         "reference": 1.499
       }
     },
     {
       "character": "&",
       "hex6": {
-        "advance": 740,
-        "inkWidth": 670,
-        "height": 700,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.499
+        "advance": 654,
+        "inkWidth": 578,
+        "height": 695,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5685
       },
       "oxaniumSemiBold": {
         "advance": 670,
@@ -154,19 +154,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.835,
+        "hex6": 0.721,
         "reference": 1.056
       }
     },
     {
       "character": "'",
       "hex6": {
-        "advance": 135,
-        "inkWidth": 65,
-        "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 1.0
+        "advance": 204,
+        "inkWidth": 128,
+        "height": 205,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6509
       },
       "oxaniumSemiBold": {
         "advance": 236,
@@ -178,7 +178,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.081,
+        "hex6": 0.16,
         "reference": 0.198
       }
     },
@@ -186,11 +186,11 @@
       "character": "(",
       "hex6": {
         "advance": 344,
-        "inkWidth": 274,
-        "height": 944,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5058
+        "inkWidth": 268,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.501
       },
       "oxaniumSemiBold": {
         "advance": 335,
@@ -202,7 +202,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.342,
+        "hex6": 0.334,
         "reference": 0.465
       }
     },
@@ -210,11 +210,11 @@
       "character": ")",
       "hex6": {
         "advance": 344,
-        "inkWidth": 274,
-        "height": 944,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5096
+        "inkWidth": 268,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.501
       },
       "oxaniumSemiBold": {
         "advance": 335,
@@ -226,19 +226,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.342,
+        "hex6": 0.334,
         "reference": 0.464
       }
     },
     {
       "character": "*",
       "hex6": {
-        "advance": 480,
-        "inkWidth": 410,
-        "height": 430,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4438
+        "advance": 498,
+        "inkWidth": 422,
+        "height": 440,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4969
       },
       "oxaniumSemiBold": {
         "advance": 509,
@@ -250,19 +250,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.511,
+        "hex6": 0.526,
         "reference": 0.798
       }
     },
     {
       "character": "+",
       "hex6": {
-        "advance": 527,
-        "inkWidth": 457,
-        "height": 456,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.3607
+        "advance": 576,
+        "inkWidth": 500,
+        "height": 500,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.392
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -274,19 +274,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.57,
+        "hex6": 0.623,
         "reference": 0.852
       }
     },
     {
       "character": ",",
       "hex6": {
-        "advance": 161,
-        "inkWidth": 91,
-        "height": 180,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.7105
+        "advance": 203,
+        "inkWidth": 127,
+        "height": 197,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6987
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -298,18 +298,18 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.113,
+        "hex6": 0.158,
         "reference": 0.342
       }
     },
     {
       "character": "-",
       "hex6": {
-        "advance": 405,
-        "inkWidth": 335,
-        "height": 75,
-        "left": 35,
-        "right": 35,
+        "advance": 496,
+        "inkWidth": 420,
+        "height": 100,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -322,18 +322,18 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.418,
+        "hex6": 0.524,
         "reference": 0.548
       }
     },
     {
       "character": ".",
       "hex6": {
-        "advance": 161,
-        "inkWidth": 91,
-        "height": 90,
-        "left": 35,
-        "right": 35,
+        "advance": 186,
+        "inkWidth": 110,
+        "height": 110,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -346,19 +346,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.113,
+        "hex6": 0.137,
         "reference": 0.243
       }
     },
     {
       "character": "/",
       "hex6": {
-        "advance": 694,
-        "inkWidth": 624,
-        "height": 913,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.2177
+        "advance": 555,
+        "inkWidth": 479,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.2724
       },
       "oxaniumSemiBold": {
         "advance": 419,
@@ -370,7 +370,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.778,
+        "hex6": 0.597,
         "reference": 0.708
       }
     },
@@ -617,12 +617,12 @@
     {
       "character": ":",
       "hex6": {
-        "advance": 161,
-        "inkWidth": 91,
-        "height": 490,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.3673
+        "advance": 186,
+        "inkWidth": 110,
+        "height": 470,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4681
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -634,19 +634,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.113,
+        "hex6": 0.137,
         "reference": 0.243
       }
     },
     {
       "character": ";",
       "hex6": {
-        "advance": 192,
-        "inkWidth": 122,
-        "height": 580,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.3758
+        "advance": 203,
+        "inkWidth": 127,
+        "height": 557,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4182
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -658,19 +658,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.152,
+        "hex6": 0.158,
         "reference": 0.342
       }
     },
     {
       "character": "<",
       "hex6": {
-        "advance": 511,
-        "inkWidth": 441,
-        "height": 456,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4229
+        "advance": 479,
+        "inkWidth": 403,
+        "height": 520,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.3471
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -682,19 +682,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.55,
+        "hex6": 0.502,
         "reference": 0.852
       }
     },
     {
       "character": "=",
       "hex6": {
-        "advance": 587,
-        "inkWidth": 517,
-        "height": 304,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5987
+        "advance": 576,
+        "inkWidth": 500,
+        "height": 300,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6667
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -706,19 +706,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.645,
+        "hex6": 0.623,
         "reference": 0.852
       }
     },
     {
       "character": ">",
       "hex6": {
-        "advance": 511,
-        "inkWidth": 441,
-        "height": 441,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4805
+        "advance": 479,
+        "inkWidth": 403,
+        "height": 520,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.3471
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -730,19 +730,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.55,
+        "hex6": 0.502,
         "reference": 0.852
       }
     },
     {
       "character": "?",
       "hex6": {
-        "advance": 527,
-        "inkWidth": 457,
+        "advance": 578,
+        "inkWidth": 502,
         "height": 700,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.3178
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.3442
       },
       "oxaniumSemiBold": {
         "advance": 516,
@@ -754,19 +754,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.57,
+        "hex6": 0.626,
         "reference": 0.796
       }
     },
     {
       "character": "@",
       "hex6": {
-        "advance": 879,
-        "inkWidth": 809,
-        "height": 789,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5524
+        "advance": 696,
+        "inkWidth": 620,
+        "height": 725,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.7666
       },
       "oxaniumSemiBold": {
         "advance": 805,
@@ -778,7 +778,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 1.009,
+        "hex6": 0.773,
         "reference": 1.187
       }
     },
@@ -1497,12 +1497,12 @@
     {
       "character": "[",
       "hex6": {
-        "advance": 374,
-        "inkWidth": 304,
-        "height": 1004,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4964
+        "advance": 306,
+        "inkWidth": 230,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6652
       },
       "oxaniumSemiBold": {
         "advance": 367,
@@ -1514,19 +1514,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.379,
+        "hex6": 0.287,
         "reference": 0.471
       }
     },
     {
       "character": "\\",
       "hex6": {
-        "advance": 709,
-        "inkWidth": 639,
-        "height": 898,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.2449
+        "advance": 555,
+        "inkWidth": 479,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.2724
       },
       "oxaniumSemiBold": {
         "advance": 419,
@@ -1538,19 +1538,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.797,
+        "hex6": 0.597,
         "reference": 0.708
       }
     },
     {
       "character": "]",
       "hex6": {
-        "advance": 374,
-        "inkWidth": 304,
-        "height": 1004,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.5071
+        "advance": 306,
+        "inkWidth": 230,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6652
       },
       "oxaniumSemiBold": {
         "advance": 367,
@@ -1562,19 +1562,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.379,
+        "hex6": 0.287,
         "reference": 0.471
       }
     },
     {
       "character": "^",
       "hex6": {
-        "advance": 520,
-        "inkWidth": 450,
-        "height": 275,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.36
+        "advance": 541,
+        "inkWidth": 465,
+        "height": 328,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.3843
       },
       "oxaniumSemiBold": {
         "advance": 556,
@@ -1586,18 +1586,18 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.561,
+        "hex6": 0.58,
         "reference": 0.908
       }
     },
     {
       "character": "_",
       "hex6": {
-        "advance": 618,
-        "inkWidth": 548,
-        "height": 75,
-        "left": 35,
-        "right": 35,
+        "advance": 636,
+        "inkWidth": 560,
+        "height": 100,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -1610,19 +1610,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.683,
+        "hex6": 0.698,
         "reference": 0.935
       }
     },
     {
       "character": "`",
       "hex6": {
-        "advance": 250,
-        "inkWidth": 180,
-        "height": 160,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4167
+        "advance": 204,
+        "inkWidth": 128,
+        "height": 205,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.6509
       },
       "oxaniumSemiBold": {
         "advance": 500,
@@ -1634,7 +1634,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.224,
+        "hex6": 0.16,
         "reference": 0.374
       }
     },
@@ -2345,12 +2345,12 @@
     {
       "character": "{",
       "hex6": {
-        "advance": 466,
-        "inkWidth": 396,
-        "height": 1004,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4516
+        "advance": 380,
+        "inkWidth": 304,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4758
       },
       "oxaniumSemiBold": {
         "advance": 406,
@@ -2362,18 +2362,18 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.494,
+        "hex6": 0.379,
         "reference": 0.609
       }
     },
     {
       "character": "|",
       "hex6": {
-        "advance": 135,
-        "inkWidth": 65,
-        "height": 795,
-        "left": 35,
-        "right": 35,
+        "advance": 196,
+        "inkWidth": 120,
+        "height": 800,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -2386,19 +2386,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.081,
+        "hex6": 0.15,
         "reference": 0.198
       }
     },
     {
       "character": "}",
       "hex6": {
-        "advance": 435,
-        "inkWidth": 365,
-        "height": 989,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.3927
+        "advance": 380,
+        "inkWidth": 304,
+        "height": 800,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4758
       },
       "oxaniumSemiBold": {
         "advance": 406,
@@ -2410,19 +2410,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.455,
+        "hex6": 0.379,
         "reference": 0.609
       }
     },
     {
       "character": "~",
       "hex6": {
-        "advance": 600,
-        "inkWidth": 530,
-        "height": 195,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.4982
+        "advance": 613,
+        "inkWidth": 537,
+        "height": 214,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.4836
       },
       "oxaniumSemiBold": {
         "advance": 578,
@@ -2434,7 +2434,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.661,
+        "hex6": 0.67,
         "reference": 0.938
       }
     },
@@ -2452,11 +2452,11 @@
     {
       "character": "–",
       "hex6": {
-        "advance": 670,
-        "inkWidth": 600,
-        "height": 65,
-        "left": 35,
-        "right": 35,
+        "advance": 726,
+        "inkWidth": 650,
+        "height": 100,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -2469,18 +2469,18 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.748,
+        "hex6": 0.81,
         "reference": 0.935
       }
     },
     {
       "character": "—",
       "hex6": {
-        "advance": 970,
+        "advance": 976,
         "inkWidth": 900,
-        "height": 65,
-        "left": 35,
-        "right": 35,
+        "height": 100,
+        "left": 38,
+        "right": 38,
         "inkCoverage": 1.0
       },
       "oxaniumSemiBold": {
@@ -2500,12 +2500,12 @@
     {
       "character": "‘",
       "hex6": {
-        "advance": 135,
-        "inkWidth": 65,
+        "advance": 225,
+        "inkWidth": 149,
         "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 1.0
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5948
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -2517,19 +2517,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.081,
+        "hex6": 0.186,
         "reference": 0.346
       }
     },
     {
       "character": "’",
       "hex6": {
-        "advance": 135,
-        "inkWidth": 65,
+        "advance": 225,
+        "inkWidth": 149,
         "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 1.0
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5948
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -2541,19 +2541,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.081,
+        "hex6": 0.186,
         "reference": 0.346
       }
     },
     {
       "character": "“",
       "hex6": {
-        "advance": 280,
-        "inkWidth": 210,
+        "advance": 415,
+        "inkWidth": 339,
         "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.619
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5228
       },
       "oxaniumSemiBold": {
         "advance": 477,
@@ -2565,19 +2565,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.262,
+        "hex6": 0.423,
         "reference": 0.731
       }
     },
     {
       "character": "”",
       "hex6": {
-        "advance": 280,
-        "inkWidth": 210,
+        "advance": 415,
+        "inkWidth": 339,
         "height": 210,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 0.619
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.5228
       },
       "oxaniumSemiBold": {
         "advance": 477,
@@ -2589,19 +2589,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.262,
+        "hex6": 0.423,
         "reference": 0.731
       }
     },
     {
       "character": "·",
       "hex6": {
-        "advance": 160,
-        "inkWidth": 90,
-        "height": 90,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 1.0
+        "advance": 155,
+        "inkWidth": 79,
+        "height": 80,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.8734
       },
       "oxaniumSemiBold": {
         "advance": 271,
@@ -2613,19 +2613,19 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.112,
+        "hex6": 0.099,
         "reference": 0.243
       }
     },
     {
       "character": "•",
       "hex6": {
-        "advance": 160,
-        "inkWidth": 90,
-        "height": 90,
-        "left": 35,
-        "right": 35,
-        "inkCoverage": 1.0
+        "advance": 230,
+        "inkWidth": 154,
+        "height": 154,
+        "left": 38,
+        "right": 38,
+        "inkCoverage": 0.8651
       },
       "oxaniumSemiBold": {
         "advance": 365,
@@ -2637,7 +2637,7 @@
       },
       "relativeToAnchor": {
         "anchor": "H",
-        "hex6": 0.112,
+        "hex6": 0.192,
         "reference": 0.409
       }
     }

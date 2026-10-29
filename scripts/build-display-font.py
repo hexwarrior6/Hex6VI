@@ -6,6 +6,8 @@ other weights are optical outline expansions/contractions of that same master.
 from pathlib import Path
 import json
 import math
+from copy import deepcopy
+from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from shapely.geometry import Polygon, MultiPolygon, GeometryCollection
 from shapely.ops import unary_union
 from fontTools.fontBuilder import FontBuilder
@@ -100,7 +102,8 @@ for style,weight,delta in WEIGHTS:
     outlines={};metrics={}
     for char,definition in characters.items():
         pen=TTGlyphPen(None)
-        shape,effective_delta=weighted(base_geometry[char],delta)
+        symbol=source.get('symbolMasters',{}).get(style,{}).get(char)
+        shape,effective_delta=(geometry(symbol['contours']),0) if symbol else weighted(base_geometry[char],delta)
         margin_left,margin_right=source.get('spacing',{}).get(char,[35,35])
         left=margin_left-shape.bounds[0] if not shape.is_empty else 0
         for p in parts(shape):
@@ -114,6 +117,15 @@ for style,weight,delta in WEIGHTS:
         else:lsb=0
         advance=glyph.xMax+margin_right if glyph.numberOfContours else 270
         outlines[names[char]]=glyph;metrics[names[char]]=(advance,lsb)
+    # Mirror after integer rounding and contour cleanup, so paired glyphs are
+    # exact geometric reflections at every weight, including asymmetric joins.
+    for opening,closing in source.get('symbolMirrorPairs',[]):
+        original=outlines[names[opening]];mirrored=deepcopy(original)
+        coords=[];start=0
+        for end in original.endPtsOfContours:
+            coords.extend([(original.xMin+original.xMax-x,y) for x,y in reversed(original.coordinates[start:end+1])]);start=end+1
+        mirrored.coordinates=GlyphCoordinates(coords);mirrored.recalcBounds(None)
+        outlines[names[closing]]=mirrored;metrics[names[closing]]=metrics[names[opening]]
     pen=TTGlyphPen(None)
     append_ring(pen,[(0,0),(600,0),(600,700),(0,700),(0,0)],35)
     append_ring(pen,[(80,80),(520,80),(520,620),(80,620),(80,80)],35,True)
@@ -121,7 +133,7 @@ for style,weight,delta in WEIGHTS:
     fb.setupGlyf(outlines)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950,descent=-300,lineGap=0)
-    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.1.4','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.104','copyright':'Custom typeface reconstructed for the Hex6 personal visual system.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
+    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.1.5','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.105','copyright':'Custom typeface reconstructed for the Hex6 personal visual system.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
     fb.font['name'].setName('Hex6 Sans',16,3,1,0x409)
     fb.font['name'].setName(style,17,3,1,0x409)
     fb.setupOS2(sTypoAscender=950,sTypoDescender=-300,sTypoLineGap=0,usWinAscent=950,usWinDescent=300,sxHeight=500,sCapHeight=700,usWeightClass=weight,fsType=0,fsSelection=0x20 if weight>=700 else (0x40 if weight==400 else 0))
@@ -137,5 +149,5 @@ for style,weight,delta in WEIGHTS:
     check=TTFont(ttf)
     assert all(c in check.getBestCmap() for c in range(32,127))
     print(f'{style}: {len(characters)} characters → {ttf.name}')
-manifest={'family':'Hex6 Sans','version':'1.1.4','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
+manifest={'family':'Hex6 Sans','version':'1.1.5','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolStrokeWeights':source.get('symbolStrokeWeights',[]),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
 (OUT/'specimen.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
