@@ -46,6 +46,7 @@ for entry in manifest['weights']:
 assert len(shapes)==1
 with zipfile.ZipFile(OUT/'Hex6Sans-Regular.zip') as archive:
     assert archive.testzip() is None
+    assert set(archive.namelist())==set(manifest['files']+['specimen.svg','OFL-Oxanium.txt','README.txt'])
     for name in manifest['files']:
         assert archive.read(name)==(OUT/name).read_bytes()
 print('Regular-only font and complete ZIP verified.')
@@ -148,8 +149,20 @@ assert pipe_widths==sorted(set(pipe_widths))
 print('All 40 symbols retain reference topology and mirror curves; symbol stems track Regular letter weight; dotted 0 remains distinct from O.')
 
 # Full alphabet Cartesian-product regression, including repeated letters.
-import csv
-with (OUT/'pair-spacing-audit.csv').open() as file:rows=list(csv.DictReader(file))
+profiles={};shapes={};advances={}
+for char in string.ascii_letters:
+    shape=ink(char);shapes[char]=shape
+    advances[char]=font['hmtx'][font.getBestCmap()[ord(char)]][0]
+    profiles[char]=[]
+    for y in range(80,461,20):
+        cut=shape.intersection(LineString([(-500,y),(2000,y)]))
+        profiles[char].append(cut.bounds if not cut.is_empty else None)
+rows=[]
+for a in string.ascii_letters:
+    for b in string.ascii_letters:
+        offset=advances[a]+manifest['kerningPairs'].get(a+b,0)
+        gaps=[offset+y[0]-x[2] for x,y in zip(profiles[a],profiles[b]) if x and y]
+        rows.append({'pair':a+b,'inkClearance':shapes[a].distance(translate(shapes[b],xoff=offset)),'bodyGapMean':sum(gaps)/len(gaps)})
 assert len(rows)==52*52 and len({r['pair'] for r in rows})==52*52
 assert all(float(r['inkClearance'])>10 for r in rows)
 lookup={r['pair']:r for r in rows}

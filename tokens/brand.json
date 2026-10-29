@@ -1,6 +1,6 @@
 {
   "name": "Hex6",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "source": "assets/reference/hex6-visual-direction.png",
   "tagline": {
     "zh": "探索更多，创造更好的自己。",
@@ -41,20 +41,15 @@
       ],
       "coverage": "104 mapped characters, including printable Basic Latin",
       "usage": "Display titles and short captions. Use the separate fixed SVG for the Hex6 wordmark.",
-      "fallback": "Arial, sans-serif"
+      "fallback": "system-ui, sans-serif"
     },
     "chinese": {
       "primary": "Smiley Sans",
       "primaryName": "得意黑",
-      "status": "candidate-preview",
+      "status": "active",
       "woff2": "assets/fonts/smiley-sans/SmileySans-Oblique.woff2",
-      "alternative": "DingTalk JinBuTi",
-      "alternativeName": "钉钉进步体",
-      "alternativeStatus": "bundled-original-personal-use",
       "usage": "Display titles only; body text and interface use system fonts.",
-      "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
-      "alternativeTtf": "assets/fonts/dingtalk/DingTalk-JinBuTi.ttf",
-      "alternativeNotice": "assets/fonts/dingtalk/Legal-Notice.pdf"
+      "fallback": "PingFang SC, Microsoft YaHei, sans-serif"
     }
   },
   "motion": {
@@ -73,7 +68,7 @@
     "wordmark": "assets/marks/wordmark.svg",
     "wordmarkOnLight": "assets/marks/wordmark-dark.svg",
     "wordmarkStatus": "approved-outline-v1",
-    "signature": "assets/marks/signature-draft.svg",
+    "signature": "assets/marks/signature.svg",
     "signatureStatus": "provisional-reconstruction",
     "wordmarkMonoLight": "assets/marks/wordmark-mono-light.svg",
     "wordmarkMonoDark": "assets/marks/wordmark-mono-dark.svg"

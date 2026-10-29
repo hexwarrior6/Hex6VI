@@ -1,0 +1,10 @@
+{
+  "mountain-road.jpg": {
+    "provider": "Lorem Picsum",
+    "photoId": "1018",
+    "source": "https://picsum.photos/id/1018/1600/1000",
+    "usage": "Bundled default photography preview; not a Hex6 original photograph.",
+    "author": "Andrew Ridley",
+    "original": "https://unsplash.com/photos/Kt5hRENuotI"
+  }
+}

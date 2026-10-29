@@ -1,55 +1,50 @@
 # Hex6 · Personal Visual System
 
-A reusable personal visual identity and asset library, presented as an interactive A4 specimen book. The visual direction comes from the supplied **Hex6 探索者品牌视觉系统** reference image.
+A personal visual identity and reusable asset library, presented as an interactive A4 manual. It brings together the Hex6 wordmark, color palette, typography, motion and photography signatures.
 
 ## Run locally
 
 Requires Node.js 20 or newer. No package installation or external service is needed.
 
 ```sh
-cd /Users/zhuyuhao/ZYHCodeSpace/hex6-vi
 npm start
 ```
 
-Open **http://localhost:4173**. Set `PORT` to use a different port. The preview binds to the local machine only.
+Open **http://localhost:4173**. Set `PORT` to use another port. The server binds to the local machine only.
 
 ```sh
 npm run check
 ```
 
-## The specimen book
+## The manual
 
-- Nine chapters: cover, identity, color, Chinese typography, original Latin display type, motion, photography, assets, and original reference.
-- Single-page and continuous reading; chapter links are addressable by URL hash.
-- A4 print layout. The print button prints all nine pages, including chapters hidden in single-page mode. Enable background graphics and disable browser headers/footers for the intended result.
-- Editable motion title and replay. Reduced-motion preferences are respected. This is a browser specimen, not a video renderer.
-- Local image upload, the approved SVG wordmark with an optional original-font caption, original-color and monochrome variants, photo PNG and transparent watermark PNG exports, and downloadable template parameters. Preview and export share one Canvas renderer. Export keeps the input aspect ratio and limits the long edge to 4096 px. It re-encodes pixels and does not preserve HDR or original metadata. Files are not uploaded or added to the library.
+Nine chapters cover the introduction, identity, color, Chinese typography, English typography, motion, photography, assets and original visual direction. Navigate by chapter, read continuously, or print the complete manual as nine A4 pages. For PDF output, enable background graphics and disable browser headers and footers.
 
-## Sources and reuse
+Chinese display text uses **Smiley Sans / 得意黑**; English display text uses **Hex6 Sans Regular**. Body copy and controls use a shared system font stack. The fixed SVG wordmark is independent of the fonts.
 
-| Path | Purpose |
+The photography chapter starts with a bundled landscape from Lorem Picsum. Upload a local photograph to adjust the signature's style, color, position, size, opacity and margin. Export a signed photo, transparent watermark or reusable JSON settings. Images stay on the local machine; uploads are not added to the repository. PNG export keeps the input aspect ratio, limits the long edge to 4096 px, and does not preserve HDR or original metadata.
+
+The motion chapter provides an editable, replayable title preview and respects reduced-motion preferences. It does not export video. Reusable static SVG assets are available in the asset chapter.
+
+## Repository layout
+
+| Path | Contents |
 | --- | --- |
-| `tokens/brand.json` | Shared palette, font candidates, proposed motion parameters and asset paths |
-| `templates/watermark.json` | Default photography signature recipe |
-| `assets/marks/` | Provisional SVG reconstructions, pending original vectors |
-| `assets/fonts/` | Original Latin font, licensed Smiley Sans, sources and notices |
-| `assets/lockups/`, `assets/templates/` | Font-independent SVG watermark, article and video chapter applications |
-| `assets/reference/` | Unmodified user-supplied visual direction |
-| `index.html`, `app.js`, `typography.js`, `watermark.js`, `styles.css` | Buildless interactive specimen book |
+| `tokens/brand.json` | Shared colors, typography, motion and mark paths |
+| `templates/watermark.json` | Default photography signature settings |
+| `assets/marks/` | Font-independent wordmark variants and personal symbol |
+| `assets/lockups/`, `assets/templates/` | Photography signatures, article cover and video chapter SVGs |
+| `assets/fonts/` | Active fonts, editable Hex6 source, one complete specimen and source notices |
+| `assets/photos/` | Bundled example photograph and source record |
+| `assets/reference/` | Unmodified visual direction and font sketch supplied by the user |
+| `index.html`, `app.js`, `typography.js`, `watermark.js`, `styles.css` | Buildless reader and shared Canvas renderer |
+| `scripts/` | Local server, asset builders and font checks |
 
-The web reader and photography renderer consume the same JSON palette. Motion specimens consume the shared timing, offset, stagger and easing values. Keep reusable files independently accessible so future video, blog and photography tools can use the system without depending on this reader.
+The four-character wordmark is an accepted outline reconstruction from the reference image. The personal symbol is a geometric reconstruction. Avatars, illustrations and wallpapers in the original image remain visual references rather than separate reusable assets.
 
-## Asset status
+## Rebuild assets
 
-The name, visual direction and palette values follow the supplied reference. Color display names are descriptive additions. The wordmark is an **outline reconstruction of the large wordmark in the reference**, with no font dependency. It preserves the custom H, e, x and 6 silhouettes; it is a manual trace from a raster reference, not the original vector master. `wordmark.svg` is for dark backgrounds and `wordmark-dark.svg` is for light backgrounds. Rebuild both from the shared paths with `node scripts/build-wordmark.mjs`. The signature remains a **geometric reconstruction**. The wordmark outline has been accepted by the user; the signature remains provisional. All applications reuse the accepted SVG. Original master files can replace these sources later without re-typesetting the logo.
-
-Chinese display specimens now use real **Smiley Sans / 得意黑** and **DingTalk JinBuTi / 钉钉进步体**. Smiley Sans is included with its OFL license. DingTalk's unmodified font and original legal notice are archived together in `assets/fonts/dingtalk/` and tracked in this personal-use Git repository. The optional font chooser can also load a local copy into browser memory. See [font sources and conditions](assets/fonts/README.md). The comparison choice changes display headings only; body text and interface controls keep system fonts.
-
-**Hex6 Sans 1.2.0** retains the accepted proportional Latin letter design, with a dotted zero to distinguish it from O. All 40 symbols adapt mature Oxanium outlines, preserving genuine curves, native weight interpolation and optical spacing. Original Oxanium binaries, OFL notices and attribution remain bundled. The typeface has one approved weight, Regular, with 104 characters in TTF/WOFF2, a Regular-only ZIP and actual-font proofs; the reader offers a complete symbol row and an Oxanium comparison. The accepted SVG wordmark remains independent. See [font sources](assets/fonts/README.md).
-
-## Rebuild the original font and application SVGs
-
-Running the reader requires only Node.js. Rebuilding font sources additionally requires a small Python development environment:
+Running the reader needs only Node.js. Rebuilding font sources requires Python and the small development dependencies in `scripts/requirements-fonts.txt`:
 
 ```sh
 python3 -m venv .venv-fonts
@@ -57,22 +52,10 @@ python3 -m venv .venv-fonts
 npm run assets:wordmark
 .venv-fonts/bin/python scripts/build-display-font.py
 .venv-fonts/bin/python scripts/build-application-assets.py
-.venv-fonts/bin/python scripts/build-font-audit.py
-.venv-fonts/bin/python scripts/build-letter-spacing-proof.py
 .venv-fonts/bin/python scripts/build-font-specimen.py
 .venv-fonts/bin/python scripts/check-fonts.py
 ```
 
-The editable master is `assets/fonts/hex6-sans/outlines.json`. The build produces Regular only. Edit this master and its reference-symbol profiles directly; the approved font binaries remain independently usable.
+The editable font master is `assets/fonts/hex6-sans/outlines.json`. Only Regular is produced. The complete sample is `specimen.svg`; the ZIP contains the installable TTF, web WOFF2, sample and required source notice. Automated checks measure all 2,704 letter pairs directly from the compiled font without retaining intermediate proof files.
 
-The application SVGs contain actual paths, with no font installation or external resources required. Templates and font sources remain editable. Original third-party fonts and their license notices remain together in the repository.
-
-A4 composition, typography scale, clear space, motion parameters and photography templates are first-version proposals. Avatars, illustrations, wallpapers and product mockups within the source image are references, not independently extracted assets.
-
-This project stays local. No hosting, publication or external upload is part of this workflow. The original first version remains tagged `v0.1.0` in local Git.
-
-`symbols-proof.svg` includes the complete symbol row and 0/O comparisons in Regular. Symbol weight is optically calibrated to the letters, with separate profiles for open and dense symbols. The build uses pinned Python dependencies; the web reader requires only Node.js.
-
-`y-spacing-proof.svg` reviews Y with all 26 lowercase letters and common words. Pair corrections are stored in the editable master; the Regular glyph outlines remain unchanged.
-
-The complete 52 × 52 letter-pair audit is available in `letter-pairs.html` and `pair-spacing-audit.csv`. It includes native-font matrices, j-focused examples and before/after spacing measurements.
+See [font sources](assets/fonts/README.md) and [font construction](assets/fonts/DESIGN.md) for provenance and maintenance. Required notices remain with their font sources. The original first version is preserved in local Git as `v0.1.0`.
