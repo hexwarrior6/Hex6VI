@@ -1,17 +1,16 @@
 # Typography sources
 
-## Hex6 Sans — sketch-based family
+## Hex6 Sans 1.1.6
 
-The previous Explorer Display prototype has been replaced. The new family follows the user-supplied `assets/reference/hex6-sans-sketch.png`: wide proportions, short chamfers, open counters and the supplied uppercase/lowercase structures.
+The accepted Latin letter and numeral direction comes from `assets/reference/hex6-sans-sketch.png`. The family covers 104 characters in five weights, with TTF/WOFF2 files, an archive and actual-font SVG proofs.
 
-- 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
-- `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
-- Version 1.1.5 retains the proportional sketch silhouettes and locally corrects individual widths, edge spacing and U stem weight, with Oxanium as a reference. See [design decisions and actual-font audit](DESIGN.md).
-- Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
-- Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
-- The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
+- Alphabet silhouettes, proportional spacing and mixed-case optical corrections retain the accepted 1.1.4 design.
+- Zero adds an independently sized central dot in each weight. O remains unmarked; the other nine numeral outlines stay unchanged.
+- All 40 symbols now adapt actual Oxanium outlines, with uniform scaling to the Hex6 capital height and native variable-weight interpolation. Genuine quadratic curves are retained rather than approximated with polygons. Mirror pairs remain exact after rounding.
+- Symbols derive from the upstream SIL OFL font. Original source binaries and OFL remain in `oxanium/`. The compiled family embeds attribution and license metadata; `OFL-Oxanium.txt` is included beside the font and in the family ZIP.
+- The accepted wordmark is a separate SVG and is unchanged.
 
-To regenerate contours from the image, run `scripts/trace-font-sketch.py` and then `scripts/refine-font-outlines.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py`, `scripts/build-font-audit.py` and `scripts/build-font-specimen.py`. Re-tracing or re-refining overwrites the normalized contour file, so keep deliberate edits in Git.
+Normal rebuilds run `build-display-font.py`, `build-application-assets.py`, `build-font-audit.py`, `build-font-specimen.py` and `check-fonts.py` from `scripts/`. The saved master references the bundled variable font directly. See [design rules](DESIGN.md) for generation order when intentionally regenerating masters. The historical custom-symbol generator is superseded by `prepare-font-reference-symbols.py`.
 
 ## 得意黑 / Smiley Sans v2.0.1
 
@@ -28,14 +27,12 @@ To regenerate contours from the image, run `scripts/trace-font-sketch.py` and th
 - The reader loads the repository copy directly, without requiring a system installation. The optional chooser can temporarily preview a locally supplied copy.
 - A missing font is labeled as unavailable rather than silently presented as a genuine specimen.
 
-The sketch-based English face is independent of both Chinese font files. The English specimen also offers Smiley Sans as a live alternative for comparison.
+## Oxanium
 
-JetBrains Mono Regular and its original OFL are retained in `jetbrains-mono/` as an archived reference, not as the active font. The monospaced Hex6 experiment remains available in Git history. See [refinement principles](DESIGN.md).
+[Official project](https://sev.dev/fonts/oxanium/) · [Source repository](https://github.com/sevmeyer/oxanium)
 
-Oxanium SemiBold is an unmodified live reference from the author’s official repository, bundled with OFL.txt. It is used for comparison; Hex6 retains its own contours. Apply `scripts/refine-font-proportions.py` after the historical refinement script only when intentionally regenerating the master.
+The unmodified SemiBold TTF is retained as a live comparison; the unmodified variable TTF supplies symbols. Source URLs and hashes are in `sources.json`. Hex6 Light/Regular/Medium/Bold/ExtraBold use Oxanium symbol instances at 300/550/600/700/800, respectively. These are optical matches, not identical numerical CSS weight labels across families.
 
-The 1.1.3 refinement fixes x/W/w diagonal weight, Y-to-lowercase kerning and mixed-case optical balance. See `assets/fonts/hex6-sans/rhythm-proof.svg` for common-word proofs. Intentional master regeneration additionally runs `scripts/refine-font-rhythm.py` after proportion refinement.
+## Archived reference
 
-Version 1.1.5 adds H–A pair spacing and a restrained capital optical-weight reduction. Intentional master regeneration ends with `scripts/refine-font-capitals.py`; normal builds read the saved master.
-
-Version 1.1.5 reconstructs all 40 special symbols in five native weights, with exact mirrored pairs. The English page includes the complete symbol row; `symbols-proof.svg` contains the five-weight proof. Letters and digits retain the accepted 1.1.4 outlines and metrics. Intentional regeneration adds `scripts/refine-font-symbols.py` after the capital step.
+JetBrains Mono Regular and its original OFL remain in `jetbrains-mono/` as an archived comparison. The Hex6 monospaced experiment is recoverable in Git history and is not the active font.

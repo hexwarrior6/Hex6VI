@@ -21,7 +21,7 @@
     "sha256": "6f6a1e15f33d559ff3d0d7dcc8bd9ab25a6dbd8e9bcd29865daf7615a17ea284"
   },
   "hex6Sans": {
-    "version": "1.1.5",
+    "version": "1.1.6",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
     "traceSource": "scripts/trace-font-sketch.py",
@@ -30,7 +30,7 @@
     "proportionSource": "scripts/refine-font-proportions.py",
     "rhythmSource": "scripts/refine-font-rhythm.py",
     "capitalSource": "scripts/refine-font-capitals.py",
-    "symbolSource": "scripts/refine-font-symbols.py"
+    "symbolSource": "scripts/prepare-font-reference-symbols.py"
   },
   "jetbrainsMono": {
     "official": "https://github.com/JetBrains/JetBrainsMono",
@@ -47,7 +47,10 @@
     "file": "oxanium/Oxanium-SemiBold.ttf",
     "source": "https://raw.githubusercontent.com/sevmeyer/oxanium/master/fonts/ttf/Oxanium-SemiBold.ttf",
     "license": "oxanium/OFL.txt",
-    "status": "unmodified-proportion-reference",
-    "sha256": "e2d77ec4ee67b0152166adf5d6393360550a012c2066e0d4589053e14a733cdc"
+    "status": "unmodified-reference-and-symbol-source",
+    "sha256": "e2d77ec4ee67b0152166adf5d6393360550a012c2066e0d4589053e14a733cdc",
+    "variableFile": "oxanium/Oxanium-Variable.ttf",
+    "variableSource": "https://raw.githubusercontent.com/sevmeyer/oxanium/master/fonts/variable/Oxanium%5Bwght%5D.ttf",
+    "variableSha256": "2ce01d946e1e1ffc8d7eecfffbda8623bedd63eaf811a20488c4b69af45babb0"
   }
 }

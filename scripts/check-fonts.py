@@ -91,27 +91,40 @@ for entry in manifest['weights']:
         assert ink(left).distance(translate(ink(right),xoff=advance))>10,(entry['style'],pair,'ink collision')
 print('HA and Y/lowercase ink separation verified in all five weights, including the i dot.')
 
-# Every symbol is native straight geometry, and pairs must match exactly after
-# integer rounding, not merely share a nominal stroke width or bounding box.
-from shapely.affinity import scale
+# Mature symbol outlines retain quadratic curves and native spacing. Compare
+# the compiled geometry/metrics against the source at the chosen weight.
+from fontTools.varLib.instancer import instantiateVariableFont
 symbols=[c for c in manifest['characters'] if not c.isalnum() and not c.isspace()]
 assert len(symbols)==40
+reference=manifest['symbolReference'];closing=dict((b,a) for a,b in manifest['symbolMirrorPairs'])
+pipe_widths=[]
 for entry in manifest['weights']:
     f=TTFont(OUT/f'Hex6Sans-{entry["style"]}.ttf')
+    ref=instantiateVariableFont(TTFont(ROOT/reference['font']),{'wght':reference['weights'][entry['style']]},inplace=True)
     for c in symbols:
         g=f['glyf'][f.getBestCmap()[ord(c)]]
-        assert all(flag&1 for flag in g.flags),(entry['style'],c,'symbol curve')
-        start=0
-        for end in g.endPtsOfContours:
-            points=list(g.coordinates[start:end+1]);start=end+1
-            assert min(math.dist(a,b) for a,b in zip(points,points[1:]+points[:1]))>=12,(entry['style'],c,'symbol micro edge')
+        assert g.numberOfContours>0 and any(flag&1 for flag in g.flags)
+        rc=closing.get(c,c);name=ref.getBestCmap()[ord(rc)];rg=ref['glyf'][name]
+        expected_advance=round(ref['hmtx'][name][0]*reference['scale'])
+        assert f['hmtx'][f.getBestCmap()[ord(c)]][0]==expected_advance,(entry['style'],c,'reference spacing')
+        if not rg.isComposite():
+            assert abs((g.xMax-g.xMin)-(rg.xMax-rg.xMin)*reference['scale'])<=2,(entry['style'],c,'reference width')
     for a,b in manifest['symbolMirrorPairs']:
-        left=ink(a);right=ink(b)
-        reflected=scale(left,xfact=-1,yfact=1,origin=((left.bounds[0]+left.bounds[2])/2,0))
-        assert reflected.symmetric_difference(right).area==0,(entry['style'],a+b,'asymmetric pair')
+        left=f['glyf'][f.getBestCmap()[ord(a)]];right=f['glyf'][f.getBestCmap()[ord(b)]]
+        start=0;points=[];flags=[]
+        for end in left.endPtsOfContours:
+            points.extend((left.xMin+left.xMax-x,y) for x,y in reversed(left.coordinates[start:end+1]))
+            flags.extend(reversed(left.flags[start:end+1]));start=end+1
+        assert points==list(right.coordinates) and flags==list(right.flags),(entry['style'],a+b,'mirror curve')
         assert f['hmtx'][f.getBestCmap()[ord(a)]]==f['hmtx'][f.getBestCmap()[ord(b)]],(a,b,'paired metrics')
-    rule=next(r for r in manifest['symbolStrokeWeights'] if r['style']==entry['style'])
-    assert f['glyf'][f.getBestCmap()[ord('|')]].xMax-f['glyf'][f.getBestCmap()[ord('|')]].xMin==rule['stem']
-    plus=ink('+');x=plus.bounds[0]+100
-    assert abs(plus.intersection(LineString([(x,150),(x,550)])).length-rule['bar'])<=1
-print('All 200 symbol glyphs: clean straight contours, seven exact mirrored pairs and sampled stroke weights pass.')
+    pipe=f['glyf'][f.getBestCmap()[ord('|')]];pipe_widths.append(pipe.xMax-pipe.xMin)
+    zero=f['glyf'][f.getBestCmap()[ord('0')]];letter=f['glyf'][f.getBestCmap()[ord('O')]]
+    assert zero.numberOfContours==3 and letter.numberOfContours==2,(entry['style'],'zero mark')
+    start=0;areas=[]
+    for end in zero.endPtsOfContours:
+        ring=Polygon(zero.coordinates[start:end+1]);areas.append(ring);start=end+1
+    dot=min(areas,key=lambda r:r.area);expected=manifest['zeroMark']['sizes'][entry['style']]
+    assert dot.bounds[2]-dot.bounds[0]==dot.bounds[3]-dot.bounds[1]==expected
+    assert abs(dot.centroid.y-350)<=1
+assert pipe_widths==sorted(set(pipe_widths))
+print('All 200 symbols match reference advances/widths, mirror curves correctly and grow by weight; dotted 0 remains distinct from O.')

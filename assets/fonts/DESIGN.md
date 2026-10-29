@@ -1,6 +1,6 @@
 # Hex6 Sans proportions and spacing
 
-Hex6 Sans 1.1.5 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
+Hex6 Sans 1.1.6 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
 ## Reference
 
@@ -70,3 +70,13 @@ All 32 printable ASCII punctuation characters and the eight existing additional 
 The complete 40-character row appears in the reader, with horizontal scrolling when needed. `symbols-proof.svg` shows the complete row, paired symbols and real text in all five weights. Tests verify 200 symbol glyphs, straight segments, absence of micro edges, exact mirror geometry/metrics and sampled vertical/horizontal thickness. Inspect complex &, @, $ and % at intended sizes as well as enlarged outlines.
 
 To intentionally regenerate the full master, run `refine-font-symbols.py` after the capital correction step. Normal builds continue to use the saved master; no new runtime dependency is required.
+
+## Mature symbol adaptation and dotted zero in 1.1.6
+
+This replaces the custom 1.1.5 symbol masters described above. The current source is the bundled original Oxanium variable font, instantiated at 300/550/600/700/800 for the five Hex6 styles. Its symbols use a single uniform 700/690 scale to match capital height. Original spacing is retained, except that matched closing pairs reflect the opening geometry and metrics. DecomposingRecordingPen and TTGlyphPen preserve quadratic curves and decompose source components; curves must not be turned into short polygon segments. The compiler mirrors both coordinates and on/off-curve flags together.
+
+The compiled family embeds Oxanium attribution and SIL OFL metadata and ships the original notice. This is an openly documented symbol adaptation, not a claim of original drawing. The alphabet, 1–9 and accepted kerning remain unchanged.
+
+Zero keeps its original frame and receives a separate central square dot of 50/90/96/104/112 units. The dot is added after weight generation so its minimum size cannot alter the frame's weight. The dot remains inside the counter with no advance-width change. O retains its unmarked form. Tests check all weights for the extra contour, dot dimensions, source-symbol advances/widths, exact mirrored curves and monotonic symbol weight.
+
+Normal builds read the saved configuration and source TTF. Intentional regeneration ends with `prepare-font-reference-symbols.py` after the historical custom-symbol stage. `symbols-proof.svg` shows every symbol with real text and 0/O comparisons.
