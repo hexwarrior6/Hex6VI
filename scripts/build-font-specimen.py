@@ -57,13 +57,24 @@ content+=f'<rect x="830" y="685" width="710" height="365" rx="12" fill="#eeebe4"
 content+=label('USAGE EXAMPLES',875,725)
 content+=text('Explore',875,815,87,style='Medium')+text('Create',875,895,87,style='Medium')+text('Connect',875,975,87,style='Medium')
 (OUT/'specimen.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-label="Hex6 Sans actual font proof">{content}</svg>\n')
+focus=f'<rect width="1600" height="900" fill="{paper}"/>'
+focus+=label('HEX6 SANS / CLEAN CONTOURS 1.1',60,55)
+focus+=label('REGULAR',60,135)
+for x,char in zip([60,310,560,810,1060,1310],'YMAEUO'):
+    focus+=text(char,x,370,210)
+focus+=f'<path d="M60 420H1540" stroke="#d9d6cd"/>'
+focus+=label('BOLD',60,490)
+for x,char in zip([60,310,560,810,1060,1310],'YMAEUO'):
+    focus+=text(char,x,725,210,style='Bold')
+focus+=text('AVATAR  WAVE  TYPE  Minimum',60,840,52)
+(OUT/'contour-proof.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Hex6 Sans clean contour inspection">{focus}</svg>\n')
 with zipfile.ZipFile(OUT/'Hex6Sans-family.zip','w',zipfile.ZIP_DEFLATED) as archive:
     def add(name,data):
         entry=zipfile.ZipInfo(name)
         entry.compress_type=zipfile.ZIP_DEFLATED
         entry.external_attr=0o644<<16
         archive.writestr(entry,data)
-    for name in manifest['files']+['specimen.json','specimen.svg']:
+    for name in manifest['files']+['specimen.json','specimen.svg','contour-proof.svg']:
         add(name,(OUT/name).read_bytes())
-    add('README.txt',('Hex6 Sans 1.0 - reconstructed from the user-supplied glyph sketch.\nFive weights in TTF and WOFF2. Regular follows the normalized sketch contours; the other weights are optical outline variants.\n104 mapped characters. Supplementary punctuation is constructed. This is a personal typeface prototype, not an original vector master.\nEditable contours and build scripts are maintained in the Hex6 visual-system repository.\n').encode())
+    add('README.txt',('Hex6 Sans 1.1 - geometrically refined from the user-supplied glyph sketch.\nFive weights in TTF and WOFF2. Regular follows the normalized sketch contours; the other weights are optical outline variants.\n104 mapped characters. Supplementary punctuation is constructed. This is a personal typeface prototype, not an original vector master.\nEditable contours and build scripts are maintained in the Hex6 visual-system repository.\n').encode())
 print('Built actual-font SVG proof and five-weight archive.')

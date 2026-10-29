@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import zipfile
+import math
+import string
 from fontTools.ttLib import TTFont
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,6 +25,14 @@ for entry in manifest['weights']:
         if glyph.numberOfContours:
             assert glyph.yMax<=950 and glyph.yMin>=-300,(style,name,glyph.yMin,glyph.yMax)
             assert glyph.xMin>=0 and glyph.xMax<=ttf['hmtx'][name][0],(style,name,glyph.xMin,glyph.xMax)
+            if chr(code) in string.ascii_letters+string.digits:
+                assert all(flag&1 for flag in glyph.flags),(style,name,'unexpected curved segment')
+                start=0
+                for end in glyph.endPtsOfContours:
+                    points=list(glyph.coordinates[start:end+1]);start=end+1
+                    shortest=min(math.dist(a,b) for a,b in zip(points,points[1:]+points[:1]))
+                    assert shortest>=12,(style,name,'micro edge',shortest)
+                assert glyph.xMin==35 and ttf['hmtx'][name][0]-glyph.xMax==35,(style,name,'unbalanced sidebearings')
     shapes.add(bytes(ttf['glyf'][cmap[ord('H')]].compile(ttf['glyf'])))
     print(f'{style}: 104 characters; metadata, TTF/WOFF2 coverage and outline bounds valid')
 assert len(shapes)==5

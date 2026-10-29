@@ -6,12 +6,12 @@ The previous Explorer Display prototype has been replaced. The new family follow
 
 - 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
 - `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
-- Raster stair steps are simplified and intended straight edges are regularized. Baselines and proportions are normalized for typesetting; this is a reconstruction, not an original vector master.
+- Version 1.1 reconstructs all letters and digits as deliberate geometric contours, with continuous long strokes, consistent chamfers and actual-ink sidebearings. Offset-generated micro-bevels are removed across all five weights. Baselines and proportions are normalized for typesetting; this is a reconstruction, not an original vector master.
 - Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
 - Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
 - The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
 
-To regenerate contours from the image, use `scripts/trace-font-sketch.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py` and `scripts/build-font-specimen.py`. Re-tracing overwrites the normalized contour file, so keep deliberate edits in Git.
+To regenerate contours from the image, run `scripts/trace-font-sketch.py` and then `scripts/refine-font-outlines.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py` and `scripts/build-font-specimen.py`. Re-tracing or re-refining overwrites the normalized contour file, so keep deliberate edits in Git.
 
 ## 得意黑 / Smiley Sans v2.0.1
 

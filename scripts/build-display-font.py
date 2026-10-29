@@ -45,7 +45,7 @@ def weighted(base,delta):
         delta=max(delta,-max(0,(shortest-40)/2))
     original_holes=sum(len(p.interiors) for p in parts(base))
     for _ in range(12):
-        result=base.buffer(delta,quad_segs=3,join_style='round') if delta else base
+        result=base.buffer(delta,join_style='mitre',mitre_limit=2) if delta else base
         holes=sum(len(p.interiors) for p in parts(result))
         if not result.is_empty and (delta<=0 or holes>=original_holes):return result,delta
         delta*=.75
@@ -54,25 +54,38 @@ def weighted(base,delta):
 
 def append_ring(pen,coords,left,hole=False):
     points=[tuple(p) for p in list(coords)[:-1]]
+    changed=True
+    while changed and len(points)>3:
+        changed=False
+        for i,a in enumerate(points):
+            b=points[(i+1)%len(points)]
+            if math.dist(a,b)>=24:continue
+            previous=points[i-1];following=points[(i+2)%len(points)]
+            ux,uy=a[0]-previous[0],a[1]-previous[1]
+            vx,vy=following[0]-b[0],following[1]-b[1]
+            denominator=ux*vy-uy*vx
+            if abs(denominator)>1e-8:
+                t=((b[0]-previous[0])*vy-(b[1]-previous[1])*vx)/denominator
+                replacement=(previous[0]+t*ux,previous[1]+t*uy)
+            else:replacement=((a[0]+b[0])/2,(a[1]+b[1])/2)
+            if max(math.dist(replacement,a),math.dist(replacement,b))>70:continue
+            # Offsets can clip an acute join into a microscopic bevel. Restore
+            # its adjacent straight edges instead of emitting another tiny step.
+            if i==len(points)-1:points=[replacement]+points[1:-1]
+            else:points=points[:i]+[replacement]+points[i+2:]
+            changed=True;break
     if (signed_area(points)<0)!=hole:points.reverse()
-    before=[];after=[]
-    for i,(x,y) in enumerate(points):
-        px,py=points[i-1];nx,ny=points[(i+1)%len(points)]
-        prev=math.hypot(px-x,py-y);next_=math.hypot(nx-x,ny-y)
-        radius=min(12,prev*.25,next_*.25)
-        before.append((x+(px-x)*radius/prev,y+(py-y)*radius/prev))
-        after.append((x+(nx-x)*radius/next_,y+(ny-y)*radius/next_))
+    # Native straight segments preserve the designed long strokes. Rounding
+    # every raster vertex used to amplify small steps into visible bumps.
     def convert(p):return (p[0]+left,700-p[1])
-    pen.moveTo(convert(before[0]))
-    for i,point in enumerate(points):
-        if i:pen.lineTo(convert(before[i]))
-        pen.qCurveTo(convert(point),convert(after[i]))
+    pen.moveTo(convert(points[0]))
+    for point in points[1:]:pen.lineTo(convert(point))
     pen.closePath()
 
 
 characters=source['glyphs']
 names={c:f'uni{ord(c):04X}' for c in characters}
-pairs={'AV':-65,'AW':-40,'AY':-60,'AT':-35,'FA':-30,'LT':-40,'PA':-30,'Ta':-35,'Te':-35,'To':-35,'Tr':-25,'VA':-60,'Va':-40,'Vo':-40,'WA':-35,'Wa':-25,'YA':-60,'Ya':-45,'Ye':-45,'Yo':-45,'Ex':-15,'pl':-10,'lo':-10,'or':-10,'re':-10,'Cr':-15,'Co':-10,'Bu':-10,'Yo':-45,'Ne':-15,'xt':-10,'Th':-15}
+pairs={'AV':-65,'AW':-40,'AY':-60,'AT':-35,'FA':-30,'LT':-40,'PA':-30,'Ta':-35,'Te':-35,'To':-35,'Tr':-25,'VA':-60,'Va':-40,'Vo':-40,'WA':-35,'Wa':-25,'YA':-60,'Ya':-45,'Ye':-45,'Yo':-45,'Ex':-15,'pl':-10,'lo':-10,'or':-10,'re':-10,'Cr':-15,'Co':-10,'Bu':-10,'Yo':-45,'Ne':-15,'xt':-10,'Th':-15,'YO':-35,'YU':-25,'MY':-20,'AM':-15,'MA':-10}
 base_geometry={c:geometry(g['contours']) for c,g in characters.items()}
 files=[]
 for style,weight,delta in WEIGHTS:
@@ -83,15 +96,17 @@ for style,weight,delta in WEIGHTS:
     for char,definition in characters.items():
         pen=TTGlyphPen(None)
         shape,effective_delta=weighted(base_geometry[char],delta)
-        left=35+effective_delta
+        left=35-shape.bounds[0] if not shape.is_empty else 0
         for p in parts(shape):
             append_ring(pen,p.exterior.coords,left)
             for hole in p.interiors:append_ring(pen,hole.coords,left,True)
         glyph=pen.glyph()
         if glyph.numberOfContours:
+            glyph.recalcBounds(None)
+            glyph.coordinates.translate((35-glyph.xMin,0))
             glyph.recalcBounds(None);lsb=glyph.xMin
         else:lsb=0
-        advance=round(definition['width']+70+2*effective_delta) if char not in [' ','\u00a0'] else 270
+        advance=glyph.xMax+35 if glyph.numberOfContours else 270
         outlines[names[char]]=glyph;metrics[names[char]]=(advance,lsb)
     pen=TTGlyphPen(None)
     append_ring(pen,[(0,0),(600,0),(600,700),(0,700),(0,0)],35)
@@ -100,7 +115,7 @@ for style,weight,delta in WEIGHTS:
     fb.setupGlyf(outlines)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950,descent=-300,lineGap=0)
-    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.0.0','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.000','copyright':'Custom typeface reconstructed for the Hex6 personal visual system.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
+    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.1.0','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.100','copyright':'Custom typeface reconstructed for the Hex6 personal visual system.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
     fb.font['name'].setName('Hex6 Sans',16,3,1,0x409)
     fb.font['name'].setName(style,17,3,1,0x409)
     fb.setupOS2(sTypoAscender=950,sTypoDescender=-300,sTypoLineGap=0,usWinAscent=950,usWinDescent=300,sxHeight=500,sCapHeight=700,usWeightClass=weight,fsType=0,fsSelection=0x20 if weight>=700 else (0x40 if weight==400 else 0))
@@ -116,5 +131,5 @@ for style,weight,delta in WEIGHTS:
     check=TTFont(ttf)
     assert all(c in check.getBestCmap() for c in range(32,127))
     print(f'{style}: {len(characters)} characters → {ttf.name}')
-manifest={'family':'Hex6 Sans','version':'1.0.0','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum(g['source']=='sketch-grid' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','notes':'Regular is reconstructed from the supplied glyph grid, not the former Explorer Display design. Other weights derive from its outlines with counter-preserving corrections. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
+manifest={'family':'Hex6 Sans','version':'1.1.0','status':'sketch-based-typeface-prototype','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'files':files,'source':'scripts/build-display-font.py','notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Other weights use mitered offsets with counter-preserving corrections; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
 (OUT/'specimen.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
