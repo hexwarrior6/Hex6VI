@@ -6,12 +6,12 @@ The previous Explorer Display prototype has been replaced. The new family follow
 
 - 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
 - `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
-- Version 1.1.1 retains the proportional sketch silhouettes and locally strengthens X/x arms. The 1.1 construction reconstructs all letters and digits as deliberate geometric contours, with continuous long strokes, consistent chamfers and actual-ink sidebearings. Offset-generated micro-bevels are removed across all five weights. Baselines and proportions are normalized for typesetting; this is a reconstruction, not an original vector master.
+- Version 1.1.2 retains the proportional sketch silhouettes and locally corrects individual widths, edge spacing and U stem weight, with Oxanium as a reference. See [design decisions and actual-font audit](DESIGN.md).
 - Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
 - Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
 - The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
 
-To regenerate contours from the image, run `scripts/trace-font-sketch.py` and then `scripts/refine-font-outlines.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py` and `scripts/build-font-specimen.py`. Re-tracing or re-refining overwrites the normalized contour file, so keep deliberate edits in Git.
+To regenerate contours from the image, run `scripts/trace-font-sketch.py` and then `scripts/refine-font-outlines.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py`, `scripts/build-font-audit.py` and `scripts/build-font-specimen.py`. Re-tracing or re-refining overwrites the normalized contour file, so keep deliberate edits in Git.
 
 ## 得意黑 / Smiley Sans v2.0.1
 
@@ -31,3 +31,5 @@ To regenerate contours from the image, run `scripts/trace-font-sketch.py` and th
 The sketch-based English face is independent of both Chinese font files. The English specimen also offers Smiley Sans as a live alternative for comparison.
 
 JetBrains Mono Regular and its original OFL are retained in `jetbrains-mono/` as an archived reference, not as the active font. The monospaced Hex6 experiment remains available in Git history. See [refinement principles](DESIGN.md).
+
+Oxanium SemiBold is an unmodified live reference from the author’s official repository, bundled with OFL.txt. It is used for comparison; Hex6 retains its own contours. Apply `scripts/refine-font-proportions.py` after the historical refinement script only when intentionally regenerating the master.

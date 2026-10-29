@@ -21,12 +21,13 @@
     "sha256": "6f6a1e15f33d559ff3d0d7dcc8bd9ab25a6dbd8e9bcd29865daf7615a17ea284"
   },
   "hex6Sans": {
-    "version": "1.1.1",
+    "version": "1.1.2",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
     "traceSource": "scripts/trace-font-sketch.py",
     "buildSource": "scripts/build-display-font.py",
-    "status": "sketch-based-typeface-prototype"
+    "status": "sketch-based-typeface-prototype",
+    "proportionSource": "scripts/refine-font-proportions.py"
   },
   "jetbrainsMono": {
     "official": "https://github.com/JetBrains/JetBrainsMono",
@@ -36,5 +37,14 @@
     "license": "jetbrains-mono/OFL.txt",
     "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1",
     "status": "unmodified-comparison-reference"
+  },
+  "oxanium": {
+    "official": "https://sev.dev/fonts/oxanium/",
+    "repository": "https://github.com/sevmeyer/oxanium",
+    "file": "oxanium/Oxanium-SemiBold.ttf",
+    "source": "https://raw.githubusercontent.com/sevmeyer/oxanium/master/fonts/ttf/Oxanium-SemiBold.ttf",
+    "license": "oxanium/OFL.txt",
+    "status": "unmodified-proportion-reference",
+    "sha256": "e2d77ec4ee67b0152166adf5d6393360550a012c2066e0d4589053e14a733cdc"
   }
 }

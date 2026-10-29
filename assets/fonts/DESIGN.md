@@ -1,16 +1,42 @@
-# Hex6 Sans refinement principles
+# Hex6 Sans proportions and spacing
 
-The active face is Hex6 Sans 1.1.1: the expressive proportional construction from the supplied sketch, based on the previous 1.1 contours. Preserve the wide silhouettes, diagonal cuts, asymmetric details and original character widths. The generic metric-driven and monospaced redesign was rejected; it remains recoverable in Git history.
+Hex6 Sans 1.1.2 retains the accepted wide, proportional sketch-based silhouettes, diagonal terminals and asymmetric details. The fixed SVG wordmark is independent. Optical adjustments change individual widths and margins, not the overall alphabet skeleton.
 
-Changes in 1.1.1 are limited to slightly stronger X/x arms within the same twelve-point silhouettes. The remaining 102 mapped characters retain their 1.1 master contours. The accepted SVG wordmark stays independent.
+## Reference
 
-## How to refine without losing the design
+[Oxanium by Severin Meyer](https://sev.dev/fonts/oxanium/) is a useful comparison for square bowls, angled cuts and proportional text rhythm. The unmodified SemiBold TTF and original OFL are stored in `oxanium/`; source URLs and a checksum are in `sources.json`. Hex6 uses its own outlines. Oxanium's dimensions are comparative evidence, not values to copy mechanically. The two fonts' weight names do not imply identical visual darkness.
 
-- Repair an isolated notch or short unwanted edge at its existing join. Do not replace the whole glyph with a generic skeleton.
-- Evaluate diagonal weight perpendicular to the stroke and compare its apparent darkness with neighboring letters. Optical corrections can differ between shapes.
-- Keep proportional widths. Inspect word rhythm before changing individual margins or pair spacing; a uniform cell is not a design goal.
-- Inspect both enlarged outlines and actual title/caption sizes. Clean geometry alone does not establish a successful typeface.
+`hex6-sans/proportion-audit.json` records actual ink width, advance, margins, bounding height and ink coverage for all 104 mapped characters, with reference measurements where available. Letter-width ratios use H or n as an anchor within each face, so a narrower reference family is not mistaken for a reason to compress every Hex6 glyph. Ink coverage is descriptive; it cannot by itself judge optical balance.
 
-Useful primary references: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing), [Glyphs stroke construction handbook](https://handbook.glyphsapp.com/strokes/) and [Glyphs sketching guide](https://glyphsapp.com/learn/sketching). Apply their methods to the chosen design; do not use them as a reason to remove its distinctive forms.
+## Current corrections
 
-The editable source is `hex6-sans/outlines.json`. Normal rebuilds run `scripts/build-display-font.py`, `scripts/build-application-assets.py`, `scripts/build-font-specimen.py` and `scripts/check-fonts.py`. The historical trace/refine tools overwrite masters and should only be used when intentionally regenerating contours. Five weights are available as TTF/WOFF2 with actual-font SVG proofs and a ZIP. This personal display prototype maps 104 characters.
+| Glyph | Prior master width | Revised master width | Decision |
+| --- | ---: | ---: | --- |
+| U | 845 | 730 | Narrow counter and match the upright stem more closely to H; preserve inclined tops |
+| u | 659 | 565 | Move stems together while retaining their thickness |
+| W | 1167 | 1080 | Moderate fit of the original zigzag |
+| w | 1114 | 890 | Stronger fit because it dominated lowercase word rhythm |
+| o | 682 | 620 | Reduce excess counter width |
+| s | 659 | 600 | Balance against n/e without losing its cut terminals |
+
+Values are rounded design-space units, not character advances. Forty-two letters receive individual width corrections. Other letters, numbers and punctuation were reviewed through the complete proof and retain their master geometry. Most corrections are smaller than the explicit u/w changes. M/m remain relatively wide to preserve their internal structure. Proportional widths are intentional.
+
+Width fitting keeps outer stem zones intact and adjusts the interior space. W/w are redrawn with the same zigzag and retained terminal widths, rather than horizontally squeezing their oblique strokes. U's stems are 165 units in Regular; sampled H, n and u stems are 165, 160 and 160. These are project-specific optical choices, not a universal type standard. Tiny offset bevels are removed across all weights.
+
+Margins now depend on edge shape: diagonal and open edges use less added space than full upright stems; narrow i/l/I retain slightly larger margins. Pair kerning is applied separately. Inspect mixed-case words and repeated letters at actual title/caption sizes, as well as enlarged outlines.
+
+## Review and rebuild
+
+The reader offers actual Hex6 and Oxanium comparison fonts. `proportion-proof.svg`, `specimen.svg` and `contour-proof.svg` contain paths from compiled fonts. Review `U u w W`, `minimum`, `noononno`, `AVATAR WAVE`, complete alphabets, numbers and punctuation across five weights.
+
+Normal rebuild order:
+
+1. `scripts/build-display-font.py`
+2. `scripts/build-application-assets.py`
+3. `scripts/build-font-audit.py`
+4. `scripts/build-font-specimen.py`
+5. `scripts/check-fonts.py`
+
+The editable master is `hex6-sans/outlines.json`. To intentionally regenerate it, run the historical trace script, `refine-font-outlines.py`, then `refine-font-proportions.py`; these overwrite contour edits. The latter is guarded against applying width corrections twice. Routine builds use the saved master directly.
+
+Further methodological references: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing) and [stroke construction handbook](https://handbook.glyphsapp.com/strokes/). Apply optical corrections to the chosen design rather than substituting a generic skeleton. This personal display prototype covers 104 characters and five weights; further visual refinement remains possible.

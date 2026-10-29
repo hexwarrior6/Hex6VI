@@ -103,3 +103,5 @@
 .cover-art .art-caption,.composition-ink b,.cover-tagline,.motion-content p,.latin-poster h2,.latin-alphabet p,.latin-live-preview{font-weight:var(--font-display-weight)}
 .latin-controls{grid-template-columns:minmax(0,1fr) 180px 110px;gap:14px}
 @media screen and (max-width:760px){.latin-controls{grid-template-columns:1fr}.latin-poster h2{font-size:42px}.composition-ink b{font-size:30px}.motion-content p{font-size:5px}}
+
+@font-face{font-family:"Oxanium Reference";src:url("assets/fonts/oxanium/Oxanium-SemiBold.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
