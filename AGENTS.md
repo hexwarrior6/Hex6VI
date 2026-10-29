@@ -12,7 +12,7 @@
 2. `tokens/brand.json`：颜色、字体、标识路径与动态参数的统一配置。
 3. `assets/fonts/README.md`：按内容和氛围选字体的规则。
 4. `.impeccable.md`：视觉气质、排版方向与已确认的设计约定。
-5. 根据任务读取下表中的模板和资产；修改字体构造时再读 `assets/fonts/DESIGN.md`。
+5. 视频与 MG 任务读 `docs/MOTION.md` 和 `remotion/README.md`；根据任务读取下表中的模板和资产。修改字体构造时再读 `assets/fonts/DESIGN.md`。
 
 设计前查看相关 SVG、字体样张或网页的实际效果，不只凭文件名推断风格。若本任务无法读取仓库或必要资产，说明缺少的访问条件，不声称已完整套用。
 
@@ -22,7 +22,7 @@
 - 配色：以 `tokens/brand.json#colors` 为准。黑与暖白承载内容，橙色强调焦点，山岩灰辅助层级。真实照片可以保留自己的色彩，不必全部改成黑白橙。
 - 字标：直接复用 SVG，等比缩放，根据背景选深底、浅底或单色版本。不要用字体重新打出“Hex6”代替固定字标，不拉伸、不随意改路径或加描边。
 - 留白：沿用手册中的安全距离原则，检查小尺寸和复杂背景下的辨识度。各媒介的边距、字号与构图可调整，不机械复制网页像素值。
-- 动态：使用品牌配置中的节奏、错峰、位移与减速曲线作为起点；根据内容长度调整，网页遵循减少动态效果偏好。配置中的 proposed 状态表示可调整的默认方案，不是必须停止工作的审批关卡。
+- 动态：按 `templates/motion-system.json` 的五个角色和 `docs/MOTION.md` 选择层级。网页和 Remotion 复用逐帧逻辑，网页遵循减少动态效果偏好；不使用粒子、模糊、扩散阴影或硬底板。配置中的 proposed 状态表示可调整的默认方案，不是必须停止工作的审批关卡。
 
 ## 字体怎么选
 
@@ -53,7 +53,7 @@ Hex6 Sans 只保留 Regular（400）。不要伪造其他字重、额外倾斜�
 | 完整英文字体样张 | `assets/fonts/hex6-sans/specimen.svg` |
 | 摄影水印 | `templates/watermark.json`、`assets/lockups/`、`watermark.js` |
 | 文章封面 | `templates/article-cover.json`、`assets/templates/article-cover.svg` |
-| 视频章节 | `templates/motion-title.json`、`assets/templates/chapter-title.svg` |
+| 视频章节 | `templates/motion-system.json`、`motion/artwork.js`、`remotion/Hex6Motion.js` |
 | 原始视觉方向与字体手稿 | `assets/reference/` |
 
 原始生成图中的头像、插画、壁纸是视觉参考，不是已经拆分好的成品资产。示例照片来自 Picsum，不是用户的摄影作品。字体原始授权和来源随源文件保存，无需把这些过程说明铺进作品页面。

@@ -1,6 +1,6 @@
 {
   "name": "Hex6",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "source": "assets/reference/hex6-visual-direction.png",
   "tagline": {
     "zh": "探索更多，创造更好的自己。",
@@ -62,15 +62,19 @@
   },
   "motion": {
     "status": "proposed",
-    "enterMs": 640,
-    "staggerMs": 100,
-    "offsetPx": 24,
-    "easing": [
-      0.22,
-      1,
-      0.36,
-      1
-    ]
+    "version": "0.3.0",
+    "system": "templates/motion-system.json",
+    "renderer": "motion/artwork.js",
+    "remotion": "remotion/Hex6Motion.js",
+    "motifs": [
+      "diagonal-reveal",
+      "open-corner",
+      "route-line"
+    ],
+    "particles": false,
+    "blur": false,
+    "shadows": false,
+    "easing": "templates/motion-system.json#easing"
   },
   "marks": {
     "wordmark": "assets/marks/wordmark.svg",

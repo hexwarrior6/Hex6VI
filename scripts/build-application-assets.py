@@ -45,10 +45,7 @@ cover+=text('Build',70,440,140,ink)[0]+text('Your Next',70,590,140,ink)[0]
 cover+=text('EXPLORE MORE. BUILD A BETTER ME.',80,785,28,ink)[0]
 save('templates/article-cover.svg',1600,900,cover,'Hex6 article cover — original display lettering')
 
-chapter=f'<rect width="1920" height="1080" fill="{ink}"/><path d="M120 160H1800V920H120Z" fill="none" stroke="{paper}" stroke-opacity=".16"/>'
-chapter+=logo(brand['marks']['wordmark'],1540,80,240)
-chapter+=text('01 / THE EXPLORER',180,320,36,orange)[0]
-chapter+=text('BEYOND',170,535,170,paper)[0]+text('THE FRAME.',170,725,170,paper)[0]
-chapter+=f'<path d="M180 820H310" stroke="{orange}" stroke-width="10"/>'
-save('templates/chapter-title.svg',1920,1080,chapter,'Hex6 video chapter still — original display lettering')
+# The motion system owns the shared chapter template and its frame design.
+import subprocess,sys
+subprocess.run([sys.executable,str(ROOT/'scripts/build-motion-assets.py')],check=True)
 print('Built photography lockups, article cover and video chapter SVGs.')

@@ -1,0 +1,116 @@
+{
+  "id": "hex6-motion-system",
+  "version": "0.3.0",
+  "status": "proposed",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "wordmark": "tokens/brand.json#marks.wordmark",
+  "fontSelection": "tokens/brand.json#typography.selection",
+  "motifs": [
+    "diagonal-reveal",
+    "open-corner",
+    "route-line"
+  ],
+  "constraints": {
+    "particles": false,
+    "blur": false,
+    "shadows": false,
+    "opaqueTextPanels": false,
+    "continuousLoops": false
+  },
+  "safeArea": {
+    "left": 144,
+    "right": 144,
+    "top": 108,
+    "bottom": 180,
+    "coverHorizontal": 360
+  },
+  "legibility": {
+    "lightText": "paper",
+    "darkText": "ink",
+    "outlinePx": 1.4,
+    "frameDimMax": 0.35,
+    "defaultFrameDim": 0,
+    "note": "Choose position and text theme for the footage. Optional thin contour and uniform frame dim only; no diffuse backing or hard label plate."
+  },
+  "roles": [
+    {
+      "id": "cover",
+      "name": "封面",
+      "en": "Cover",
+      "use": "一张图说明这一期，文字留在居中安全区。",
+      "title": "向未知，\n再近一步",
+      "subtitle": "HEX6 / FIELD NOTES",
+      "enterSeconds": 0,
+      "holdSeconds": 0,
+      "exitSeconds": 0,
+      "fontSize": 180,
+      "number": "06",
+      "motion": "静态定格；取景折角保留视觉识别。"
+    },
+    {
+      "id": "opener",
+      "name": "开场标题",
+      "en": "Main title",
+      "use": "开头交代主题，或用于整片最重要的一次标题。",
+      "title": "向未知，\n再近一步",
+      "subtitle": "EXPLORE MORE. BUILD A BETTER ME.",
+      "enterSeconds": 1.05,
+      "holdSeconds": 2.2,
+      "exitSeconds": 0.42,
+      "fontSize": 178,
+      "number": "06",
+      "motion": "橙色游标先行，文字沿斜切边揭示，路径随后收住。"
+    },
+    {
+      "id": "chapter",
+      "name": "章节标题",
+      "en": "Chapter",
+      "use": "进入新地点或新主题，独立成卡，不盖住正在说话的字幕。",
+      "title": "沿着山路，\n慢慢走",
+      "subtitle": "A NEW CHAPTER / ON THE ROAD",
+      "enterSeconds": 0.72,
+      "holdSeconds": 1.8,
+      "exitSeconds": 0.32,
+      "fontSize": 148,
+      "number": "01",
+      "motion": "编号先定位，折角展开，标题短距离进入。"
+    },
+    {
+      "id": "label",
+      "name": "信息小标题",
+      "en": "Field note",
+      "use": "补充地点或简短观察，避开主体与底部字幕区。",
+      "title": "这一刻，\n值得停一下",
+      "subtitle": "FIELD NOTE / 01",
+      "enterSeconds": 0.42,
+      "holdSeconds": 3.1,
+      "exitSeconds": 0.26,
+      "fontSize": 72,
+      "number": "01",
+      "motion": "短折角引出文字，小幅位移，成组退场。"
+    },
+    {
+      "id": "outro",
+      "name": "片尾署名",
+      "en": "Sign-off",
+      "use": "在原画面上收尾，留下署名与一句短句。",
+      "title": "探索更多，\n下次再见",
+      "subtitle": "UNTIL THE NEXT JOURNEY.",
+      "enterSeconds": 0.85,
+      "holdSeconds": 2.2,
+      "exitSeconds": 0.4,
+      "fontSize": 132,
+      "number": "06",
+      "motion": "文字先停稳，路线连接到字标，最后整体离场。"
+    }
+  ],
+  "easing": {
+    "enter": "quartOut",
+    "exit": "cubicIn"
+  },
+  "staggerSeconds": 0.095
+}

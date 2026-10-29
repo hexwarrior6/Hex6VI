@@ -1,0 +1,58 @@
+/* VI motion preview controls; the artwork itself is deterministic SVG. */
+.motion-role-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:18px;gap:6px}
+.motion-role-tabs button{flex:1;text-align:left;padding:10px 10px 12px;font-size:12px;border-bottom:2px solid transparent}
+.motion-role-tabs button small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.motion-role-tabs button[aria-pressed=true]{border-bottom-color:var(--orange);color:#b34a22}
+.motion-artwork{aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+.motion-artwork svg{display:block;width:100%;height:100%}
+.motion-artwork.is-transparent{background:repeating-conic-gradient(#e5e2d9 0 25%,#f7f5ef 0 50%) 0/24px 24px}
+.motion-transport{display:flex;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.motion-transport button{font-size:11px;min-width:68px;text-align:left;padding:5px 0}
+.motion-scrubber{flex:1;font-size:0}
+.motion-scrubber input[type=range]{margin:0;height:18px}
+.motion-transport output{font-size:10px;color:var(--muted);min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+.motion-editors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.motion-editors label,.motion-overlay-controls label{font-size:10px;display:block}
+.motion-editors input,.motion-overlay-controls select{margin-top:7px}
+.motion-overlay-controls{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:14px;align-items:end;margin-top:16px}
+.motion-overlay-controls .motion-outline{display:flex;align-items:center;gap:5px;white-space:nowrap;min-height:37px}
+.motion-outline input{width:14px;height:14px;margin:0;padding:0;flex:none;accent-color:#b34a22}
+.motion-role-description{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:23px;border-top:1px solid var(--line);padding-top:18px}
+.motion-role-description .micro{color:#a7471f;font-size:8px}
+.motion-role-description p{font-size:11px;color:var(--muted);line-height:1.9;margin-top:8px}
+.motion-role-description>p{margin-top:23px}
+.motion-timing{display:flex;gap:26px;margin-top:18px;font-size:9px;color:var(--muted)}
+.motion-timing b{font-weight:500;color:var(--ink);margin-left:7px;font-variant-numeric:tabular-nums}
+.motion-helper{font-size:10px;color:var(--muted);line-height:1.8;margin-top:16px}
+.motion-vocabulary{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.motion-vocabulary section{border-top:1px solid var(--line);padding-top:17px}
+.motion-vocabulary svg{width:100%;height:72px;fill:none;stroke:var(--ink);stroke-width:1.4}
+.motion-vocabulary svg .accent{stroke:var(--orange);stroke-width:3}
+.motion-vocabulary h2,.motion-rules h2{font-size:13px;margin:14px 0 7px}
+.motion-vocabulary p,.motion-rules p{font-size:11px;color:var(--muted);line-height:1.9}
+.motion-hierarchy{border-collapse:collapse;width:100%;margin-top:32px;font-size:11px;text-align:left}
+.motion-hierarchy th,.motion-hierarchy td{border-bottom:1px solid var(--line);padding:13px 12px 13px 0;vertical-align:top;font-weight:400;line-height:1.8}
+.motion-hierarchy thead th{font-size:8px;letter-spacing:.08em;color:#a7471f}
+.motion-hierarchy tbody th{white-space:nowrap;width:90px}
+.motion-hierarchy td{color:var(--muted)}
+.motion-hierarchy td:last-child{white-space:nowrap;width:95px;padding-right:0}
+.motion-rules{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:26px}
+.motion-rules .micro{font-size:7px;color:#a7471f;letter-spacing:.06em}
+.motion-rules h2{margin-top:10px}
+.motion-page-note{font-size:11px;line-height:1.9;color:var(--muted);margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+@media screen and (max-width:760px){
+ .motion-role-tabs button{padding:8px 5px 11px;font-size:11px}.motion-role-tabs button small{font-size:8px}
+ .motion-transport{gap:10px}.motion-transport button{min-width:55px;font-size:10px}.motion-transport output{min-width:70px;font-size:9px}
+ .motion-editors{grid-template-columns:1fr;gap:12px}.motion-editors input{font-size:12px}
+ .motion-overlay-controls{grid-template-columns:1fr 1fr;gap:10px 14px}
+ .motion-role-description{grid-template-columns:1fr;gap:4px}.motion-role-description>p{margin-top:6px}
+ .motion-timing{gap:18px}.motion-vocabulary{gap:14px}.motion-vocabulary h2{font-size:12px}
+ .motion-vocabulary p{font-size:10px}.motion-vocabulary svg{height:52px}
+ .motion-hierarchy{font-size:10px}.motion-hierarchy th,.motion-hierarchy td{padding:11px 8px 11px 0}
+ .motion-hierarchy td:last-child{white-space:normal;width:66px}.motion-hierarchy tbody th{width:65px}
+ .motion-rules{grid-template-columns:1fr;gap:17px}.motion-rules section{border-top:1px solid var(--line);padding-top:12px}
+}
+@media print{
+ .motion-role-tabs,.motion-transport,.motion-editors,.motion-overlay-controls,.motion-helper{display:none!important}
+ .motion-artwork{overflow:hidden}.motion-role-description{margin-top:24px}.motion-demo{break-inside:avoid}
+}

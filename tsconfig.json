@@ -1,0 +1,5 @@
+{
+  "extends": "./studio/tsconfig.json",
+  "include": ["studio/src", "remotion", "motion"],
+  "exclude": ["studio/node_modules"]
+}
