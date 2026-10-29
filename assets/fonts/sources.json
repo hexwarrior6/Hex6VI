@@ -21,11 +21,28 @@
     "sha256": "6f6a1e15f33d559ff3d0d7dcc8bd9ab25a6dbd8e9bcd29865daf7615a17ea284"
   },
   "hex6Sans": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
     "traceSource": "scripts/trace-font-sketch.py",
     "buildSource": "scripts/build-display-font.py",
-    "status": "sketch-based-typeface-prototype"
+    "status": "metric-refined-display-prototype",
+    "designSource": "scripts/design-font-masters.py"
+  },
+  "hex6Mono": {
+    "version": "0.1.0",
+    "outlines": "hex6-mono/outlines.json",
+    "designSource": "scripts/design-font-masters.py",
+    "buildSource": "scripts/build-display-font.py",
+    "status": "monospaced-design-trial"
+  },
+  "jetbrainsMono": {
+    "official": "https://github.com/JetBrains/JetBrainsMono",
+    "design": "https://www.jetbrains.com/lp/mono/",
+    "file": "jetbrains-mono/JetBrainsMono-Regular.ttf",
+    "source": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/fonts/ttf/JetBrainsMono-Regular.ttf",
+    "license": "jetbrains-mono/OFL.txt",
+    "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1",
+    "status": "unmodified-comparison-reference"
   }
 }

@@ -1,17 +1,14 @@
 # Typography sources
 
-## Hex6 Sans — sketch-based family
+## Hex6 Sans and Hex6 Mono
 
-The previous Explorer Display prototype has been replaced. The new family follows the user-supplied `assets/reference/hex6-sans-sketch.png`: wide proportions, short chamfers, open counters and the supplied uppercase/lowercase structures.
+Hex6 Sans 1.2 uses proportional spacing; Hex6 Mono 0.1 is a fixed 720-unit advance trial. Both have five separately constructed weights, 104 mapped characters, TTF/WOFF2 files, actual-font SVG proofs and a family ZIP. Shared metrics replace the old global outline offsets. The accepted SVG wordmark remains unchanged.
 
-- 86 glyphs are traced from explicitly identified rows in the sketch. Together with constructed punctuation and spacing characters, the family maps 104 characters.
-- `hex6-sans/outlines.json` stores editable normalized contours and each traced glyph's source bounding box. The original image stays unmodified.
-- Version 1.1 reconstructs all letters and digits as deliberate geometric contours, with continuous long strokes, consistent chamfers and actual-ink sidebearings. Offset-generated micro-bevels are removed across all five weights. Baselines and proportions are normalized for typesetting; this is a reconstruction, not an original vector master.
-- Regular follows the normalized master. Light, Medium, Bold and ExtraBold are optical contractions/expansions, with corrections to retain counters and small dots. These derived weights remain open to refinement.
-- Each weight has an installable TTF and web WOFF2. `Hex6Sans-family.zip` packages all five weights; `specimen.svg` is rendered from the actual generated fonts.
-- The fixed brand wordmark remains its own SVG; changing text weight does not alter the logo.
+See [design rules and primary references](DESIGN.md) for stroke targets, width construction, review criteria and rebuild order. `design-rules.json` and `scripts/design-font-masters.py` define the editable design; each family’s `outlines.json` records all five masters. Do not run the historical trace/refine scripts during normal rebuilds.
 
-To regenerate contours from the image, run `scripts/trace-font-sketch.py` and then `scripts/refine-font-outlines.py`. For normal outline edits, modify `outlines.json`, then run `scripts/build-display-font.py`, `scripts/build-application-assets.py` and `scripts/build-font-specimen.py`. Re-tracing or re-refining overwrites the normalized contour file, so keep deliberate edits in Git.
+## JetBrains Mono reference
+
+The unmodified Regular TTF from [the official repository](https://github.com/JetBrains/JetBrainsMono) is bundled in `jetbrains-mono/` with its original OFL.txt. It provides a live code-font comparison in the reader. Hex6 does not copy its glyph outlines. The source URL and binary checksum are recorded in `sources.json`.
 
 ## 得意黑 / Smiley Sans v2.0.1
 

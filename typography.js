@@ -6,7 +6,9 @@ export function chineseSpecimen() {
 }
 
 export function latinSpecimen() {
-  return `<div class="latin-poster"><span class="panel-label">HEX6 SANS / FROM YOUR SKETCH</span><h2>Build<br><span>Your Next</span></h2><span class="latin-poster-note">CHAMFERED / OPEN / GEOMETRIC</span></div><div class="latin-alphabet"><div><span class="micro">UPPERCASE</span><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p></div><div><span class="micro">LOWERCASE</span><p>abcdefghijklmnopqrstuvwxyz</p></div><div><span class="micro">NUMERALS & MARKS</span><p>0123456789 / + & ! ? ( )</p></div></div><div class="latin-controls"><label for="latin-preview-input">试排英文<input id="latin-preview-input" maxlength="60" value="Explore / Create / Connect"></label><label for="latin-font">英文字体对照<select id="latin-font"><option value="Hex6 Sans">Hex6 Sans · 手稿版</option><option value="Smiley Sans">得意黑 · 英文字形</option></select></label><label for="latin-weight">字重<select id="latin-weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="700">Bold</option><option value="800">ExtraBold</option></select></label></div><div id="latin-preview" class="latin-live-preview" aria-live="polite">Explore / Create / Connect</div><div class="font-prototype-note"><p>1.1 版已按笔画结构整理所有字母与数字，长直线连续走完，统一切角与字面间距。保留手稿的宽扁比例；共 104 个字符、五档字重。</p></div><div class="font-source-links"><a href="assets/fonts/hex6-sans/Hex6Sans-Regular.ttf" download>安装字体 ↓ TTF</a><a href="assets/fonts/hex6-sans/Hex6Sans-Regular.woff2" download>网页字体 ↓ WOFF2</a><a href="assets/fonts/hex6-sans/specimen.json" download>字符与间距 ↓ JSON</a><a href="assets/reference/hex6-sans-sketch.png" target="_blank" rel="noopener">查看手稿 ↗</a><a href="assets/fonts/hex6-sans/contour-proof.svg" target="_blank" rel="noopener">放大检查轮廓 ↗</a><a href="assets/fonts/hex6-sans/Hex6Sans-family.zip" download>全套五字重 ↓ ZIP</a></div>`;
+  return `<div class="latin-poster"><span class="panel-label">HEX6 MONO / FIXED-WIDTH TRIAL</span><h2>Build<br><span>Your Next</span></h2><span class="latin-poster-note">CHAMFERED / OPEN / GEOMETRIC</span></div><div class="latin-alphabet"><div><span class="micro">UPPERCASE</span><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p></div><div><span class="micro">LOWERCASE</span><p>abcdefghijklmnopqrstuvwxyz</p></div><div><span class="micro">NUMERALS & MARKS</span><p>0123456789 / + & ! ? ( )</p></div></div><div class="latin-controls"><label for="latin-preview-input">试排英文<input id="latin-preview-input" maxlength="60" value="Explore / Create / Connect"></label><label for="latin-font">英文字体对照<select id="latin-font"><option value="Hex6 Mono">Hex6 Mono · 等宽试验</option><option value="Hex6 Sans">Hex6 Sans · 比例版 1.2</option><option value="JetBrains Mono">JetBrains Mono · 代码字体参考</option><option value="Smiley Sans">得意黑 · 英文字形</option></select></label><label for="latin-weight">字重<select id="latin-weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="700">Bold</option><option value="800">ExtraBold</option></select></label></div><div id="latin-preview" class="latin-live-preview" aria-live="polite">Explore / Create / Connect</div><pre class="latin-code-proof" aria-label="等宽对齐试排">iiii llll 1111
+mmmm wwww uuuu
+XXXX xxxx 0000</pre><div class="font-prototype-note"><p>等宽版每字占 720 单位，重画窄格内的 m / w，并按垂直厚度校准 X。比例版同步更新；两版均含 104 个字符、五档字重。可切换 JetBrains Mono 对照实际阅读效果。</p></div><div class="font-source-links"><a data-latin-download href="assets/fonts/hex6-mono/Hex6Mono-Regular.ttf" download>安装字体 ↓ TTF</a><a data-latin-download href="assets/fonts/hex6-mono/Hex6Mono-Regular.woff2" download>网页字体 ↓ WOFF2</a><a data-latin-download href="assets/fonts/hex6-mono/specimen.json" download>字符与间距 ↓ JSON</a><a href="assets/reference/hex6-sans-sketch.png" target="_blank" rel="noopener">查看手稿 ↗</a><a href="assets/fonts/DESIGN.md" target="_blank" rel="noopener">设计依据与尺寸 ↗</a><a data-latin-download href="assets/fonts/hex6-mono/contour-proof.svg" target="_blank" rel="noopener">放大检查轮廓 ↗</a><a data-latin-download href="assets/fonts/hex6-mono/Hex6Mono-family.zip" download>全套五字重 ↓ ZIP</a></div>`;
 }
 
 // Keep original font binaries and notices together in this personal-use repository.
@@ -14,6 +16,8 @@ export function latinSpecimen() {
 export async function initializeTypography({ toast, onChange }) {
   const primary = await Promise.allSettled([
     document.fonts.load('400 24px "Hex6 Sans"'),
+    document.fonts.load('400 24px "Hex6 Mono"'),
+    document.fonts.load('400 24px "JetBrains Mono"'),
     document.fonts.load('400 24px "Smiley Sans"'),
   ]);
   const loaded = primary.every(r => r.status === 'fulfilled' && r.value.length > 0);
@@ -53,21 +57,24 @@ export async function initializeTypography({ toast, onChange }) {
   document.querySelector('#latin-preview-input').addEventListener('input', e => {
     document.querySelector('#latin-preview').textContent = e.target.value || 'Explore / Create / Connect';
   });
-  document.querySelector('#latin-font').addEventListener('change', e => {
-    const family = e.target.value;
-    document.documentElement.style.setProperty('--font-display-en', `"${family}", sans-serif`);
-    const weightControl = document.querySelector('#latin-weight');
-    weightControl.disabled = family === 'Smiley Sans';
-    if (weightControl.disabled) weightControl.value = '400';
-    document.documentElement.style.setProperty('--font-display-weight', weightControl.value);
-    document.querySelector('.latin-poster .panel-label').textContent = family === 'Smiley Sans' ? 'SMILEY SANS / LATIN REFERENCE' : 'HEX6 SANS / FROM YOUR SKETCH';
+  const applyLatin = async () => {
+    const family = document.querySelector('#latin-font').value;
+    const own = family.startsWith('Hex6');
+    const weight = document.querySelector('#latin-weight');
+    weight.disabled = !own;
+    if (!own) weight.value = '400';
+    await document.fonts.load(`${weight.value} 24px "${family}"`);
+    document.documentElement.style.setProperty('--font-display-en', `"${family}", monospace`);
+    document.documentElement.style.setProperty('--font-display-weight', weight.value);
+    document.querySelector('.latin-poster .panel-label').textContent = `${family.toUpperCase()} / ${family === 'Hex6 Mono' ? 'FIXED-WIDTH TRIAL' : own ? 'PROPORTIONAL 1.2' : 'REFERENCE'}`;
+    document.querySelectorAll('[data-latin-download]').forEach(link => {
+      link.hidden = !own;
+      if (own) link.href = link.getAttribute('href').replace(/hex6-(mono|sans)/g, family === 'Hex6 Mono' ? 'hex6-mono' : 'hex6-sans').replace(/Hex6(Mono|Sans)/g, family.replace(' ', ''));
+    });
     onChange?.();
-  });
-  document.querySelector('#latin-weight').addEventListener('change', async e => {
-    await document.fonts.load(`${e.target.value} 24px "Hex6 Sans"`);
-    document.documentElement.style.setProperty('--font-display-weight', e.target.value);
-    onChange?.();
-  });
+  };
+  document.querySelector('#latin-font').addEventListener('change', applyLatin);
+  document.querySelector('#latin-weight').addEventListener('change', applyLatin);
   document.querySelector('#ding-font-input').addEventListener('change', async e => {
     const file = e.target.files[0]; if (!file) return;
     try {

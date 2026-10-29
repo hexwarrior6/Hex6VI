@@ -31,8 +31,8 @@
   "typography": {
     "latin": {
       "family": "Hex6 Sans",
-      "version": "1.1.0",
-      "status": "sketch-based-typeface-prototype",
+      "version": "1.2.0",
+      "status": "metric-refined-display-prototype",
       "reference": "assets/reference/hex6-sans-sketch.png",
       "ttf": "assets/fonts/hex6-sans/Hex6Sans-Regular.ttf",
       "woff2": "assets/fonts/hex6-sans/Hex6Sans-Regular.woff2",
@@ -43,9 +43,16 @@
         700,
         800
       ],
-      "coverage": "104 mapped characters; 86 glyphs traced from the supplied sketch, 18 supplementary characters",
+      "coverage": "104 mapped characters, including printable Basic Latin; metric-driven alphabet and supplementary punctuation",
       "usage": "Display titles and short captions. Use the separate fixed SVG for the Hex6 wordmark.",
-      "fallback": "Arial, sans-serif"
+      "fallback": "Arial, sans-serif",
+      "previewFamily": "Hex6 Mono",
+      "monospacedAlternative": {
+        "family": "Hex6 Mono",
+        "version": "0.1.0",
+        "advance": 720,
+        "ttf": "assets/fonts/hex6-mono/Hex6Mono-Regular.ttf"
+      }
     },
     "chinese": {
       "primary": "Smiley Sans",
