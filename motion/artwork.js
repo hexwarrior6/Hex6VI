@@ -112,7 +112,10 @@ export function renderMotionFrame(options) {
     artwork.push(path(`M${x - 25} ${y - 30}h-28l-20 20v${number(titleHeight + 22)}h34`, orange, 4, intro(0, .7)));
     artwork.push(...group, subText);
   } else {
-    artwork.push(path('M160 340V725L205 770H390 M260 265H430', orange, 3, lineReveal));
+    // One open corner: equal top/left inset, ending with the title block.
+    // Keep the subtitle and signature clear of framing lines.
+    const cornerX = x - 60, cornerY = y - 60;
+    artwork.push(path(`M${x + 100} ${cornerY}H${cornerX + 24}L${cornerX} ${cornerY + 24}V${number(y + titleHeight - 12)}`, orange, 3, lineReveal));
     artwork.push(...group, subText, logo(x, Math.min(900, subY + 70), 260, intro(.4, .6)));
   }
   content.push(`<g opacity="${number(visible)}" transform="translate(${number(exitProgress * 32)} 0)">${artwork.join('')}</g>`);
