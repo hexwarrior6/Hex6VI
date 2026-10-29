@@ -37,7 +37,7 @@ Open **http://localhost:3000** (or the port printed by Studio). `npm run studio:
 
 ## The manual
 
-Eleven chapters cover the introduction, identity, color, Chinese typography, English typography, motion titles, footage overlays, motion rules, photography, assets and original visual direction. Navigate by chapter, read continuously, or print the complete manual as eleven A4 pages. For PDF output, enable background graphics and disable browser headers and footers.
+Eleven A4 pages cover the introduction, identity, color, Chinese typography, English typography, motion titles, footage overlays, motion rules, photography, assets and original visual direction. The navigation groups the three motion pages under one expandable Motion system chapter (5.1–5.3). Navigate by section, read continuously, or print the complete manual as eleven A4 pages. For PDF output, enable background graphics and disable browser headers and footers.
 
 Display fonts are chosen by content: **Smiley Sans / 得意黑** supports Chinese, English and mixed-language titles, while **Hex6 Sans Regular** adds a stronger brand character to English display text. Keep each title in one face where possible. Body copy and controls use a shared system font stack. See the [font selection rules](assets/fonts/README.md#font-selection). The fixed SVG wordmark is independent of the fonts.
 

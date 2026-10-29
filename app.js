@@ -21,10 +21,24 @@ try {
 for (const [key, color] of Object.entries(brand.colors)) document.documentElement.style.setProperty(`--${key}`, color.value);
 const mark = (cls = '') => `<img class="signature ${cls}" src="${brand.marks.signature}" alt="Hex6 个人符号">`;
 const word = `<img class="wordmark" src="${brand.marks.wordmark}" alt="Hex6">`;
-const foot = n => `<footer class="sheet-footer"><span>HEX6 / PERSONAL VISUAL SYSTEM</span><span>${String(n).padStart(2, '0')} <span class="footer-cross">+</span></span></footer>`;
-const head = (n, en, zh, sub) => `<div class="sheet-top"><span>HEX6 — VISUAL IDENTITY</span><span>${String(n).padStart(2, '0')} / ${en.toUpperCase()}</span></div><header class="section-title"><span class="eyebrow">${en}</span><h1>${zh}<span class="orange">.</span></h1><p>${sub}</p></header>`;
+const chapterNumber = n => n >= 5 && n <= 7 ? `5.${n - 4}` : String(n > 7 ? n - 2 : n).padStart(2, '0');
+const foot = n => `<footer class="sheet-footer"><span>HEX6 / PERSONAL VISUAL SYSTEM</span><span>${chapterNumber(n)} <span class="footer-cross">+</span></span></footer>`;
+const head = (n, en, zh, sub) => `<div class="sheet-top"><span>HEX6 — VISUAL IDENTITY</span><span>${chapterNumber(n)} / ${en.toUpperCase()}</span></div><header class="section-title"><span class="eyebrow">${en}</span><h1>${zh}<span class="orange">.</span></h1><p>${sub}</p></header>`;
 const sheet = (id, content, n, cls = '') => `<article class="sheet ${cls}" id="${id}" aria-label="${chapters[n][1]}" ${n ? 'hidden' : ''}>${content}${foot(n)}</article>`;
-$('#chapter-nav').innerHTML = chapters.map(([id, zh, en], n) => `<a href="#${id}" data-chapter="${n}" ${n === 0 ? 'aria-current="page"' : ''}><span class="nav-number">${String(n).padStart(2, '0')}</span><span>${zh}<small>${en}</small></span><span class="nav-arrow">↗</span></a>`).join('');
+const chapterLink = ([id, zh, en], n) => `<a href="#${id}" data-chapter="${n}" ${n === 0 ? 'aria-current="page"' : ''}><span class="nav-number">${chapterNumber(n)}</span><span>${zh}<small>${en}</small></span><span class="nav-arrow">↗</span></a>`;
+$('#chapter-nav').innerHTML = chapters.map((chapter, n) => {
+  if (n === 5) return `<div class="nav-group"><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="motion-chapters"><span class="nav-number">05</span><span>动态影像<small>Motion system</small></span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-group-children" id="motion-chapters" hidden>${chapters.slice(5, 8).map((child, i) => chapterLink(child, i + 5)).join('')}</div></div>`;
+  return n === 6 || n === 7 ? '' : chapterLink(chapter, n);
+}).join('');
+const motionGroup = $('.nav-group'), motionToggle = $('.nav-group-toggle'), motionChildren = $('#motion-chapters');
+function expandMotion(expanded) {
+  motionToggle.setAttribute('aria-expanded', String(expanded));
+  motionChildren.hidden = !expanded;
+}
+motionToggle.onclick = () => {
+  expandMotion(motionToggle.getAttribute('aria-expanded') !== 'true');
+  revealChapterLink();
+};
 
 $('#book').innerHTML = [
   sheet('cover', `<div class="cover-top"><div class="cover-kicker"><span>HEX6 / EXPLORER</span><span>视觉手册 NO. 001</span></div><div class="cover-word">${word}</div><div class="cover-art" aria-hidden="true"><div class="orbit"></div><div class="art-grid"></div>${mark()}<span class="art-coordinate">01 / IDENTITY<br>06 / EXPLORER</span><span class="art-caption">ALWAYS<br>IN EXPLORATION.</span></div><div class="cover-tagline">EXPLORE MORE.<br>BUILD A BETTER ME.</div></div><div class="cover-bottom"><div class="cover-caption">A PERSONAL VISUAL LANGUAGE</div><h1>探索者的<br>视觉语言<span class="orange">。</span></h1><div class="cover-description"><p>探索更多，创造更好的自己。</p><span>标识 / 色彩 / 排版 / 动态 / 资产</span></div><div class="cover-edition"><span>PERSONAL IDENTITY<br>GUIDELINES & ASSETS</span><span>VERSION 0.3<br>OCTOBER 2026</span></div></div>`, 0, 'cover'),
@@ -44,7 +58,9 @@ const motionController = initializeMotion({brand, system: motionSystem});
 let current = 0, continuous = false;
 const sheets = [...document.querySelectorAll('.sheet')];
 function revealChapterLink() {
-  const nav = $('#chapter-nav'), link = nav.querySelector('[aria-current]');
+  const nav = $('#chapter-nav');
+  let link = nav.querySelector('[aria-current]');
+  if (link && motionChildren.hidden && motionChildren.contains(link)) link = motionToggle;
   if (!link) return;
   const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
   if (window.innerWidth <= 760) {
@@ -58,9 +74,12 @@ function revealChapterLink() {
 function selectChapter(index, scroll = true) {
   current = Math.max(0, Math.min(chapters.length - 1, index));
   sheets.forEach((el,i) => { el.hidden = !continuous && i !== current; });
-  document.querySelectorAll('[data-chapter]').forEach((a,i) => {
-    if (i === current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  document.querySelectorAll('[data-chapter]').forEach(a => {
+    if (Number(a.dataset.chapter) === current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  const inMotion = current >= 5 && current <= 7;
+  motionGroup.classList.toggle('is-active', inMotion);
+  if (inMotion) expandMotion(true);
   revealChapterLink();
   $('#page-counter').textContent = `${String(current + 1).padStart(2,'0')} / ${String(chapters.length).padStart(2,'0')}`;
   $('#previous').disabled = current === 0; $('#next').disabled = current === chapters.length - 1;
