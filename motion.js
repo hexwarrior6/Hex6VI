@@ -1,13 +1,13 @@
 import {getRole, getTiming, renderMotionFrame} from './motion/artwork.js';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-export function motionSpecimen(system, {id, roles, overlay = false}) {
+export function motionSpecimen(system, {id, roles}) {
   const first = getRole(system, roles[0]);
   return `<section class="motion-demo" id="${id}" data-roles="${roles.join(',')}">
-    <div class="motion-role-tabs" role="group" aria-label="选择${overlay ? '叠字' : '标题'}用途">${roles.map(key => {const r = getRole(system, key); return `<button type="button" data-motion-role="${key}" aria-pressed="${key === first.id}">${r.name}<small>${r.en}</small></button>`;}).join('')}</div>
+    <div class="motion-role-tabs" role="group" aria-label="选择视觉用途">${roles.map(key => {const r = getRole(system, key); return `<button type="button" data-motion-role="${key}" aria-pressed="${key === first.id}">${r.name}<small>${r.en}</small></button>`;}).join('')}</div>
     <div class="motion-artwork" data-motion-artwork></div>
     <div class="motion-transport"><button type="button" data-motion-play aria-label="播放完整段落">↻ 重播</button><label class="motion-scrubber">逐帧预览<input data-motion-progress type="range" min="0" max="100" value="50" aria-label="拖动预览动画帧"></label><output data-motion-phase aria-live="off">停留</output></div>
     <div class="motion-editors"><label for="${id}-title">标题<input id="${id}-title" data-motion-title maxlength="32" value="${escape(first.title.replaceAll('\n', ' / '))}"></label><label for="${id}-subtitle">辅助文字<input id="${id}-subtitle" data-motion-subtitle maxlength="48" value="${escape(first.subtitle)}"></label></div>
-    ${overlay ? `<div class="motion-overlay-controls"><label>画面检验<select data-motion-background><option value="photo">实拍示例</option><option value="bright">明亮画面</option><option value="dark">深色画面</option><option value="transparent">透明叠字</option></select></label><label>文字配色<select data-motion-theme><option value="paper">暖白字</option><option value="ink">探索黑字</option></select></label><label>位置<select data-motion-position><option value="lower-left">左下</option><option value="upper-left">左上</option><option value="lower-right">右下</option></select></label><label class="motion-outline"><input data-motion-outline type="checkbox" checked>极细轮廓</label></div>` : ''}
+    <div class="motion-overlay-controls"><label>背景形式<select data-motion-background><option value="photo">实拍叠加</option><option value="bright">明亮实拍</option><option value="dark">纯色 MG · 深</option><option value="paper">纯色 MG · 浅</option><option value="transparent">透明叠字</option></select></label><label>文字配色<select data-motion-theme><option value="paper">暖白字</option><option value="ink">探索黑字</option></select></label><label>位置<select data-motion-position><option value="lower-left">左下</option><option value="upper-left">左上</option><option value="lower-right">右下</option></select></label><label class="motion-outline"><input data-motion-outline type="checkbox" checked>极细轮廓</label></div>
     <div class="motion-role-description"><div><span class="micro" data-motion-name>${first.en}</span><p data-motion-use>${first.use}</p></div><p data-motion-behavior>${first.motion}</p></div>
     <div class="motion-timing" aria-label="段落节奏"><span>入场 <b data-motion-enter></b></span><span>停留 <b data-motion-hold></b></span><span>退场 <b data-motion-exit></b></span></div>
     <p class="motion-helper" data-motion-helper>可拖动到任意一帧；完整播放结束后回到停留画面。</p>
@@ -16,7 +16,7 @@ export function motionSpecimen(system, {id, roles, overlay = false}) {
 export function motionGuide(system) {
   return `<div class="motion-vocabulary"><section><svg viewBox="0 0 160 72" aria-hidden="true"><path d="M18 59V25L35 8H132"/><path class="accent" d="M17 58V26L35 8"/></svg><h2>折角定位</h2><p>沿用字标的斜切，标记标题起点；不把文字围成一张牌子。</p></section><section><svg viewBox="0 0 160 72" aria-hidden="true"><path class="accent" d="M38 58L58 38V10L38 30Z"/><path d="M76 48H135M76 25H121"/></svg><h2>斜切揭示</h2><p>游标引出主标题，随后停住；正文与小字不逐字跳动。</p></section><section><svg viewBox="0 0 160 72" aria-hidden="true"><path class="accent" d="M12 55H54L84 25H144"/><path d="M125 15H145V35"/></svg><h2>路径连接</h2><p>用一条短路径连接主题与署名，不堆叠装饰和粒子。</p></section></div>
     <table class="motion-hierarchy"><thead><tr><th>层级</th><th>用途</th><th>动作强度</th></tr></thead><tbody>${system.roles.map(r => `<tr><th>${r.name}</th><td>${r.use}</td><td>${r.id === 'cover' ? '静态构图' : r.id === 'opener' ? '明确、完整' : r.id === 'label' ? '轻、短、局部' : '适度、成组'}</td></tr>`).join('')}</tbody></table>
-    <div class="motion-rules"><section><span class="micro">ONE FOCUS</span><h2>一屏，一个主角</h2><p>主标题出现时减少其他信息。章节不与字幕抢位置；信息小标题避开人脸与关键动作。</p></section><section><span class="micro">CLEAR OVER FOOTAGE</span><h2>清楚，也融入画面</h2><p>先选位置，再选深字或浅字，必要时加极细轮廓。不开粒子、模糊、扩散阴影或硬底板。</p></section><section><span class="micro">SAME FRAME, SAME RESULT</span><h2>同一帧，同一种结果</h2><p>网页与 Remotion 共用逐帧画面逻辑。入场、停留和退场独立定义，停留时不持续运动。</p></section></div>
+    <div class="motion-rules"><section><span class="micro">ONE FOCUS</span><h2>用途与背景分开</h2><p>封面、主标题、章节、信息与署名都可叠在实拍上，也可用于纯色 MG；按用途选动作，按画面选背景。</p></section><section><span class="micro">CLEAR OVER FOOTAGE</span><h2>清楚，也融入画面</h2><p>先选位置，再选深字或浅字，必要时加极细轮廓。不开粒子、模糊、扩散阴影或硬底板。</p></section><section><span class="micro">SAME FRAME, SAME RESULT</span><h2>同一帧，同一种结果</h2><p>网页与 Remotion 共用逐帧画面逻辑。入场、停留和退场独立定义，停留时不持续运动。</p></section></div>
     <div class="font-source-links"><a href="assets/motion/Hex6-Motion.zip" download>下载动态套件 ↓ ZIP</a><a href="docs/MOTION.md" target="_blank" rel="noopener">动态使用规范 ↗</a></div>`;
 }
 // Reconcile SVG nodes so photographs and logos stay mounted while frames change.
@@ -41,7 +41,7 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
     const fields = {title: find('[data-motion-title]'), subtitle: find('[data-motion-subtitle]')};
     const stage = find('[data-motion-artwork]'), range = find('[data-motion-progress]'), playButton = find('[data-motion-play]');
     let lastFrame = -1;
-    function options() {return {brand, system, assetUrl, role: state.role, fps: system.canvas.fps, title: fields.title.value.replaceAll(' / ', '\n'), subtitle: fields.subtitle.value, background: ['cover','label','outro'].includes(state.role) ? find('[data-motion-background]')?.value : undefined, theme: find('[data-motion-theme]')?.value, position: find('[data-motion-position]')?.value, outline: find('[data-motion-outline]')?.checked ?? true, uid: element.id};}
+    function options() {return {brand, system, assetUrl, role: state.role, fps: system.canvas.fps, title: fields.title.value.replaceAll(' / ', '\n'), subtitle: fields.subtitle.value, background: find('[data-motion-background]').value, theme: find('[data-motion-theme]')?.value, position: find('[data-motion-position]')?.value, outline: find('[data-motion-outline]')?.checked ?? true, uid: element.id};}
     function render() {
       const t = getTiming(system, state.role, system.canvas.fps);
       state.frame = Math.max(0, Math.min(t.duration - 1, state.frame));
@@ -84,8 +84,9 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
       find('.motion-timing').hidden = role === 'cover';
       find('[data-motion-name]').textContent = r.en; find('[data-motion-use]').textContent = r.use; find('[data-motion-behavior]').textContent = r.motion;
       find('[data-motion-enter]').textContent = `${r.enterSeconds}s`; find('[data-motion-hold]').textContent = `${r.holdSeconds}s`; find('[data-motion-exit]').textContent = `${r.exitSeconds}s`;
-      const overlayControls = find('.motion-overlay-controls'); if (overlayControls) overlayControls.hidden = !['cover','label','outro'].includes(role);
-      const position = find('[data-motion-position]'); if (position) position.disabled = role !== 'label';
+      const position = find('[data-motion-position]');
+      position.disabled = role !== 'label'; position.closest('label').hidden = role !== 'label';
+      find('.motion-overlay-controls').classList.toggle('has-position', role === 'label');
       pause(true); if (animate) play(true);
     }
     // Seed the first role without replacing its recipe with an empty cache.
@@ -96,7 +97,7 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
     range.addEventListener('input', () => {pause(); state.frame = Number(range.value); render();});
     Object.values(fields).forEach(field => field.addEventListener('input', () => {pause(true);}));
     element.querySelectorAll('.motion-overlay-controls input,.motion-overlay-controls select').forEach(control => control.addEventListener('input', () => {
-      if (control.matches('[data-motion-background]')) find('[data-motion-theme]').value = control.value === 'bright' ? 'ink' : 'paper';
+      if (control.matches('[data-motion-background]')) find('[data-motion-theme]').value = ['bright','paper'].includes(control.value) ? 'ink' : 'paper';
       pause(true);
     }));
     return {element, play, pause, render};

@@ -48,16 +48,16 @@ For ready-made registrations, include `Hex6Compositions` from `Compositions.js` 
 | --- | --- |
 | `title`, `subtitle` | Text; `\n` explicitly breaks a title line |
 | `durationInFrames` | Total segment duration at the actual composition fps; adjusts the hold while preserving entry/exit seconds |
-| `theme` | `paper` or `ink` for light/dark text |
+| `theme` | `paper` or `ink` for light/dark text; inferred from background when omitted |
 | `position` | Label only: `lower-left`, `upper-left`, `lower-right` |
-| `background` | `transparent`, `photo`, `bright`, `dark`, `paper`; label/outro default to transparent |
+| `background` | `transparent`, `photo`, `bright`, `dark`, `paper`; all roles default to transparent |
 | `outline` | Optional fine contrasting contour; default true for footage roles |
 | `dim` | Optional uniform full-frame dim, 0–0.35; default 0, no diffuse shadow |
 | `fontFamily` | `Smiley Sans` by default; `Hex6 Sans` for brand-led English |
 | `assetRoot` | Folder inside `public/`, default `hex6` |
 | `still` | Hold the settled pose for a moving role |
 
-`Hex6Cover`, `Hex6Title`, `Hex6Chapter`, `Hex6Label` and `Hex6Outro` wrap the common `Hex6Motion` component. Use the label/outro above your actual video layer; the example background photograph is opt-in. The supplied package does not include or edit a video or audio timeline.
+`Hex6Cover`, `Hex6Title`, `Hex6Chapter`, `Hex6Label` and `Hex6Outro` wrap the common `Hex6Motion` component. Every role can sit above your actual video layer; the example photograph is opt-in. Choose the role by information hierarchy, then set the background independently. For standalone MG use `background="dark"` with `theme="paper"`, or `background="paper"` with `theme="ink"`. The supplied Studio registrations use `photo` to demonstrate footage overlays; change their background/theme props for either presentation. The supplied package does not include or edit a video or audio timeline.
 
 ## Rendering contract
 

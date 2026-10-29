@@ -33,7 +33,7 @@ export function layoutTitle(value, size, width) {
 }
 export function renderMotionFrame(options) {
   const {brand, system, role = 'opener', fps = 30, progress = 0, durationInFrames, title, subtitle,
-    theme = 'paper', position = 'lower-left', background, outline = true, dim = 0,
+    theme, position = 'lower-left', background, outline = true, dim = 0,
     fontFamily = 'Smiley Sans', assetUrl = path => path, uid = 'hex6'} = options;
   const r = getRole(system, role), timing = getTiming(system, r.id, fps, durationInFrames);
   const frame = clamp(progress) * (timing.duration - 1), seconds = frame / fps;
@@ -50,9 +50,9 @@ export function renderMotionFrame(options) {
   const bg = background || (photo ? 'photo' : r.id === 'chapter' ? 'paper' : 'dark');
   const transparent = bg === 'transparent';
   const isPhoto = ['photo', 'bright'].includes(bg);
-  const foreground = r.id === 'chapter' || theme === 'ink' ? ink : paper;
+  const foreground = (theme ?? (bg === 'paper' || bg === 'bright' ? 'ink' : 'paper')) === 'ink' ? ink : paper;
   const opposite = foreground === ink ? paper : ink;
-  const stroke = photo && outline ? ` stroke="${opposite}" stroke-opacity=".62" stroke-width="${system.legibility.outlinePx}" stroke-linejoin="round" paint-order="stroke"` : '';
+  const stroke = (isPhoto || transparent) && outline ? ` stroke="${opposite}" stroke-opacity=".62" stroke-width="${system.legibility.outlinePx}" stroke-linejoin="round" paint-order="stroke"` : '';
   const id = String(uid + '-' + r.id).replace(/[^a-zA-Z0-9_-]/g, '');
   const content = [];
   const text = (value, x, y, size, {fill = foreground, family = 'Smiley Sans', opacity = 1, spacing = 0, edge = false, anchor = 'start'} = {}) => `<text x="${number(x)}" y="${number(y)}" font-family="${escape(family)}" font-size="${number(size)}" font-weight="400" font-kerning="normal" letter-spacing="${spacing}" text-anchor="${anchor}" fill="${fill}" opacity="${number(opacity)}"${edge ? stroke : ''}>${escape(value)}</text>`;
@@ -96,7 +96,7 @@ export function renderMotionFrame(options) {
     artwork.push(`<path d="M304 424L322 405V650L304 669Z" fill="${orange}"/>`);
     artwork.push(...group, subText, logo(1400, 770, 200));
   } else if (r.id === 'opener') {
-    artwork.push(text('HEX6 / FIELD NOTES', 150, 130, 28, {opacity: intro(0, .4)}), logo(1540, 85, 230, intro(.12, .6)));
+    artwork.push(text('HEX6 / FIELD NOTES', 150, 130, 28, {opacity: intro(0, .4), edge: true}), logo(1540, 85, 230, intro(.12, .6)));
     artwork.push(`<text x="1330" y="930" font-family="Hex6 Sans" font-size="400" fill="none" stroke="${slate}" stroke-width="2" opacity=".45">06</text>`);
     artwork.push(path('M130 210H195L227 178H390 M170 300V730L210 770 M150 900H390L435 855H1190', orange, 4, lineReveal));
     artwork.push(`<path d="M${number(178 + 970 * (1 - intro(.1, .7)))} 340l18 -18v180l-18 18Z" fill="${orange}" opacity="${number(intro(0, .2))}"/>`);
@@ -104,9 +104,9 @@ export function renderMotionFrame(options) {
     artwork.push(...group, subText);
   } else if (r.id === 'chapter') {
     artwork.push(text(r.number, 110, 560, 200, {fill: orange, family: 'Hex6 Sans', opacity: intro(0, .6)}));
-    artwork.push(path('M400 210V750L440 790H1680 M490 240H650', ink, 3, lineReveal));
+    artwork.push(path('M400 210V750L440 790H1680 M490 240H650', foreground, 3, lineReveal));
     artwork.push(`<path d="M${number(400 + 250 * (1 - intro(0, .8)))} 210l22 -22v190l-22 22Z" fill="${orange}"/>`);
-    artwork.push(text('CHAPTER / ' + r.number, x, 280, 30, {fill: ink, family: 'Hex6 Sans', opacity: intro(.05, .5)}));
+    artwork.push(text('CHAPTER / ' + r.number, x, 280, 30, {fill: foreground, family: 'Hex6 Sans', opacity: intro(.05, .5), edge: true}));
     artwork.push(...group, subText, logo(1500, 885, 230, intro(.15, .6)));
   } else if (r.id === 'label') {
     artwork.push(path(`M${x - 25} ${y - 30}h-28l-20 20v${number(titleHeight + 22)}h34`, orange, 4, intro(0, .7)));

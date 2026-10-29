@@ -14,7 +14,9 @@
 .motion-editors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .motion-editors label,.motion-overlay-controls label{font-size:10px;display:block}
 .motion-editors input,.motion-overlay-controls select{margin-top:7px}
-.motion-overlay-controls{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:14px;align-items:end;margin-top:16px}
+.motion-overlay-controls{display:grid;grid-template-columns:1.2fr 1fr auto;gap:14px;align-items:end;margin-top:16px}
+.motion-overlay-controls.has-position{grid-template-columns:1.2fr 1fr 1fr auto}
+.motion-overlay-controls label[hidden]{display:none}
 .motion-overlay-controls .motion-outline{display:flex;align-items:center;gap:5px;white-space:nowrap;min-height:37px}
 .motion-outline input{width:14px;height:14px;margin:0;padding:0;flex:none;accent-color:#b34a22}
 .motion-role-description{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:23px;border-top:1px solid var(--line);padding-top:18px}
@@ -44,7 +46,7 @@
  .motion-role-tabs button{padding:8px 5px 11px;font-size:11px}.motion-role-tabs button small{font-size:8px}
  .motion-transport{gap:10px}.motion-transport button{min-width:55px;font-size:10px}.motion-transport output{min-width:70px;font-size:9px}
  .motion-editors{grid-template-columns:1fr;gap:12px}.motion-editors input{font-size:12px}
- .motion-overlay-controls{grid-template-columns:1fr 1fr;gap:10px 14px}
+ .motion-overlay-controls,.motion-overlay-controls.has-position{grid-template-columns:1fr 1fr;gap:10px 14px}
  .motion-role-description{grid-template-columns:1fr;gap:4px}.motion-role-description>p{margin-top:6px}
  .motion-timing{gap:18px}.motion-vocabulary{gap:14px}.motion-vocabulary h2{font-size:12px}
  .motion-vocabulary p{font-size:10px}.motion-vocabulary svg{height:52px}

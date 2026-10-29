@@ -23,12 +23,23 @@ for (const role of system.roles) {
     }
   }
 }
-for (const role of ['label','outro']) {
-  const a=renderMotionFrame({brand,system,role,background:'transparent',progress:.5});
-  assert(!a.svg.includes('<rect width="1920" height="1080"'));
+for (const {id:role} of system.roles) {
+  for (const background of ['transparent','photo','bright','dark','paper']) {
+    const a=renderMotionFrame({brand,system,role,background,progress:.5});
+    const hasFill=a.svg.includes('<rect width="1920" height="1080"');
+    if (background==='transparent') assert(!hasFill, `${role} must support transparent overlay`);
+    if (background==='dark'||background==='paper') assert(hasFill);
+    if (background==='photo'||background==='bright') {
+      assert(a.svg.includes('mountain-road.jpg'));
+      assert(a.svg.includes('paint-order="stroke"'), `${role} needs optional edge protection`);
+    }
+    const light=renderMotionFrame({brand,system,role,background:'paper',progress:.5});
+    assert(light.svg.includes(`fill="${brand.colors.ink.value}"`));
+  }
 }
+
 const escaped=renderMotionFrame({brand,system,role:'opener',title:'<script> & "A"',progress:.5}).svg;
 assert(!escaped.includes('<script>'));assert(escaped.includes('&lt;script&gt;'));
 const long=renderMotionFrame({brand,system,role:'opener',title:'沿着自己的方向继续探索每一次新的发现与生活的另一种可能'.repeat(2),progress:.5});
 assert(!long.svg.includes('NaN'));assert(long.warning);
-console.log('Motion: five roles, deterministic 24/30/60 fps frames, phase boundaries, transparent overlays and safe text verified.');
+console.log('Motion: five roles, deterministic 24/30/60 fps frames, phase boundaries, all five backgrounds per role, transparent overlays and safe text verified.');

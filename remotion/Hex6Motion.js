@@ -25,17 +25,17 @@ function reactSvg(markup) {
 
 /**
  * Reusable 16:9 frame component. Place assets under public/hex6 with copy-assets.mjs.
- * Label/outro are transparent by default, ready to sit above your own footage.
+ * Every role is transparent by default, ready to sit above your own footage.
  * Pass durationInFrames when using this component inside a Sequence.
  */
-export function Hex6Motion({role = 'opener', title, subtitle, theme = 'paper', position = 'lower-left',
+export function Hex6Motion({role = 'opener', title, subtitle, theme, position = 'lower-left',
   background, outline = true, dim = 0, fontFamily = 'Smiley Sans', assetRoot = 'hex6', durationInFrames, still = false}) {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const uid = useId();
   const [handle] = useState(() => delayRender('Load Hex6 fonts and artwork'));
   const asset = path => staticFile([assetRoot.replace(/^\/+|\/+$/g, ''), path].filter(Boolean).join('/'));
-  const selectedBackground = background ?? (['label', 'outro'].includes(role) ? 'transparent' : undefined);
+  const selectedBackground = background ?? 'transparent';
   useEffect(() => {
     let active = true, released = false;
     const release = () => {if (!released) {continueRender(handle); released = true;}};
