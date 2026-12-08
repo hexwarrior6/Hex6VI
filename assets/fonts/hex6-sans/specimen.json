@@ -4,7 +4,7 @@
   "status": "approved-regular-only",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "outlines": "assets/fonts/hex6-sans/outlines.json",
-  "characters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ –—‘’“”·•",
+  "characters": "0123456789 !\"#$%&'()*+,-./:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ –—‘’“”·•",
   "characterCount": 104,
   "tracedCharacterCount": 62,
   "refinedCharacterCount": 62,
@@ -146,7 +146,7 @@
       "Yb": {
         "before": 0,
         "after": 0,
-        "inkGap": 60.0
+        "inkGap": 60
       },
       "Yc": {
         "before": 0,
@@ -176,27 +176,27 @@
       "Yh": {
         "before": 0,
         "after": 0,
-        "inkGap": 60.0
+        "inkGap": 60
       },
       "Yi": {
         "before": -20,
         "after": -20,
-        "inkGap": 47.0
+        "inkGap": 47
       },
       "Yj": {
         "before": 0,
         "after": -70,
-        "inkGap": 105.0
+        "inkGap": 105
       },
       "Yk": {
         "before": 0,
         "after": 0,
-        "inkGap": 60.0
+        "inkGap": 60
       },
       "Yl": {
         "before": 0,
         "after": 0,
-        "inkGap": 67.0
+        "inkGap": 67
       },
       "Ym": {
         "before": 0,
@@ -560,10 +560,6 @@
   ],
   "source": "scripts/build-display-font.py",
   "spacingMargins": {
-    " ": [
-      35,
-      35
-    ],
     "0": [
       35,
       35
@@ -601,6 +597,10 @@
       35
     ],
     "9": [
+      35,
+      35
+    ],
+    " ": [
       35,
       35
     ],
@@ -823,7 +823,7 @@
       "after": 950
     },
     "B": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "C": {
@@ -831,7 +831,7 @@
       "after": 790
     },
     "D": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "E": {
@@ -843,11 +843,11 @@
       "after": 750
     },
     "G": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "H": {
-      "before": 840.0,
+      "before": 840,
       "after": 810
     },
     "K": {
@@ -863,7 +863,7 @@
       "after": 790
     },
     "O": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "P": {
@@ -875,7 +875,7 @@
       "after": 835
     },
     "R": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "S": {
@@ -899,7 +899,7 @@
       "after": 1080
     },
     "X": {
-      "before": 840.0,
+      "before": 840,
       "after": 815
     },
     "Z": {
@@ -915,7 +915,7 @@
       "after": 620
     },
     "c": {
-      "before": 625.0,
+      "before": 625,
       "after": 585
     },
     "d": {
@@ -931,11 +931,11 @@
       "after": 620
     },
     "h": {
-      "before": 625.0,
+      "before": 625,
       "after": 610
     },
     "k": {
-      "before": 625.0,
+      "before": 625,
       "after": 610
     },
     "n": {
@@ -1052,12 +1052,12 @@
             650
           ],
           [
-            405.0,
-            271.0
+            405,
+            271
           ],
           [
-            485.0,
-            271.0
+            485,
+            271
           ],
           [
             667.5,
@@ -1085,19 +1085,19 @@
             -90
           ],
           [
-            270.0,
+            270,
             650
           ],
           [
-            500.0,
-            80.0
+            500,
+            80
           ],
           [
-            580.0,
-            80.0
+            580,
+            80
           ],
           [
-            810.0,
+            810,
             650
           ],
           [

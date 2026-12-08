@@ -103,11 +103,11 @@ export function renderMotionFrame(options) {
     artwork.push(text('PERSONAL JOURNAL / 06', x, 265, 30, {fill: orange, opacity: intro(.05, .4), family: 'Hex6 Sans'}));
     artwork.push(...group, subText);
   } else if (r.id === 'chapter') {
-    artwork.push(text(r.number, 110, 560, 200, {fill: orange, family: 'Hex6 Sans', opacity: intro(0, .6)}));
     artwork.push(path('M400 210V750L440 790H1680 M490 240H650', foreground, 3, lineReveal));
     artwork.push(`<path d="M${number(400 + 250 * (1 - intro(0, .8)))} 210l22 -22v190l-22 22Z" fill="${orange}"/>`);
     artwork.push(text('CHAPTER / ' + r.number, x, 280, 30, {fill: foreground, family: 'Hex6 Sans', opacity: intro(.05, .5), edge: true}));
     artwork.push(...group, subText, logo(1500, 885, 230, intro(.15, .6)));
+    artwork.push(text(r.number, 110, 560, 200, {fill: orange, family: 'Hex6 Sans', opacity: intro(0, .6)}));
   } else if (r.id === 'label') {
     artwork.push(path(`M${x - 25} ${y - 30}h-28l-20 20v${number(titleHeight + 22)}h34`, orange, 4, intro(0, .7)));
     artwork.push(...group, subText);
