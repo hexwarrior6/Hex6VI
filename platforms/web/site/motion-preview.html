@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hex6 · 视频视觉套件</title>
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./motion.css">
+<style>body{padding:40px 24px}main{margin:0 auto;padding:0;max-width:1080px}header{margin-bottom:28px}header h1{font:400 36px "Smiley Sans",sans-serif}header p{font-size:13px;color:var(--muted);margin-top:10px}.motion-artwork{margin-top:10px}.motion-role-description{margin-bottom:24px}.back{font-size:12px;display:inline-block;margin-bottom:20px}article{margin-bottom:50px}</style></head><body><main><a class="back" href="./index.html#motion">← Hex6 视觉手册</a><header><h1>给探索，一个动作。</h1><p>按用途选择封面、主标题、章节、信息或署名；每种用途都支持实拍叠加、透明输出与纯色 MG。</p></header><div id="motion-root"></div></main>
+<script type="module">
+import {motionSpecimen, initializeMotion} from './motion.js';
+const [brand,system]=await Promise.all([fetch('../../../tokens/brand.json').then(r=>r.json()),fetch('../../../templates/motion-system.json').then(r=>r.json())]);
+const host=document.querySelector('#motion-root');host.innerHTML='<article>'+motionSpecimen(system,{id:'all-motion',roles:['opener','cover','chapter','label','outro']})+'</article>';
+for(const [key,color] of Object.entries(brand.colors))document.documentElement.style.setProperty('--'+key,color.value);
+const base=new URL('../../../',location.href);
+initializeMotion({brand,system,assetUrl:path=>new URL(path,base).href});
+</script></body></html>

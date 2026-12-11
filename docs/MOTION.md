@@ -54,9 +54,9 @@
 
 ## 文件与复用
 
-- 网页：视觉手册的“主题与章节”“信息与署名”“组合规范”三页；独立预览在 `assets/motion/index.html`。
+- 网页：视觉手册的“主题与章节”“信息与署名”“组合规范”三页；独立预览源码在 `platforms/web/site/motion-preview.html`，“组合规范”页可直接打开。
 - 参数：`templates/motion-system.json`。
-- 画面与动作：`motion/artwork.js`；网页播放器与控件在 `motion.js`、`motion.css`。
+- 画面与动作：`motion/artwork.js`；网页播放器与控件在 `platforms/web/site/motion.js`、`platforms/web/site/motion.css`。
 - Remotion：`remotion/Hex6Motion.js`、`remotion/Compositions.js`，接入步骤见 [Remotion 使用说明](../remotion/README.md)。
 - 可移植的定格样张：`assets/motion/stills/`，字体已转轮廓，所需图片和字标已内嵌；信息小标题与片尾样张背景透明。
 - 下载套件：`assets/motion/Hex6-Motion.zip`，包含网页预览、Remotion 接入源码、参数、样张及必要资产。

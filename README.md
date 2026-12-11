@@ -58,6 +58,8 @@ Display fonts are chosen by content: **Smiley Sans / 得意黑** supports Chines
 
 The photography chapter starts with a bundled landscape from Lorem Picsum. Upload a local photograph to adjust the signature's style, color, position, size, opacity and margin. Export a signed photo, transparent watermark or reusable JSON settings. Images stay on the local machine; uploads are not added to the repository. PNG export keeps the input aspect ratio, limits the long edge to 4096 px, and does not preserve HDR or original metadata.
 
+The EXIF photo card mode exports a 3840 × 2160 PNG with a Hex6 footer. Camera, location and capture settings can be entered manually. Empty fields are omitted.
+
 Three motion pages cover theme/chapter hierarchy, information/sign-offs, and reusable rules. Every role independently supports footage overlays, transparent output and dark/light standalone MG. Both interactive previews support frame scrubbing, complete entry/hold/exit playback and reduced-motion preferences. They share a deterministic frame renderer with the Remotion adapter. Both previews offer light/dark text, footage/transparent/solid backgrounds and a fine contour; information labels also offer placement controls, with no particles, blur or diffuse shadow. See [motion rules](docs/MOTION.md) and [Remotion integration](remotion/README.md). The downloadable motion kit includes source and five portable SVG stills; it does not export video or install Remotion.
 
 ## Repository layout
@@ -69,14 +71,20 @@ Three motion pages cover theme/chapter hierarchy, information/sign-offs, and reu
 | `templates/motion-system.json`, `motion/`, `remotion/` | Motion roles, shared frame renderer and Remotion components |
 | `studio/` | Installed Remotion Studio, composition entry and locked dependencies |
 | `assets/marks/` | Font-independent wordmark variants and personal symbol |
-| `assets/lockups/`, `assets/templates/` | Photography signatures, article cover and video chapter SVGs |
+| `assets/lockups/`, `assets/templates/` | Photography signatures and article cover SVG |
+| `assets/motion/stills/` | Canonical outlined stills for all five video roles, including the chapter image |
 | `assets/fonts/` | Active fonts, editable Hex6 source, one complete specimen and source notices |
 | `assets/photos/` | Bundled example photograph and source record |
 | `assets/reference/` | Unmodified visual direction and font sketch supplied by the user |
-| `index.html`, `app.js`, `typography.js`, `watermark.js`, `styles.css`, `motion.js`, `motion.css` | Buildless reader and shared Canvas renderer |
+| `platforms/web/site/` | Buildless Web reader and showcase, including its Canvas watermark and motion preview |
+| `platforms/web/components/` | Home for reusable Web components and themes |
+| `platforms/flutter/hex6_ui/` | Home for the Flutter UI package |
+| `platforms/swift/Hex6UI/` | Home for the SwiftUI library |
 | `scripts/` | Local server, asset builders and font checks |
 
 The four-character wordmark is an accepted outline reconstruction from the reference image. The personal symbol is a geometric reconstruction. Avatars, illustrations and wallpapers in the original image remain visual references rather than separate reusable assets.
+
+The Web reader is the Web showcase. The component library directories are reserved for future implementations. Flutter and SwiftUI components can be inspected in the apps that use them.
 
 ## Maintenance and generated files
 
@@ -87,7 +95,7 @@ Ordinary use does not require rebuilding assets. Keep source changes in canonica
 | `tokens/brand.json`, `scripts/build-wordmark.mjs` | `npm run assets:wordmark` regenerates wordmark variants; refresh dependent application/motion assets if the logo changes. |
 | `assets/fonts/hex6-sans/outlines.json` | Font builder, application builder and specimen builder regenerate Regular binaries, lockups, cover, motion stills and font package; then run font checks. |
 | `scripts/build-application-assets.py` | Rebuilds photography SVG lockups and the article cover; also invokes the motion still builder. `templates/article-cover.json` currently documents the specification rather than driving this script. |
-| `motion/artwork.js`, motion config, fonts or logos | Rebuild outlined motion stills and the ZIP. Changes to `motion.js`, `motion.css`, bundled styles or motion docs require refreshing the ZIP. |
+| `motion/artwork.js`, motion config, fonts or logos | Rebuild outlined motion stills and the ZIP. Changes to `platforms/web/site/motion-preview.html`, the bundled player or styles, or motion docs require refreshing the ZIP. |
 | `studio/src/Root.tsx` | Local Studio example registrations and defaults; the portable examples in `remotion/Compositions.js` are separate host registrations. Shared animation stays in `motion/artwork.js`. |
 | `studio/public/hex6/`, `studio/dist/` | Generated runtime copies and bundle; ignored by Git. Assets are copied automatically by Studio startup/build. Edit canonical source files instead. |
 

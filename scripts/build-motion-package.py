@@ -3,7 +3,10 @@ from pathlib import Path
 import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/motion/Hex6-Motion.zip'
-files=['motion.js','motion.css','styles.css','motion/artwork.js','tokens/brand.json','templates/motion-system.json',
+SITE='platforms/web/site'
+preview_dependencies=('motion.js', 'motion.css', 'styles.css')
+files=[f'{SITE}/{name}' for name in preview_dependencies]
+files += ['motion/artwork.js','tokens/brand.json','templates/motion-system.json',
        'docs/MOTION.md','remotion/README.md','remotion/Hex6Motion.js','remotion/Compositions.js','remotion/copy-assets.mjs',
        'assets/photos/mountain-road.jpg','assets/photos/sources.json',
        'assets/fonts/smiley-sans/SmileySans-Oblique.woff2','assets/fonts/smiley-sans/OFL.txt',
@@ -14,7 +17,9 @@ with zipfile.ZipFile(OUT,'w',zipfile.ZIP_DEFLATED) as z:
     def add(name,data):
         info=zipfile.ZipInfo(name);info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16;z.writestr(info,data)
     for name in files:add(name,(ROOT/name).read_bytes())
-    preview=(ROOT/'assets/motion/index.html').read_text().replace('../../','./')
+    preview=(ROOT/SITE/'motion-preview.html').read_text().replace('../../../','./')
+    for name in preview_dependencies:
+        preview=preview.replace(f'./{name}', f'./{SITE}/{name}')
     preview=preview.replace('<a class="back" href="./index.html#motion">← Hex6 视觉手册</a>','<a class="back" href="docs/MOTION.md">动态使用规范 ↗</a>')
     add('index.html',preview.encode())
     add('README.txt',b'Hex6 Motion Kit\nServe this directory with python3 -m http.server 8000, then open http://localhost:8000.\nRemotion integration: remotion/README.md. Design rules: docs/MOTION.md.\nThe kit includes source, assets and still SVGs, not an installed Remotion project or rendered video.\n')

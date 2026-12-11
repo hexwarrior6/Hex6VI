@@ -42,5 +42,4 @@ for role in system['roles']:
     assert not list(root.iter(NS+'text'))
     content=ET.tostring(root,encoding='unicode')+'\n'
     (OUT/(role['id']+'.svg')).write_text(content)
-    if role['id']=='chapter':(ROOT/'assets/templates/chapter-title.svg').write_text(content)
-print('Built five portable outlined motion stills and the shared chapter template.')
+print('Built five portable outlined motion stills.')

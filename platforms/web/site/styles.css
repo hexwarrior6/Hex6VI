@@ -37,8 +37,8 @@
 .asset-thumb.light{background:#e7e3d8}
 
 /* Two brand faces for display; one system stack for reading and controls. */
-@font-face{font-family:"Smiley Sans";src:url("assets/fonts/smiley-sans/SmileySans-Oblique.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Hex6 Sans";src:url("assets/fonts/hex6-sans/Hex6Sans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Smiley Sans";src:url("../../../assets/fonts/smiley-sans/SmileySans-Oblique.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Hex6 Sans";src:url("../../../assets/fonts/hex6-sans/Hex6Sans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--font-display-cn:"Smiley Sans","PingFang SC",sans-serif;--font-display-en:"Hex6 Sans",sans-serif}
 .sidebar-bottom p,.section-title h1,.cover-bottom h1,.reference-closing,.library-note h2,.cn-specimen h2,.type-scale .scale-display,.type-scale .scale-heading{font-family:var(--font-display-cn);font-weight:400;font-synthesis:none;letter-spacing:.01em}
 .cover-art .art-caption,.composition-ink b,.cover-tagline{font-family:var(--font-display-en);font-weight:400;font-synthesis:none;letter-spacing:0}

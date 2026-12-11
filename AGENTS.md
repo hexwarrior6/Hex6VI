@@ -54,19 +54,26 @@ Hex6 Sans 只保留 Regular（400）。不要伪造其他字重、额外倾斜�
 | 得意黑 | `assets/fonts/smiley-sans/`（TTF、WOFF2） |
 | Hex6 Sans Regular | `assets/fonts/hex6-sans/`（TTF、WOFF2、字体包） |
 | 完整英文字体样张 | `assets/fonts/hex6-sans/specimen.svg` |
-| 摄影水印 | `templates/watermark.json`、`assets/lockups/`、`watermark.js` |
+| 摄影水印 | `templates/watermark.json`、`assets/lockups/`、`platforms/web/site/watermark.js`、`platforms/web/site/photo-card.js` |
 | 文章封面 | `templates/article-cover.json`、`assets/templates/article-cover.svg` |
 | 视频、MG 与透明叠字 | `templates/motion-system.json`、`motion/artwork.js`、`remotion/Hex6Motion.js` |
 | 原始视觉方向与字体手稿 | `assets/reference/` |
 
 原始生成图中的头像、插画、壁纸是视觉参考，不是已经拆分好的成品资产。示例照片来自 Picsum，不是用户的摄影作品。字体原始授权和来源随源文件保存，无需把这些过程说明铺进作品页面。
 
+## Web 目录边界
+
+- `platforms/web/site/` 放 Web 手册及其浏览器入口、预览和导出工具。已经定稿且适合在浏览器体验的 Hex6 版式，优先加到手册已有的对应章节，例如摄影照片卡和独立动效预览。
+- `platforms/web/components/` 放可由手册和其他网站共同引用的 Web 主题、样式和组件。组件只依赖自身与共享资源，手册的文案、导航及 A4 排版由 `site/` 维护。
+- 字标、字体、静态样张及授权留在 `assets/`，共享设计值留在 `tokens/`，跨用途规格留在 `templates/`。跨端逐帧渲染留在 `motion/artwork.js`，Web 预览直接调用；Flutter 和 SwiftUI 的展示在各自的 App 中验证。
+- 每种版式或预览保留一个维护入口。手册直接引用共享源文件，下载包由脚本从同一源码生成。已有一份满足展示与复用需求时，直接链接或导入。
+
 ## 调用与修改边界
 
 - 在其他仓库执行时，请显式读取本文件；外部目录的 `AGENTS.md` 不保证被自动发现。首次调用可使用 `docs/USAGE.md` 的任务示例。
 - VI 手册是阅读与预览入口，`studio/` 是 Remotion 示例宿主；二者都不是必须照搬的成片或版式。按本次任务选择需要的部分，不为静态设计安装视频依赖。
 - 文案、布局、尺寸、时长和背景可以在目标作品中调整；固定 Logo 与字体不随新作品重做。JSON 中的版本按资产独立维护。文章封面 JSON 是规格说明，当前不直接驱动生成器。
-- 修改动画核心用 `motion/artwork.js`；网页播放器与 Remotion 接入层分别在 `motion.js`、`remotion/Hex6Motion.js`。`studio/src/Root.tsx` 与 `remotion/Compositions.js` 是两个宿主的示例注册，参数可因作品不同而不同。
+- 修改动画核心用 `motion/artwork.js`；网页播放器与 Remotion 接入层分别在 `platforms/web/site/motion.js`、`remotion/Hex6Motion.js`。`studio/src/Root.tsx` 与 `remotion/Compositions.js` 是两个宿主的示例注册，参数可因作品不同而不同。
 - `studio/public/hex6/` 与 `studio/dist/` 是生成目录，不作为源资产编辑。维护共享 VI 后，按 README 重建受影响的样张和下载包；普通新作品不重建字体。
 
 ## 制作与交付

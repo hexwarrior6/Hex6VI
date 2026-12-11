@@ -1,5 +1,6 @@
 import { chineseSpecimen, latinSpecimen, initializeTypography } from "./typography.js";
 import { createWatermarkPainter } from "./watermark.js";
+import { createPhotoCardPainter, photoCardWidth, photoCardHeight } from "./photo-card.js";
 import { motionSpecimen, motionGuide, initializeMotion } from "./motion.js";
 const $ = (s, root = document) => root.querySelector(s);
 const chapters = [
@@ -9,9 +10,11 @@ const chapters = [
   ['application', '摄影水印', 'Photography'],
   ['assets', '资产目录', 'Asset library'], ['reference', '设计原图', 'Reference'],
 ];
+const repositoryUrl = new URL('../../../', import.meta.url);
+const assetUrl = path => new URL(path, repositoryUrl).href;
 let brand, preset, motionSystem;
 try {
-  const responses = await Promise.all([fetch('tokens/brand.json'), fetch('templates/watermark.json'), fetch('templates/motion-system.json')]);
+  const responses = await Promise.all([fetch(assetUrl('tokens/brand.json')), fetch(assetUrl('templates/watermark.json')), fetch(assetUrl('templates/motion-system.json'))]);
   if (responses.some(r => !r.ok)) throw new Error('Configuration unavailable');
   [brand, preset, motionSystem] = await Promise.all(responses.map(r => r.json()));
 } catch {
@@ -19,8 +22,8 @@ try {
   throw new Error('Could not load visual system configuration');
 }
 for (const [key, color] of Object.entries(brand.colors)) document.documentElement.style.setProperty(`--${key}`, color.value);
-const mark = (cls = '') => `<img class="signature ${cls}" src="${brand.marks.signature}" alt="Hex6 个人符号">`;
-const word = `<img class="wordmark" src="${brand.marks.wordmark}" alt="Hex6">`;
+const mark = (cls = '') => `<img class="signature ${cls}" src="${assetUrl(brand.marks.signature)}" alt="Hex6 个人符号">`;
+const word = `<img class="wordmark" src="${assetUrl(brand.marks.wordmark)}" alt="Hex6">`;
 const chapterNumber = n => n >= 5 && n <= 7 ? `5.${n - 4}` : String(n > 7 ? n - 2 : n).padStart(2, '0');
 const foot = n => `<footer class="sheet-footer"><span>HEX6 / PERSONAL VISUAL SYSTEM</span><span>${chapterNumber(n)} <span class="footer-cross">+</span></span></footer>`;
 const head = (n, en, zh, sub) => `<div class="sheet-top"><span>HEX6 — VISUAL IDENTITY</span><span>${chapterNumber(n)} / ${en.toUpperCase()}</span></div><header class="section-title"><span class="eyebrow">${en}</span><h1>${zh}<span class="orange">.</span></h1><p>${sub}</p></header>`;
@@ -49,11 +52,11 @@ $('#book').innerHTML = [
   sheet('motion', `${head(5, 'Titles & chapters', '给探索，一个动作', '先选封面、主标题或章节用途，再选实拍叠加、透明叠字或纯色 MG 背景。')}${motionSpecimen(motionSystem,{id:'motion-titles',roles:['opener','cover','chapter']})}<p class="motion-page-note">主标题负责表达，章节负责定位，封面负责一眼辨认。背景独立选择，实拍与纯色 MG 共用同一套动作。</p>`, 5),
   sheet('motion-overlays', `${head(6, 'Notes & sign-off', '每句信息，都恰到好处', '信息小标题与片尾署名，也可叠在实拍上或用于纯色 MG；按画面选择位置、配色与轮廓。')}${motionSpecimen(motionSystem,{id:'motion-footage',roles:['label','outro']})}<p class="motion-page-note">信息小标题避开底部字幕区；片尾可留在原镜头上，也可独立呈现。切换背景检查对比，位置选项用于信息小标题。</p>`, 6),
   sheet('motion-guide', `${head(7, 'Usage guide', '每种信息，都有自己的分寸', '五个层级，一套视觉词汇。以下规范与源码可以直接带到下一次视频创作。')}${motionGuide(motionSystem)}`, 7),
-  sheet('application', `${head(8, 'Photography', '把风格，放进真实画面', '放入一张照片，试试署名在画面中的位置。图片仅在本机处理。')}<div class="photo-stage"><canvas id="photo-canvas" width="1600" height="1000" role="img" aria-label="摄影署名预览，默认使用雾中山路照片"></canvas><span class="demo-label" id="demo-label">示例照片 · 可替换为你的作品</span></div><div class="upload-row"><label class="upload-button" for="photo-input">＋ 选择照片</label><input id="photo-input" type="file" accept="image/*" class="visually-hidden"><span id="photo-name">支持浏览器可读取的图片</span><button id="reset-photo" class="quiet-button">恢复示例照片</button></div><div class="watermark-controls"><label>水印样式<select id="watermark-style"><option value="lockup">字标 + 短句</option><option value="logo">仅字标</option><option value="text">仅文字</option></select></label><label>附加短句<input id="signature-text" maxlength="64" value="${preset.label}"></label><label>位置<select id="position"><option value="bottom-right">右下角</option><option value="bottom-left">左下角</option><option value="top-right">右上角</option><option value="top-left">左上角</option></select></label><label>颜色<select id="signature-color"><option value="brand">原版 · 暖白与橙</option><option value="paper">单色 · 暖纸白</option><option value="ink">单色 · 探索黑</option></select></label><label>标识宽度 <output id="size-value">${preset.sizePercent}%</output><input id="size" type="range" min="8" max="40" step="1" value="${preset.sizePercent}"></label><label>透明度 <output id="opacity-value">${preset.opacityPercent}%</output><input id="opacity" type="range" min="10" max="100" value="${preset.opacityPercent}"></label><label class="full">边距 <output id="margin-value">${preset.marginPercent}%</output><input id="margin" type="range" min="2" max="15" value="${preset.marginPercent}"></label></div><div class="export-row"><button id="export-photo" class="primary-button">导出署名图片 <span>↓ PNG</span></button><button id="export-watermark" class="quiet-button">透明水印 PNG ↓</button><button id="export-preset" class="quiet-button">模板参数 ↓</button></div><p id="export-note" class="fine-print">预览与导出保持一致。支持 PNG 与透明水印；照片仅在本机处理。</p>`, 8),
-  sheet('assets', `${head(9, 'Asset library', '可复用，也可生长', '将视觉规则留在源文件里，将资产带到下一次创作中。')}<div class="asset-list"><a class="asset-row" href="${brand.marks.wordmark}" download><span class="asset-thumb dark">${word}</span><span><strong>Hex6 字标 · 深底</strong><small>暖白与橙 · 用于深色背景</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="${brand.marks.wordmarkOnLight}" download><span class="asset-thumb light"><img class="wordmark" src="${brand.marks.wordmarkOnLight}" alt="Hex6"></span><span><strong>Hex6 字标 · 浅底</strong><small>探索黑与橙 · 用于浅色背景</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="assets/lockups/photography-light.svg" download><span class="asset-thumb dark"><img src="assets/lockups/photography-light.svg" alt="摄影水印组合"></span><span><strong>摄影水印组合</strong><small>字标与 Hex6 Sans 署名短句</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="assets/templates/article-cover.svg" download><span class="asset-thumb"><img src="assets/templates/article-cover.svg" alt="文章封面"></span><span><strong>文章封面</strong><small>同一字标、字体与色彩</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="assets/motion/Hex6-Motion.zip" download><span class="asset-thumb"><img src="assets/templates/chapter-title.svg" alt="视频章节标题"></span><span><strong>视频视觉套件</strong><small>五种用途 · Remotion 组件与静态样张</small></span><span class="asset-format">ZIP ↙</span></a><a class="asset-row" href="tokens/brand.json" download><span class="asset-thumb token-thumb">{ }</span><span><strong>品牌基础配置</strong><small>标识、字体、色彩与动态参数</small></span><span class="asset-format">JSON ↙</span></a></div><div class="library-note"><span class="micro">ONE SYSTEM. MANY EXPRESSIONS.</span><h2>让每次创作，<br>都有共同的起点。</h2><p>标识、配色和版式统一维护；摄影、文章与视频按各自媒介使用。展示文字按内容选用得意黑或 Hex6 Sans Regular，同一标题保持一致。</p></div><p class="fine-print">字体可在对应章节下载；SVG 资产可直接用于排版与创作。</p>`, 9),
-  sheet('reference', `${head(10, 'Original direction', '一切，始于这个方向', '保留设计原图，让后续的每次延展都有据可循。')}<a class="reference-image" href="assets/reference/hex6-visual-direction.png" target="_blank" rel="noopener"><img src="assets/reference/hex6-visual-direction.png" alt="用户提供的 Hex6 探索者品牌视觉系统原图，包含标识、颜色、字体、插画与应用参考"><span>查看原尺寸 ↗</span></a><div class="reference-caption"><span>HEX6 探索者品牌视觉系统</span><span>AI 生成 / 用户提供</span></div><div class="source-status"><div><span class="source-dot established"></span><h2>沿用的设计方向</h2><p>Hex6 名称、字标与个人符号方向、黑白橙灰配色，以及探索者的主题与标语。</p></div><div><span class="source-dot proposed"></span><h2>视觉规则与应用</h2><p>中文得意黑、英文 Hex6 Sans，以及统一的安全距离、动态节奏和应用模板。</p></div><div><span class="source-dot pending"></span><h2>创作方向</h2><p>头像、插画与壁纸的色彩和氛围延续此图。图中的应用效果作为后续创作参考。</p></div></div><div class="reference-closing">探索更多，<br>创造更好的自己<span>。</span></div>`, 10),
+  sheet('application', `${head(8, 'Photography', '把风格，放进真实画面', '放入一张照片，试试署名在画面中的位置。图片仅在本机处理。')}<div class="photo-stage"><canvas id="photo-canvas" width="1600" height="1000" role="img" aria-label="摄影署名预览，默认使用雾中山路照片"></canvas><span class="demo-label" id="demo-label">示例照片 · 可替换为你的作品</span></div><div class="upload-row"><label class="upload-button" for="photo-input">＋ 选择照片</label><input id="photo-input" type="file" accept="image/*" class="visually-hidden"><span id="photo-name">支持浏览器可读取的图片</span><button id="reset-photo" class="quiet-button">恢复示例照片</button></div><div class="watermark-controls"><label>水印样式<select id="watermark-style"><option value="lockup">字标 + 短句</option><option value="logo">仅字标</option><option value="text">仅文字</option><option value="photo-card">EXIF 照片卡 · 16:9</option></select></label></div><div class="watermark-controls" id="signature-controls"><label>附加短句<input id="signature-text" maxlength="64" value="${preset.label}"></label><label>位置<select id="position"><option value="bottom-right">右下角</option><option value="bottom-left">左下角</option><option value="top-right">右上角</option><option value="top-left">左上角</option></select></label><label>颜色<select id="signature-color"><option value="brand">原版 · 暖白与橙</option><option value="paper">单色 · 暖纸白</option><option value="ink">单色 · 探索黑</option></select></label><label>标识宽度 <output id="size-value">${preset.sizePercent}%</output><input id="size" type="range" min="8" max="40" step="1" value="${preset.sizePercent}"></label><label>透明度 <output id="opacity-value">${preset.opacityPercent}%</output><input id="opacity" type="range" min="10" max="100" value="${preset.opacityPercent}"></label><label class="full">边距 <output id="margin-value">${preset.marginPercent}%</output><input id="margin" type="range" min="2" max="15" value="${preset.marginPercent}"></label></div><div class="watermark-controls" id="photo-card-controls" hidden><label>相机 / 镜头<input id="photo-card-camera" maxlength="80"></label><label>地点<input id="photo-card-location" maxlength="48"></label><label class="full">拍摄参数<input id="photo-card-exif" maxlength="80" placeholder="焦距 / 光圈 / 快门 / ISO"></label></div><div class="export-row"><button id="export-photo" class="primary-button">导出署名图片 <span>↓ PNG</span></button><button id="export-watermark" class="quiet-button">透明水印 PNG ↓</button><button id="export-preset" class="quiet-button">模板参数 ↓</button></div><p id="export-note" class="fine-print">预览与导出保持一致。支持 PNG 与透明水印；照片仅在本机处理。</p>`, 8),
+  sheet('assets', `${head(9, 'Asset library', '可复用，也可生长', '将视觉规则留在源文件里，将资产带到下一次创作中。')}<div class="asset-list"><a class="asset-row" href="${assetUrl(brand.marks.wordmark)}" download><span class="asset-thumb dark">${word}</span><span><strong>Hex6 字标 · 深底</strong><small>暖白与橙 · 用于深色背景</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="${assetUrl(brand.marks.wordmarkOnLight)}" download><span class="asset-thumb light"><img class="wordmark" src="${assetUrl(brand.marks.wordmarkOnLight)}" alt="Hex6"></span><span><strong>Hex6 字标 · 浅底</strong><small>探索黑与橙 · 用于浅色背景</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="../../../assets/lockups/photography-light.svg" download><span class="asset-thumb dark"><img src="../../../assets/lockups/photography-light.svg" alt="摄影水印组合"></span><span><strong>摄影水印组合</strong><small>字标与 Hex6 Sans 署名短句</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="../../../assets/templates/article-cover.svg" download><span class="asset-thumb"><img src="../../../assets/templates/article-cover.svg" alt="文章封面"></span><span><strong>文章封面</strong><small>同一字标、字体与色彩</small></span><span class="asset-format">SVG ↙</span></a><a class="asset-row" href="../../../assets/motion/Hex6-Motion.zip" download><span class="asset-thumb"><img src="../../../assets/motion/stills/chapter.svg" alt="视频章节标题"></span><span><strong>视频视觉套件</strong><small>五种用途 · Remotion 组件与静态样张</small></span><span class="asset-format">ZIP ↙</span></a><a class="asset-row" href="../../../tokens/brand.json" download><span class="asset-thumb token-thumb">{ }</span><span><strong>品牌基础配置</strong><small>标识、字体、色彩与动态参数</small></span><span class="asset-format">JSON ↙</span></a></div><div class="font-source-links"><a href="../../../assets/templates/article-cover.svg" target="_blank" rel="noopener">预览文章封面 ↗</a></div><div class="library-note"><span class="micro">ONE SYSTEM. MANY EXPRESSIONS.</span><h2>让每次创作，<br>都有共同的起点。</h2><p>标识、配色和版式统一维护；摄影、文章与视频按各自媒介使用。展示文字按内容选用得意黑或 Hex6 Sans Regular，同一标题保持一致。</p></div><p class="fine-print">字体可在对应章节下载；SVG 资产可直接用于排版与创作。</p>`, 9),
+  sheet('reference', `${head(10, 'Original direction', '一切，始于这个方向', '保留设计原图，让后续的每次延展都有据可循。')}<a class="reference-image" href="../../../assets/reference/hex6-visual-direction.png" target="_blank" rel="noopener"><img src="../../../assets/reference/hex6-visual-direction.png" alt="用户提供的 Hex6 探索者品牌视觉系统原图，包含标识、颜色、字体、插画与应用参考"><span>查看原尺寸 ↗</span></a><div class="reference-caption"><span>HEX6 探索者品牌视觉系统</span><span>AI 生成 / 用户提供</span></div><div class="source-status"><div><span class="source-dot established"></span><h2>沿用的设计方向</h2><p>Hex6 名称、字标与个人符号方向、黑白橙灰配色，以及探索者的主题与标语。</p></div><div><span class="source-dot proposed"></span><h2>视觉规则与应用</h2><p>中文得意黑、英文 Hex6 Sans，以及统一的安全距离、动态节奏和应用模板。</p></div><div><span class="source-dot pending"></span><h2>创作方向</h2><p>头像、插画与壁纸的色彩和氛围延续此图。图中的应用效果作为后续创作参考。</p></div></div><div class="reference-closing">探索更多，<br>创造更好的自己<span>。</span></div>`, 10),
 ].join('');
-const motionController = initializeMotion({brand, system: motionSystem});
+const motionController = initializeMotion({brand, system: motionSystem, assetUrl});
 
 let current = 0, continuous = false;
 const sheets = [...document.querySelectorAll('.sheet')];
@@ -120,11 +123,35 @@ document.querySelectorAll('[data-copy]').forEach(button => button.onclick = asyn
   catch { toast(`色值：${button.dataset.copy}，可手动复制`); }
 });
 const canvas = $('#photo-canvas'), ctx = canvas.getContext('2d');
-const watermarkPainter = await createWatermarkPainter(brand);
-const settings = () => ({ ...preset, fontFamily: brand.typography.latin.family, fontWeight: 400, style: $('#watermark-style').value, label: $('#signature-text').value, position: $('#position').value, sizePercent: Number($('#size').value), opacityPercent: Number($('#opacity').value), marginPercent: Number($('#margin').value), colorToken: $('#signature-color').value, chineseFontFamily: brand.typography.chinese.primary });
+const [watermarkPainter, paintPhotoCard] = await Promise.all([
+  createWatermarkPainter(brand, assetUrl), createPhotoCardPainter(brand, assetUrl),
+]);
+const photoMode = $('#watermark-style');
+const isPhotoCard = () => photoMode.value === 'photo-card';
+const settings = () => ({ ...preset, fontFamily: brand.typography.latin.family, fontWeight: 400, style: photoMode.value, label: $('#signature-text').value, position: $('#position').value, sizePercent: Number($('#size').value), opacityPercent: Number($('#opacity').value), marginPercent: Number($('#margin').value), colorToken: $('#signature-color').value, chineseFontFamily: brand.typography.chinese.primary });
 const defaultPhoto = new Image();
-defaultPhoto.src = 'assets/photos/mountain-road.jpg';
+defaultPhoto.src = assetUrl('assets/photos/mountain-road.jpg');
 let photo = null;
+let photoWidth = canvas.width, photoHeight = canvas.height, photoScaled = false;
+
+function updatePhotoMode() {
+  const card = isPhotoCard();
+  const width = card ? photoCardWidth : photoWidth;
+  const height = card ? photoCardHeight : photoHeight;
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  $('#signature-controls').hidden = card;
+  $('#photo-card-controls').hidden = !card;
+  $('#export-watermark').hidden = card;
+  $('#export-preset').hidden = card;
+  $('#export-photo').innerHTML = card ? '导出照片卡 <span>↓ PNG</span>' : '导出署名图片 <span>↓ PNG</span>';
+  canvas.setAttribute('aria-label', card ? '16:9 EXIF 照片卡预览' : '摄影署名预览');
+  $('#export-note').textContent = card
+    ? '导出 3840 × 2160 PNG。可手动填写原图拍摄参数，留空则不显示。'
+    : photo === defaultPhoto || !photo
+      ? '预览与导出保持一致。支持 PNG 与透明水印；照片仅在本机处理。'
+      : `导出 ${width} × ${height} PNG${photoScaled ? '（长边已缩至 4096 px）' : ''}。浏览器会重新编码，HDR 与原片元数据不保留；原始文件不作修改。`;
+}
 const photoReadiness = defaultPhoto.decode().then(() => {
   if (!photo) { photo = defaultPhoto; draw(); }
 }).catch(() => toast('示例照片加载失败，请选择本机照片'));
@@ -132,13 +159,26 @@ const photoReadiness = defaultPhoto.decode().then(() => {
 function draw() {
   const w = canvas.width, h = canvas.height;
   ctx.clearRect(0,0,w,h);
+  if (photo && isPhotoCard()) {
+    paintPhotoCard(ctx, photo, {
+      camera: $('#photo-card-camera').value.trim(),
+      location: $('#photo-card-location').value.trim(),
+      exif: $('#photo-card-exif').value.trim(),
+    });
+    return;
+  }
   if (photo) ctx.drawImage(photo,0,0,w,h);
   else { ctx.fillStyle = brand.colors.slate.value; ctx.fillRect(0,0,w,h); }
   const size = Number($('#size').value), opacity = Number($('#opacity').value), margin = Number($('#margin').value);
   $('#size-value').value = `${size}%`; $('#opacity-value').value = `${opacity}%`; $('#margin-value').value = `${margin}%`;
-  watermarkPainter.paint(ctx,w,h,settings());
+  if (!isPhotoCard()) watermarkPainter.paint(ctx,w,h,settings());
 }
-document.querySelectorAll('.watermark-controls input, .watermark-controls select').forEach(input => input.addEventListener('input', draw));
+document.querySelectorAll('#signature-controls input, #signature-controls select, #photo-card-controls input')
+  .forEach(input => input.addEventListener('input', draw));
+photoMode.onchange = () => { updatePhotoMode(); draw(); };
+function clearPhotoCardFields() {
+  for (const input of $('#photo-card-controls').querySelectorAll('input')) input.value = '';
+}
 let uploadId = 0;
 $('#photo-input').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
@@ -151,24 +191,36 @@ $('#photo-input').addEventListener('change', async e => {
     const maxEdge = 4096, scale = Math.min(1, maxEdge/Math.max(image.naturalWidth,image.naturalHeight));
     const width = Math.round(image.naturalWidth*scale), height = Math.round(image.naturalHeight*scale);
     if (!width || !height) throw new Error('Empty image');
-    photo = image; canvas.width = width; canvas.height = height;
+    photo = image; photoWidth = width; photoHeight = height; photoScaled = scale < 1;
+    clearPhotoCardFields();
     $('#photo-name').textContent = file.name; $('#demo-label').hidden = true;
-    $('#export-note').textContent = `导出 ${width} × ${height} PNG${scale < 1 ? '（长边已缩至 4096 px）' : ''}。浏览器会重新编码，HDR 与原片元数据不保留；原始文件不作修改。`;
+    updatePhotoMode();
     draw(); toast('图片已在本机载入');
   } catch { if (id === uploadId) toast('图片无法读取，请选择 PNG、JPEG 或其他浏览器支持的图片。'); }
   finally { URL.revokeObjectURL(url); e.target.value = ''; }
 });
 $('#reset-photo').onclick = () => {
-  ++uploadId; photo = defaultPhoto.complete && defaultPhoto.naturalWidth ? defaultPhoto : null; canvas.width = 1600; canvas.height = 1000;
+  ++uploadId; photo = defaultPhoto.complete && defaultPhoto.naturalWidth ? defaultPhoto : null; photoWidth = 1600; photoHeight = 1000; photoScaled = false;
+  clearPhotoCardFields();
   $('#photo-name').textContent = '支持浏览器可读取的图片'; $('#demo-label').hidden = false;
-  $('#export-note').textContent = '预览与导出保持一致。支持 PNG 与透明水印；照片仅在本机处理。'; draw();
+  updatePhotoMode(); draw();
 };
 function download(blob, filename) {
   const url = URL.createObjectURL(blob), link = document.createElement('a');
   link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-$('#export-photo').onclick = async () => { await Promise.all([fontReadiness, photoReadiness]); await document.fonts.load(`${settings().fontWeight} 24px ${JSON.stringify(settings().fontFamily)}`); draw(); canvas.toBlob(blob => { if (blob) { download(blob,'hex6-photography.png'); toast('PNG 已生成'); } else toast('导出失败，请重试'); },'image/png'); };
+$('#export-photo').onclick = async () => {
+  await Promise.all([fontReadiness, photoReadiness]);
+  await document.fonts.load(`${settings().fontWeight} 24px ${JSON.stringify(settings().fontFamily)}`);
+  const card = isPhotoCard();
+  if (card && !photo) { toast('请先选择照片'); return; }
+  draw();
+  canvas.toBlob(blob => {
+    if (blob) { download(blob, card ? 'hex6-photo-card.png' : 'hex6-photography.png'); toast('PNG 已生成'); }
+    else toast('导出失败，请重试');
+  }, 'image/png');
+};
 $('#export-watermark').onclick = async () => { await Promise.all([fontReadiness, photoReadiness]); await document.fonts.load(`${settings().fontWeight} 24px ${JSON.stringify(settings().fontFamily)}`); const output = watermarkPainter.transparent(settings()); output.toBlob(blob => { if (blob) { download(blob,'hex6-watermark-transparent.png'); toast('透明水印 PNG 已生成'); } },'image/png'); };
 $('#export-preset').onclick = () => {
   const config = settings();

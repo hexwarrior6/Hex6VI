@@ -1,7 +1,7 @@
-export async function createWatermarkPainter(brand) {
+export async function createWatermarkPainter(brand, assetUrl = path => path) {
   const files = { brand: brand.marks.wordmark, paper: brand.marks.wordmarkMonoLight, ink: brand.marks.wordmarkMonoDark };
   const images = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([key,path]) => {
-    const image = new Image(); image.src = path; await image.decode(); return [key,image];
+    const image = new Image(); image.src = assetUrl(path); await image.decode(); return [key,image];
   })));
   function font(size, settings) {
     return `${settings.fontWeight || 400} ${size}px ${JSON.stringify(settings.fontFamily || brand.typography.latin.family)}, ${JSON.stringify(settings.chineseFontFamily || 'Smiley Sans')}, sans-serif`;

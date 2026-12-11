@@ -26,7 +26,7 @@
 | 网站、海报、壁纸、文章排版 | `tokens/brand.json`、`assets/marks/`、`assets/fonts/README.md` | 在目标项目重新构图；网页用 WOFF2，桌面设计工具用 TTF。壁纸和插画尚无独立成品模板。 |
 | 工具站 / Web 应用 | 同上 | 图标按各工具功能独立设计，造型简洁、线宽均匀（`24×24` `viewBox` 下推荐 `2` 描边，统一 `butt` 端点与 `miter` 拐角，深色圆角底板用 `#080B0C` + `rx="5.5"`，主体占中心约 `13×13`–`14×14`；Android Adaptive Icon 前景居中缩放约 `0.62` 倍，以保证跨平台最终视觉大小与线条粗细一致），仅统一色调；字标只做品牌署名。主标题仍按 VI 选约定字体，界面正文与控件用系统字体；灰阶与细线边框从四色衍生，不用重阴影或模糊。 |
 | 文章封面 | `templates/article-cover.json`、`assets/templates/article-cover.svg` | JSON 是尺寸、字体和来源说明；当前生成器没有动态读取该 JSON。SVG 文字已转轮廓，换文案应在目标项目用字体重排，或明确维护生成器。 |
-| 摄影水印 | `templates/watermark.json`、`assets/lockups/` | 在手册“摄影水印”页上传、调整并导出，或复用 `watermark.js` 的 Canvas 绘制器。浅／深字标按背景选择。 |
+| 摄影水印与照片卡 | `templates/watermark.json`、`assets/lockups/`、`platforms/web/site/photo-card.js` | 在手册“摄影水印”页选择角部署名或 16:9 EXIF 照片卡。照片卡带可手填的相机、地点与拍摄参数，可本地预览并导出 4K PNG。 |
 | 视频标题、章节、署名与 MG | `docs/MOTION.md`、`remotion/README.md` | 按信息用途选五种角色，再独立选择实拍、透明或纯色背景。所有 Remotion 组件默认透明；Studio 示例显式使用照片。 |
 | 快速查看构图 | `assets/motion/stills/` | 定格 SVG 的字体已转轮廓，可直接查看或放入设计工具；不是可修改文字的动画源文件。封面／主标题／章节样张含示例背景，信息／片尾样张透明。 |
 
@@ -42,7 +42,7 @@
 | 本地 Remotion Studio | 首次恢复依赖用 `npm --prefix studio ci`，之后根目录运行 `npm run studio`（默认 3000） | 查看和组合五种动画角色。`studio/src/Root.tsx` 是本地示例的注册与默认参数，不是完整视频工程成片。 |
 | 在其他项目制作 | 按 `remotion/README.md` 复制组件、共享代码、配置与运行资产 | 新项目持有自己的素材与时间线，不通过本机绝对路径依赖本仓库。普通静态设计不需要 Remotion。 |
 
-`motion/artwork.js` 是网页、Remotion 与定格样张共用的画面代码；`motion.js` 是网页播放器，`remotion/Hex6Motion.js` 是视频接入层。`remotion/Compositions.js` 是供目标项目选用的注册示例。修改核心设计时维护共享代码；只做新作品时在目标项目传入参数。
+`motion/artwork.js` 是网页、Remotion 与定格样张共用的画面代码；`platforms/web/site/motion.js` 是网页播放器，`remotion/Hex6Motion.js` 是视频接入层。`remotion/Compositions.js` 是供目标项目选用的注册示例。修改核心设计时维护共享代码；只做新作品时在目标项目传入参数。
 
 `studio/public/hex6/` 与 `studio/dist/` 是生成目录；运行资产会在启动或构建时重新复制。不要把新设计只改在生成目录里。Remotion 预览不等于已经导出视频，透明组件也不等于已生成带透明通道的视频文件；最终视频格式、透明通道和编码按目标用途另行选择并验证。
 

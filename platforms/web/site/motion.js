@@ -1,4 +1,4 @@
-import {getRole, getTiming, renderMotionFrame} from './motion/artwork.js';
+import {getRole, getTiming, renderMotionFrame} from '../../../motion/artwork.js';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 export function motionSpecimen(system, {id, roles}) {
   const first = getRole(system, roles[0]);
@@ -17,7 +17,7 @@ export function motionGuide(system) {
   return `<div class="motion-vocabulary"><section><svg viewBox="0 0 160 72" aria-hidden="true"><path d="M18 59V25L35 8H132"/><path class="accent" d="M17 58V26L35 8"/></svg><h2>折角定位</h2><p>沿用字标的斜切，标记标题起点；不把文字围成一张牌子。</p></section><section><svg viewBox="0 0 160 72" aria-hidden="true"><path class="accent" d="M38 58L58 38V10L38 30Z"/><path d="M76 48H135M76 25H121"/></svg><h2>斜切揭示</h2><p>游标引出主标题，随后停住；正文与小字不逐字跳动。</p></section><section><svg viewBox="0 0 160 72" aria-hidden="true"><path class="accent" d="M12 55H54L84 25H144"/><path d="M125 15H145V35"/></svg><h2>路径连接</h2><p>用一条短路径连接主题与署名，不堆叠装饰和粒子。</p></section></div>
     <table class="motion-hierarchy"><thead><tr><th>层级</th><th>用途</th><th>动作强度</th></tr></thead><tbody>${system.roles.map(r => `<tr><th>${r.name}</th><td>${r.use}</td><td>${r.id === 'cover' ? '静态构图' : r.id === 'opener' ? '明确、完整' : r.id === 'label' ? '轻、短、局部' : '适度、成组'}</td></tr>`).join('')}</tbody></table>
     <div class="motion-rules"><section><span class="micro">ONE FOCUS</span><h2>用途与背景分开</h2><p>封面、主标题、章节、信息与署名都可叠在实拍上，也可用于纯色 MG；按用途选动作，按画面选背景。</p></section><section><span class="micro">CLEAR OVER FOOTAGE</span><h2>清楚，也融入画面</h2><p>先选位置，再选深字或浅字，必要时加极细轮廓。不开粒子、模糊、扩散阴影或硬底板。</p></section><section><span class="micro">SAME FRAME, SAME RESULT</span><h2>同一帧，同一种结果</h2><p>网页与 Remotion 共用逐帧画面逻辑。入场、停留和退场独立定义，停留时不持续运动。</p></section></div>
-    <div class="font-source-links"><a href="assets/motion/Hex6-Motion.zip" download>下载动态套件 ↓ ZIP</a><a href="docs/MOTION.md" target="_blank" rel="noopener">动态使用规范 ↗</a></div>`;
+    <div class="font-source-links"><a href="./motion-preview.html">打开独立预览 ↗</a><a href="../../../assets/motion/Hex6-Motion.zip" download>下载动态套件 ↓ ZIP</a><a href="../../../docs/MOTION.md" target="_blank" rel="noopener">动态使用规范 ↗</a></div>`;
 }
 // Reconcile SVG nodes so photographs and logos stay mounted while frames change.
 function patchNode(target, source) {
