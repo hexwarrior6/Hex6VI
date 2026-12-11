@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../../../assets/marks/signature.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="../components/hex6-ui.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到手册</a>
@@ -16,9 +17,10 @@
     <nav id="chapter-nav"></nav>
     <div class="sidebar-bottom"><span class="status-dot"></span> 个人视觉系统<br><p>探索更多，<br>创造更好的自己。</p><span class="micro">HEX6 / PERSONAL ARCHIVE</span></div>
   </aside>
-  <header class="toolbar"><div class="breadcrumb">Hex6 <span>/</span> <span>视觉手册</span></div><div class="toolbar-actions"><button id="fit-page" aria-pressed="false">适合整页</button><button id="reading-mode" aria-pressed="false" title="切换连续阅读">连续阅读</button><button id="print-book" class="print-button">打印 / 存为 PDF <span aria-hidden="true">↗</span></button></div></header>
+  <header class="toolbar"><div class="breadcrumb">Hex6 <span>/</span> <span>视觉手册</span></div><div class="toolbar-actions"><button id="fit-page" aria-pressed="false">适合整页</button><button id="reading-mode" aria-pressed="false" title="切换连续阅读">连续阅读</button><button id="print-book" class="print-button">打印 / 存为 PDF <span aria-hidden="true">↗</span></button></div>
+    <div id="toast" class="hex6-status" role="status"></div>
+  </header>
   <main id="main" tabindex="-1"><div class="reader-meta"><span><span class="tiny-cross">+</span> PERSONAL IDENTITY / 个人视觉系统</span><span>A4 · 210 × 297 MM</span></div><div id="book"></div><div class="reader-bottom"><button id="previous" aria-label="上一页">← 上一页</button><span id="page-counter"></span><button id="next" aria-label="下一页">下一页 →</button></div></main>
-  <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

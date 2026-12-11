@@ -1,0 +1,38 @@
+{
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 24,
+    "6": 32
+  },
+  "themes": {
+    "light": {
+      "background": "brand.paper",
+      "surface": "#EFECE3",
+      "text": "brand.ink",
+      "muted": "brand.slate",
+      "line": "#D9D5C9",
+      "control-border": "#8B877F",
+      "primary": "brand.orange",
+      "on-primary": "brand.ink",
+      "focus": "brand.slate",
+      "success": "#28644A",
+      "error": "#A93631"
+    },
+    "dark": {
+      "background": "brand.ink",
+      "surface": "#151A1D",
+      "text": "brand.paper",
+      "muted": "#A9B1BA",
+      "line": "#303941",
+      "control-border": "#65717B",
+      "primary": "brand.orange",
+      "on-primary": "brand.ink",
+      "focus": "brand.paper",
+      "success": "#8BD2AD",
+      "error": "#FFAAA0"
+    }
+  }
+}
