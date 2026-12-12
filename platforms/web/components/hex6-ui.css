@@ -1,77 +1,137 @@
-/* Keep tokens.css alongside this entry. Apply data-hex6-theme="dark" to opt in.
-   Use hex6-button--primary for the main action and hex6-button--secondary for alternatives.
-   Use role="status" on an initially empty hex6-status and update its text for feedback. */
 @import "./tokens.css";
 
-.hex6-button {
+:root {
+  --hex6-font-ui: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --hex6-control-height: 2.5rem;
+  --hex6-radius: 5px;
+}
+
+.hex6-button, .hex6-field, .hex6-status {
   box-sizing: border-box;
+  border-radius: var(--hex6-radius);
+  color: var(--hex6-text);
+  font: 400 .875rem/1.5 var(--hex6-font-ui);
+}
+
+.hex6-button, .hex6-field {
+  min-block-size: var(--hex6-control-height);
+  border: 1px solid var(--hex6-control-border);
+  background: transparent;
+}
+
+.hex6-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--hex6-space-2);
-  min-block-size: 2.25rem;
-  min-inline-size: 2.25rem;
-  padding: var(--hex6-space-2) var(--hex6-space-3);
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font: 600 0.8125rem/1.35 system-ui, sans-serif;
+  min-inline-size: var(--hex6-control-height);
+  padding: var(--hex6-space-2) var(--hex6-space-4);
+  font-weight: 550;
   text-align: center;
   cursor: pointer;
 }
 
 .hex6-button--primary {
   color: var(--hex6-on-primary);
-  background-color: var(--hex6-primary);
-  border-color: var(--hex6-on-primary);
+  background: var(--hex6-primary);
+  border-color: transparent;
+  font-weight: 650;
 }
 
-.hex6-button--secondary {
-  color: var(--hex6-text);
-  background-color: transparent;
-  border-color: var(--hex6-control-border);
+.hex6-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: var(--hex6-space-2) var(--hex6-space-3);
+  background: var(--hex6-background);
+}
+
+select.hex6-field {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 2.5rem;
+  border-radius: 3px;
+  border-color: color-mix(in srgb, var(--hex6-control-border) 94%, var(--hex6-background));
+  background-color: var(--hex6-field-fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='%236D7379' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: 1rem;
+}
+
+select.hex6-field:dir(rtl) { background-position: left .75rem center; }
+
+@media (forced-colors: active) {
+  select.hex6-field {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: var(--hex6-space-3);
+  }
+}
+.hex6-field::placeholder { color: var(--hex6-muted); opacity: .8; }
+.hex6-field[aria-invalid="true"] { border-color: var(--hex6-error); }
+.hex6-field option { background: var(--hex6-background); color: var(--hex6-text); }
+
+.hex6-range {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--hex6-accent);
+}
+
+.hex6-check {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--hex6-accent);
+  cursor: pointer;
 }
 
 @media (hover: hover) {
-  .hex6-button--primary:hover:enabled {
-    background-color: color-mix(in srgb, var(--hex6-primary) 86%, var(--hex6-on-primary));
+  .hex6-button--primary:enabled:hover {
+    background: color-mix(in srgb, var(--hex6-primary) 90%, var(--hex6-on-primary));
   }
-
-  .hex6-button--secondary:hover:enabled {
-    background-color: var(--hex6-surface);
+  .hex6-button--secondary:not(:disabled):hover {
+    background: var(--hex6-surface);
+    border-color: var(--hex6-text);
+  }
+  .hex6-field:enabled:where(:hover, :focus):not([aria-invalid="true"]) {
+    border-color: var(--hex6-text);
   }
 }
 
-.hex6-button:focus-visible {
+.hex6-button--primary:enabled:active {
+  background: color-mix(in srgb, var(--hex6-primary) 82%, var(--hex6-on-primary));
+}
+.hex6-button--secondary:not(:disabled):active { background: var(--hex6-line); }
+
+:is(.hex6-button, .hex6-field, .hex6-range, .hex6-check):focus-visible {
   outline: 2px solid var(--hex6-focus);
   outline-offset: 3px;
 }
 
-.hex6-button:disabled {
-  opacity: 0.45;
-  cursor: default;
+:is(.hex6-button, .hex6-field, .hex6-range, .hex6-check):disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
 @media (pointer: coarse) {
-  .hex6-button {
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-  }
+  :root { --hex6-control-height: 2.75rem; }
+  .hex6-field { font-size: 1rem; }
+  .hex6-range { height: 2.75rem; }
 }
 
+/* Give the live region role="status" before updating its text. */
 .hex6-status {
   padding: var(--hex6-space-2) var(--hex6-space-3);
   border: 1px solid var(--hex6-line);
   border-inline-start: 3px solid var(--hex6-muted);
-  color: var(--hex6-text);
-  background-color: var(--hex6-surface);
-  font: 0.8125rem/1.5 system-ui, sans-serif;
+  background: var(--hex6-surface);
   overflow-wrap: anywhere;
 }
 
-.hex6-status[data-tone="success"] {
-  border-inline-start-color: var(--hex6-success);
-}
-
-.hex6-status[data-tone="error"] {
-  border-inline-start-color: var(--hex6-error);
-}
+.hex6-status[data-tone="success"] { border-inline-start-color: var(--hex6-success); }
+.hex6-status[data-tone="error"] { border-inline-start-color: var(--hex6-error); }

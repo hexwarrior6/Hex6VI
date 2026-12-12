@@ -4,8 +4,13 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/motion/Hex6-Motion.zip'
 SITE='platforms/web/site'
-preview_dependencies=('motion.js', 'motion.css', 'styles.css')
+preview_dependencies=('motion.js', 'motion.css', 'styles.css', 'reader-ui.js', 'reader-ui.css')
 files=[f'{SITE}/{name}' for name in preview_dependencies]
+files += ['platforms/web/components/tokens.css']
+runtime = ROOT/'platforms/web/components/cut-frost'
+if not (runtime/'index.js').is_file():
+    raise FileNotFoundError('Run npm ci && npm run assets:ui-web before packaging')
+files += [str(p.relative_to(ROOT)) for p in sorted(runtime.iterdir()) if p.suffix in ('.css', '.js')]
 files += ['motion/artwork.js','tokens/brand.json','templates/motion-system.json',
        'docs/MOTION.md','remotion/README.md','remotion/Hex6Motion.js','remotion/Compositions.js','remotion/copy-assets.mjs',
        'assets/photos/mountain-road.jpg','assets/photos/sources.json',
@@ -18,6 +23,7 @@ with zipfile.ZipFile(OUT,'w',zipfile.ZIP_DEFLATED) as z:
         info=zipfile.ZipInfo(name);info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16;z.writestr(info,data)
     for name in files:add(name,(ROOT/name).read_bytes())
     preview=(ROOT/SITE/'motion-preview.html').read_text().replace('../../../','./')
+    preview=preview.replace('../components/', './platforms/web/components/')
     for name in preview_dependencies:
         preview=preview.replace(f'./{name}', f'./{SITE}/{name}')
     preview=preview.replace('<a class="back" href="./index.html#motion">← Hex6 视觉手册</a>','<a class="back" href="docs/MOTION.md">动态使用规范 ↗</a>')

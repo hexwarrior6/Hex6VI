@@ -1,0 +1,25 @@
+.hx { --hx-accent: var(--orange); }
+.toolbar.hx { font-size:12px; }
+.toolbar.hx button, .reader-bottom.hx button { font-size:12px; height:36px; }
+.toolbar.hx button[aria-pressed=true] { background:var(--paper); box-shadow:inset 0 -2px var(--orange); }
+.toolbar.hx .toast { top:calc(100% + 10px); position:absolute; }
+.hx :is(.pick,.field) { display:flex; margin-top:7px; min-width:0; }
+.hx .pick { display:block; }
+.hx :is(.pick,.field,.rail) input,.hx .pick select {margin:0;}
+.hx .pick button { font-size:13px; }
+.hx .field input { font-weight:400; }
+.hx .rail { display:flex; clear:both; margin-inline:8px; }
+.hx .rail:has(input:disabled) {opacity:.45}
+.hx .rail input:disabled {cursor:not-allowed}
+.watermark-controls.hx output {font:inherit}
+.upload-row.hx .upload-button {display:inline-flex;align-items:center;cursor:pointer}
+.hx #export-photo {gap:28px}
+.motion-transport.hx [data-motion-play] {font-size:12px}
+@media screen and (max-width:760px) {
+ .toolbar.hx .breadcrumb {display:none}
+ .toolbar.hx {justify-content:center;padding:0 8px}
+ .toolbar.hx button {font-size:11px}
+ .toolbar.hx .action {min-width:0;gap:26px}
+ .upload-row.hx .quiet,.export-row.hx .quiet {padding-inline:6px;font-size:12px}
+}
+@media print { .hx .toast,.hx .menu {display:none!important} }

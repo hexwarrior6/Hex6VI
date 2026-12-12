@@ -1,3 +1,4 @@
+import { mountControls } from './reader-ui.js';
 import {getRole, getTiming, renderMotionFrame} from '../../../motion/artwork.js';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 export function motionSpecimen(system, {id, roles}) {
@@ -5,9 +6,9 @@ export function motionSpecimen(system, {id, roles}) {
   return `<section class="motion-demo" id="${id}" data-roles="${roles.join(',')}">
     <div class="motion-role-tabs" role="group" aria-label="选择视觉用途">${roles.map(key => {const r = getRole(system, key); return `<button type="button" data-motion-role="${key}" aria-pressed="${key === first.id}">${r.name}<small>${r.en}</small></button>`;}).join('')}</div>
     <div class="motion-artwork" data-motion-artwork></div>
-    <div class="motion-transport"><button type="button" data-motion-play aria-label="播放完整段落">↻ 重播</button><label class="motion-scrubber">逐帧预览<input data-motion-progress type="range" min="0" max="100" value="50" aria-label="拖动预览动画帧"></label><output data-motion-phase aria-live="off">停留</output></div>
-    <div class="motion-editors"><label for="${id}-title">标题<input id="${id}-title" data-motion-title maxlength="32" value="${escape(first.title.replaceAll('\n', ' / '))}"></label><label for="${id}-subtitle">辅助文字<input id="${id}-subtitle" data-motion-subtitle maxlength="48" value="${escape(first.subtitle)}"></label></div>
-    <div class="motion-overlay-controls"><label>背景形式<select data-motion-background><option value="photo">实拍叠加</option><option value="bright">明亮实拍</option><option value="dark">纯色 MG · 深</option><option value="paper">纯色 MG · 浅</option><option value="transparent">透明叠字</option></select></label><label>文字配色<select data-motion-theme><option value="paper">暖白字</option><option value="ink">探索黑字</option></select></label><label>位置<select data-motion-position><option value="lower-left">左下</option><option value="upper-left">左上</option><option value="lower-right">右下</option></select></label><label class="motion-outline"><input data-motion-outline type="checkbox" checked>极细轮廓</label></div>
+    <div class="motion-transport"><button type="button" data-motion-play aria-label="播放完整段落">↻ 重播</button><label class="motion-scrubber">逐帧预览<input class="hex6-range" data-motion-progress type="range" min="0" max="100" value="50" aria-label="拖动预览动画帧"></label><output data-motion-phase aria-live="off">停留</output></div>
+    <div class="motion-editors"><label for="${id}-title">标题<input class="hex6-field" id="${id}-title" data-motion-title maxlength="32" value="${escape(first.title.replaceAll('\n', ' / '))}"></label><label for="${id}-subtitle">辅助文字<input class="hex6-field" id="${id}-subtitle" data-motion-subtitle maxlength="48" value="${escape(first.subtitle)}"></label></div>
+    <div class="motion-overlay-controls"><label>背景形式<select class="hex6-field" data-motion-background><option value="photo">实拍叠加</option><option value="bright">明亮实拍</option><option value="dark">纯色 MG · 深</option><option value="paper">纯色 MG · 浅</option><option value="transparent">透明叠字</option></select></label><label>文字配色<select class="hex6-field" data-motion-theme><option value="paper">暖白字</option><option value="ink">探索黑字</option></select></label><label>位置<select class="hex6-field" data-motion-position><option value="lower-left">左下</option><option value="upper-left">左上</option><option value="lower-right">右下</option></select></label><label class="motion-outline"><input class="hex6-check" data-motion-outline type="checkbox" checked>极细轮廓</label></div>
     <div class="motion-role-description"><div><span class="micro" data-motion-name>${first.en}</span><p data-motion-use>${first.use}</p></div><p data-motion-behavior>${first.motion}</p></div>
     <div class="motion-timing" aria-label="段落节奏"><span>入场 <b data-motion-enter></b></span><span>停留 <b data-motion-hold></b></span><span>退场 <b data-motion-exit></b></span></div>
     <p class="motion-helper" data-motion-helper>可拖动到任意一帧；完整播放结束后回到停留画面。</p>
@@ -40,6 +41,9 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
     const state = {role: element.dataset.roles.split(',')[0], frame: 0, raf: 0, playing: false, cache: {}};
     const fields = {title: find('[data-motion-title]'), subtitle: find('[data-motion-subtitle]')};
     const stage = find('[data-motion-artwork]'), range = find('[data-motion-progress]'), playButton = find('[data-motion-play]');
+    const progressUI = mountControls(find('.motion-transport'));
+    mountControls(find('.motion-editors'));
+    mountControls(find('.motion-overlay-controls'));
     let lastFrame = -1;
     function options() {return {brand, system, assetUrl, role: state.role, fps: system.canvas.fps, title: fields.title.value.replaceAll(' / ', '\n'), subtitle: fields.subtitle.value, background: find('[data-motion-background]').value, theme: find('[data-motion-theme]')?.value, position: find('[data-motion-position]')?.value, outline: find('[data-motion-outline]')?.checked ?? true, uid: element.id};}
     function render() {
@@ -51,6 +55,7 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
       stage.dataset.frame = result.frame; stage.dataset.role = state.role; stage.dataset.phase = result.phase;
       stage.classList.toggle('is-transparent', find('[data-motion-background]')?.value === 'transparent');
       range.max = t.duration - 1; range.value = state.frame;
+      progressUI.refresh();
       range.disabled = state.role === 'cover';
       playButton.disabled = state.role === 'cover' || reduced.matches;
       find('[data-motion-phase]').textContent = `${reduced.matches ? '静态' : result.phase} · ${result.frame}f`;
@@ -97,7 +102,11 @@ export function initializeMotion({brand, system, root = document, assetUrl = pat
     range.addEventListener('input', () => {pause(); state.frame = Number(range.value); render();});
     Object.values(fields).forEach(field => field.addEventListener('input', () => {pause(true);}));
     element.querySelectorAll('.motion-overlay-controls input,.motion-overlay-controls select').forEach(control => control.addEventListener('input', () => {
-      if (control.matches('[data-motion-background]')) find('[data-motion-theme]').value = ['bright','paper'].includes(control.value) ? 'ink' : 'paper';
+      if (control.matches('[data-motion-background]')) {
+        const theme = find('[data-motion-theme]');
+        theme.value = ['bright','paper'].includes(control.value) ? 'ink' : 'paper';
+        theme.dispatchEvent(new Event('change'));
+      }
       pause(true);
     }));
     return {element, play, pause, render};

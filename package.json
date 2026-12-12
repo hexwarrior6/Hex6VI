@@ -6,11 +6,16 @@
   "description": "Hex6 personal visual system, assets and interactive A4 specimen book",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node scripts/build-ui-tokens.mjs --check && node --check platforms/web/site/app.js && node --check scripts/serve.mjs && node --check scripts/build-wordmark.mjs && node --check platforms/web/site/typography.js && node --check platforms/web/site/watermark.js && node --check platforms/web/site/photo-card.js && node --check platforms/web/site/motion.js && node --check motion/artwork.js && node --check remotion/Hex6Motion.js && node --check remotion/Compositions.js && node --check scripts/render-motion-frame.mjs && node scripts/check-motion.mjs",
+    "check": "node --check platforms/web/site/reader-ui.js && node --check scripts/sync-ui.mjs && node scripts/build-ui-tokens.mjs --check && node --check platforms/web/site/app.js && node --check scripts/serve.mjs && node --check scripts/build-wordmark.mjs && node --check platforms/web/site/typography.js && node --check platforms/web/site/watermark.js && node --check platforms/web/site/photo-card.js && node --check platforms/web/site/motion.js && node --check motion/artwork.js && node --check remotion/Hex6Motion.js && node --check remotion/Compositions.js && node --check scripts/render-motion-frame.mjs && node scripts/check-motion.mjs",
+    "assets:ui-web": "node scripts/sync-ui.mjs && python3 scripts/build-motion-package.py",
+    "check:ui-web": "node scripts/sync-ui.mjs --check",
     "assets:ui": "node scripts/build-ui-tokens.mjs",
     "assets:wordmark": "node scripts/build-wordmark.mjs",
     "assets:motion": "python3 scripts/build-motion-assets.py && python3 scripts/build-motion-package.py",
     "studio": "npm --prefix studio run dev",
     "studio:check": "npm --prefix studio run lint"
+  },
+  "dependencies": {
+    "@hexwarrior6/web-ui": "0.1.0"
   }
 }

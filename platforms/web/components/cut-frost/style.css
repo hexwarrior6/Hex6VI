@@ -1,0 +1,1557 @@
+html:has(.hx dialog.modal[open]) {
+  overflow: hidden;
+  padding-inline-end: var(--hx-gap, 0px);
+}
+.hx {
+  --bg: #f7f5ef;
+  --ink: #080b0c;
+  --o: var(--hx-accent, #ff6a2b);
+  --mut: #56616a;
+  --edge: #878983;
+  --line: #d5d5cd;
+  --soft: #edece5;
+  --field: #fffef9;
+  --main: #080b0c;
+  --face: #fff;
+  --cap: var(--o);
+  --oncap: #080b0c;
+  --good: #216347;
+  --bad: #ab3026;
+  --frost: 249 246 236;
+  --ease: cubic-bezier(0.2, 0.85, 0.24, 1);
+  --time: 220ms;
+  --slant: -13deg;
+  --cut-size: 12px;
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    "PingFang SC",
+    sans-serif;
+  --field-gap: 24px;
+  color: var(--ink);
+  color-scheme: light;
+}
+.hx,
+.hx .menu button,
+.hx .pick > button,
+.hx .pick > button:before,
+.hx .pick > button i,
+.hx .border:before,
+.hx .action:after {
+  --cut: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut-size)),
+    calc(100% - var(--cut-size)) 100%,
+    0 100%
+  );
+}
+.hx.dark {
+  --bg: #101516;
+  --ink: #f7f5ef;
+  --mut: #b3bec3;
+  --edge: #78858c;
+  --line: #364042;
+  --soft: #1f2729;
+  --field: #161c1f;
+  --main: var(--o);
+  --face: #080b0c;
+  --cap: #080b0c;
+  --oncap: #fff;
+  --good: #8bd2ad;
+  --bad: #ffaaa0;
+  --frost: 7 14 19;
+  color-scheme: dark;
+}
+.hx {
+  --pace: 1;
+  --quick: calc(140ms * var(--pace));
+}
+.hx.slow {
+  --pace: 4;
+  --time: 880ms;
+}
+.hx [hidden] {
+  display: none !important;
+}
+.hx button,
+.hx input,
+.hx select,
+.hx textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  border-radius: 0;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+.hx button,
+.hx select,
+.hx .check,
+.hx summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hx button,
+.hx .flex,
+.hx .between,
+.hx .check,
+.hx .seg,
+.hx .field,
+.hx .switch,
+.hx .title,
+.hx .action,
+.hx .row,
+.hx .tile,
+.hx .meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hx .between,
+.hx .switch,
+.hx .row,
+.hx .meta {
+  justify-content: space-between;
+}
+.hx .flex {
+  flex-wrap: wrap;
+}
+.hx button {
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 550;
+  transition:
+    transform var(--quick),
+    background var(--time),
+    color var(--time);
+}
+.hx button:active:enabled {
+  transform: translateY(1px) scale(0.98);
+}
+.hx button:disabled {
+  cursor: not-allowed;
+  opacity: 0.43;
+}
+.hx
+  :where(
+    button,
+    input:not([type="range"]),
+    textarea,
+    select,
+    summary
+  ):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.hx svg {
+  display: block;
+  flex: none;
+}
+.hx .sub,
+.hx small,
+.hx .meta,
+.hx .hint {
+  color: var(--mut);
+  font-size: 12px;
+}
+.hx .icon {
+  height: 38px;
+  width: 38px;
+  position: relative;
+}
+.hx .icon:hover,
+.hx .ghost:hover {
+  background: var(--soft);
+}
+.hx .glass {
+  padding: 16px 18px 9px;
+  position: relative;
+  background: var(--bg);
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .hx .glass {
+    background: rgb(var(--frost) / 0.56);
+    backdrop-filter: blur(10px) saturate(0.85);
+    -webkit-backdrop-filter: blur(10px) saturate(0.85);
+  }
+}
+.hx .glass:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-top: 21px solid var(--o);
+  border-right: 21px solid transparent;
+}
+.hx .glass .between {
+  font-size: 13px;
+  font-weight: 600;
+}
+.hx output,
+.hx .big {
+  font: 18px var(--hx-display, system-ui);
+}
+.hx .rail {
+  height: 45px;
+  position: relative;
+  margin: 0 6px;
+  display: flex;
+  align-items: center;
+}
+.hx .rail:before,
+.hx .rail:after {
+  mask: linear-gradient(
+    to right,
+    #000 calc(var(--x) - 8px),
+    transparent calc(var(--x) - 8px) calc(var(--x) + 8px),
+    #000 calc(var(--x) + 8px)
+  );
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 2.5%
+  );
+  opacity: 0.55;
+}
+.hx .rail:after {
+  height: 17px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 12.5%
+  );
+  opacity: 0.95;
+}
+.hx .rail input {
+  position: absolute;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: 100%;
+  opacity: 0;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.hx .rail b {
+  position: absolute;
+  left: var(--x);
+  width: 10px;
+  height: 23px;
+  background: var(--o);
+  transform: translateX(-50%) skewY(-45deg);
+  z-index: 1;
+  transition: height var(--quick);
+}
+.hx .rail:active b {
+  height: 30px;
+}
+.hx .rail:not(.pointer) input:focus-visible + b {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.hx .switch {
+  width: 100%;
+  min-height: 45px;
+  font-size: 13px;
+}
+
+.hx .switch i {
+  width: 43px;
+  padding: 4px;
+  transform: skewX(var(--slant));
+  background: var(--edge);
+  margin-right: 3px;
+  transition:
+    background var(--time),
+    border-color var(--time);
+  flex: none;
+}
+.hx .switch i:after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: var(--bg);
+  transition:
+    transform var(--time) var(--ease),
+    background var(--time);
+}
+.hx .switch[aria-checked="true"] i {
+  background: var(--main);
+}
+.hx .switch[aria-checked="true"] i:after {
+  background: var(--cap);
+  transform: translateX(20px);
+}
+.hx .strip {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+.hx .strip button {
+  height: 56px;
+  color: var(--mut);
+  font-size: 14px;
+  flex: 1;
+  gap: 8px;
+}
+.hx .strip button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.hx .strip i {
+  position: absolute;
+  width: calc(100% / var(--parts, 4));
+  left: 0;
+  bottom: -1px;
+  transition: transform var(--time) var(--ease);
+}
+.hx .strip i:before {
+  display: block;
+  content: "";
+  width: 72%;
+  height: 2px;
+  transform: skewX(var(--slant));
+  background: var(--o);
+  margin: auto;
+}
+@keyframes hx-show {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+.hx .title {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 650;
+  gap: 9px;
+}
+.hx .title:before {
+  content: "";
+  width: 7px;
+  height: 12px;
+  background: var(--o);
+  transform: skewY(-45deg);
+}
+.hx .title small {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+  margin-left: auto;
+  text-transform: uppercase;
+}
+.hx .action,
+.hx .quiet,
+.hx .ghost,
+.hx .border {
+  height: 42px;
+  padding: 0 15px;
+  font-size: 13px;
+  position: relative;
+}
+.hx .action {
+  background: var(--main);
+  color: var(--face);
+  justify-content: space-between;
+  min-width: 138px;
+  gap: 28px;
+  isolation: isolate;
+  clip-path: var(--cut);
+  padding-right: 13px;
+}
+.hx .action:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 46px;
+  background: var(--cap);
+  mask: linear-gradient(
+    calc(90deg - var(--slant)),
+    transparent 9.5px,
+    #000 10.5px
+  );
+  transition: width var(--time) var(--ease);
+}
+.hx .action svg {
+  color: var(--oncap);
+}
+.hx .action:focus-visible,
+.hx .border:focus-visible {
+  outline: 2px solid var(--face);
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .hx .action:enabled:hover:before {
+    width: 56px;
+  }
+  .hx .quiet:enabled:hover,
+  .hx .icon[aria-pressed="true"] {
+    background: var(--soft);
+    border-color: var(--ink);
+  }
+}
+.hx .action.ok:before {
+  width: 56px;
+}
+.hx .quiet {
+  border: 1px solid var(--edge);
+}
+.hx .border {
+  background: var(--o);
+  clip-path: var(--cut);
+  isolation: isolate;
+}
+.hx .border:before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  --cut-size: 11.414px;
+  background: var(--bg);
+  z-index: -1;
+  clip-path: var(--cut);
+}
+.hx .border:hover:before {
+  background: var(--soft);
+}
+.hx .border:focus-visible {
+  outline-color: var(--ink);
+}
+.hx .ghost {
+  padding: 0 8px;
+}
+.hx .seg,
+.hx .rate {
+  --h: 35px;
+  --parts: 3;
+  position: relative;
+  gap: 0;
+  background: var(--soft);
+  padding: 3px;
+  isolation: isolate;
+}
+.hx .seg button {
+  flex: 1;
+  font-size: 13px;
+  height: var(--h);
+  color: var(--mut);
+}
+.hx .seg button[aria-pressed="true"] {
+  color: var(--face);
+}
+.hx .seg i,
+.hx .rate i {
+  position: absolute;
+  width: calc((100% - 6px) / var(--parts));
+  height: var(--h);
+  background: var(--main);
+  z-index: -1;
+  --dx: calc(var(--h) * tan(0deg - var(--slant)));
+  clip-path: polygon(var(--dx) 0, 100% 0, calc(100% - var(--dx)) 100%, 0 100%);
+  transition: transform var(--time) var(--ease);
+}
+.hx .check {
+  min-height: 34px;
+  font-size: 13px;
+  gap: 7px;
+}
+.hx .check input {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+  transition:
+    background var(--time),
+    border-color var(--time);
+}
+.hx .check input:checked {
+  background: var(--field);
+  border-color: var(--o);
+}
+.hx.dark .check input:checked {
+  background: var(--main);
+  border-color: var(--main);
+}
+.hx .check:has(input:disabled) {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.hx .check input:disabled {
+  cursor: not-allowed;
+}
+.hx .check input:before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border: solid var(--cap);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--time);
+}
+.hx .check input:checked:before {
+  clip-path: inset(0);
+}
+.hx .check input[type="radio"] {
+  border-radius: 50%;
+}
+.hx .check input[type="radio"]:before {
+  background: var(--cap);
+  border: 0;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  transform: none;
+}
+.hx .field {
+  border: 1px solid var(--edge);
+  min-height: 42px;
+  background: var(--field);
+  padding: 0 11px;
+  gap: 8px;
+  position: relative;
+}
+.hx .field:after,
+.hx .number:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  transform-origin: left;
+  background: var(--o);
+  transform: scaleX(0);
+  transition: transform var(--time) var(--ease);
+}
+.hx .field:has([aria-invalid="true"]):after {
+  background: var(--bad);
+}
+.hx .field:focus-within:after,
+.hx .number:focus-within:after {
+  transform: scaleX(1);
+}
+.hx .field input {
+  height: 40px;
+}
+.hx .field input,
+.hx .field textarea {
+  flex: 1;
+  width: 100%;
+  outline: none;
+  padding: 9px 0;
+  font-size: 14px;
+}
+.hx .field input::placeholder,
+.hx .field textarea::placeholder {
+  color: var(--mut);
+}
+.hx .field textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+.hx .field:has([aria-invalid="true"]) {
+  border-color: var(--bad);
+}
+.hx .error {
+  font-size: 12px;
+  color: var(--bad);
+  min-height: var(--field-gap);
+  padding-top: 4px;
+}
+.hx .caption {
+  font-size: 13px;
+  font-weight: 550;
+  display: block;
+  margin-bottom: 6px;
+}
+.hx .pick {
+  position: relative;
+}
+.hx .pick > button {
+  width: 100%;
+  justify-content: space-between;
+  height: 42px;
+  padding-left: 13px;
+  background: var(--edge);
+  position: relative;
+  isolation: isolate;
+  clip-path: var(--cut);
+  padding-right: 1px;
+}
+.hx .pick > button:before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  --cut-size: 11.414px;
+  background: var(--field);
+  clip-path: var(--cut);
+  z-index: -1;
+}
+.hx .pick > button:focus-visible,
+.hx .menu button:focus-visible,
+.hx .rate button:focus-visible {
+  outline-offset: -5px;
+}
+.hx .pick > button i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  background: var(--main);
+  color: var(--face);
+  mask: linear-gradient(calc(90deg - var(--slant)), transparent 9px, #000 10px);
+  clip-path: var(--cut);
+  --cut-size: 11.414px;
+}
+.hx .pick > button svg {
+  margin-left: 6px;
+  transition: transform var(--time) var(--ease);
+}
+.hx .pick [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.hx .menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  inset-inline: 0;
+  z-index: 4;
+  background: var(--float);
+  padding: 5px;
+  clip-path: var(--cut);
+  animation: hx-reveal var(--time) var(--ease) both;
+}
+.hx .menu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hx .menu.above {
+  top: auto;
+  bottom: calc(100% + 5px);
+  animation-name: hx-openAbove;
+}
+@keyframes hx-openAbove {
+  from {
+    opacity: 0;
+    clip-path: polygon(
+      0 calc(100% - var(--cut-size)),
+      100% calc(100% - var(--cut-size)),
+      100% calc(100% - var(--cut-size)),
+      calc(100% - var(--cut-size)) 100%,
+      0 100%
+    );
+  }
+  to {
+    opacity: 1;
+    clip-path: var(--cut);
+  }
+}
+@keyframes hx-reveal {
+  from {
+    opacity: 0;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 0,
+      calc(100% - var(--cut-size)) var(--cut-size),
+      0 var(--cut-size)
+    );
+  }
+  to {
+    opacity: 1;
+    clip-path: var(--cut);
+  }
+}
+.hx .menu button {
+  --cut-size: 9px;
+  clip-path: var(--cut);
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 13px 9px 8px;
+}
+.hx.dark .menu [aria-pressed="true"] svg {
+  color: var(--o);
+}
+.hx .menu button + button {
+  border-top: 1px solid transparent;
+  padding-top: 8px;
+}
+.hx .menu button:hover,
+.hx .menu button:focus-visible,
+.hx .menu [aria-pressed="true"] {
+  background: var(--field) padding-box;
+}
+.hx .number {
+  position: relative;
+  background: var(--field);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+  height: 42px;
+}
+.hx .number input {
+  outline: none;
+  appearance: textfield;
+  text-align: center;
+  flex: 1;
+  width: 44px;
+}
+.hx .number input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.hx .number button {
+  height: 100%;
+  width: 38px;
+}
+.hx .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 5px 9px;
+  background: var(--soft);
+}
+.hx .chip button {
+  width: 28px;
+  height: 28px;
+  margin: -4px -5px -4px 0;
+}
+@media (hover: hover) {
+  .hx .chip button:hover,
+  .hx .pager button:not([aria-current]):hover,
+  .hx .number button:enabled:hover {
+    background: var(--line);
+  }
+  .hx .pick > button:hover {
+    background: var(--ink);
+  }
+}
+.hx .pick > button[aria-expanded="true"] {
+  background: var(--ink);
+}
+.hx .pager button:focus-visible,
+.hx .seg button:focus-visible {
+  outline-offset: -4px;
+}
+.hx .row:focus-within {
+  background: var(--soft);
+}
+
+.hx .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--o);
+  transform: skewX(var(--slant));
+  margin-right: 7px;
+}
+.hx .done {
+  color: var(--good);
+}
+.hx .done .dot {
+  background: currentColor;
+}
+.hx hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+/* Balance the 17px leading icon against the 38px favorite target. */
+.hx .row {
+  width: 100%;
+  padding-inline: 13px 2.5px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  min-height: 60px;
+  font-size: 13px;
+}
+.hx .row:hover {
+  background: var(--soft);
+}
+.hx .row .flex {
+  flex-wrap: nowrap;
+}
+.hx .row small {
+  display: block;
+}
+.hx :is(.row .icon, .toggle) svg {
+  fill: transparent;
+  transition:
+    fill var(--time) var(--ease),
+    color var(--time) var(--ease);
+}
+.hx :is(.row .icon, .toggle)[aria-pressed="true"] svg {
+  color: var(--o);
+  fill: var(--o);
+}
+.hx .toggle[aria-pressed="true"]:not(:hover) {
+  background: none;
+}
+.hx .row .icon[aria-pressed="true"] {
+  background: none;
+}
+.hx summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.hx summary::-webkit-details-marker {
+  display: none;
+}
+.hx summary svg {
+  transition: transform var(--time);
+}
+.hx details[open] summary svg {
+  transform: rotate(180deg);
+}
+.hx details p {
+  margin: 0 0 12px;
+  color: var(--mut);
+  font-size: 13px;
+  animation: hx-show var(--time);
+}
+.hx details {
+  border-bottom: 1px solid var(--line);
+}
+.hx .pager button {
+  width: 34px;
+  height: 34px;
+}
+.hx .pager [aria-current] {
+  background: var(--main);
+  color: var(--face);
+}
+.hx progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 12px 0;
+  border: 0;
+  background: var(--line);
+}
+.hx progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.hx progress::-webkit-progress-value {
+  background: var(--o);
+}
+.hx progress::-moz-progress-bar {
+  background: var(--o);
+}
+.hx .tile {
+  flex-direction: column;
+  align-items: start;
+  background: var(--soft);
+  padding: 14px;
+  gap: 6px;
+  flex: 1;
+}
+.hx .tile b {
+  font: 24px var(--hx-display, system-ui);
+}
+.hx .tile small {
+  font-size: 12px;
+}
+/* Feedback */
+.hx .note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.hx .note .between {
+  flex: 1;
+}
+.hx .note > svg {
+  color: var(--ink);
+}
+.hx .modal {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #05090c69;
+  animation: hx-dimIn var(--time) ease-out both;
+  overflow: hidden;
+}
+@keyframes hx-dimIn {
+  from {
+    background-color: transparent;
+  }
+}
+.hx .dialog {
+  width: min(100%, 392px);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 22px 24px 24px;
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+  animation: hx-enterPanel var(--time) var(--ease) both;
+}
+@keyframes hx-enterPanel {
+  from {
+    transform: translateY(12px) scale(0.978);
+    opacity: 0;
+  }
+}
+.hx .dialog h3 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 0;
+}
+.hx .dialog .close.icon {
+  margin-right: -8px;
+}
+.hx .dialog p {
+  font-size: 13px;
+  color: var(--mut);
+  margin: 8px 0 20px;
+}
+.hx .modalHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hx .modalHead h3 {
+  flex: 1;
+}
+.hx .resetMark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--main);
+  color: var(--face);
+  clip-path: var(--cut);
+}
+.hx .resetMark svg {
+  animation: hx-turn var(--time) var(--ease);
+}
+@keyframes hx-turn {
+  from {
+    transform: rotate(85deg);
+  }
+}
+.hx .dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 24px;
+}
+.hx .dialogActions .action {
+  min-width: 130px;
+}
+.hx .drawer {
+  padding: 0;
+  justify-items: end;
+}
+.hx .drawer .dialog {
+  width: min(90%, 362px);
+  height: 100%;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  animation: hx-slideIn var(--time) var(--ease) both;
+  background: var(--bg);
+}
+@keyframes hx-slideIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+.hx .drawer .modalHead {
+  padding: 16px 22px 10px;
+}
+.hx .drawer .modalHead h3 {
+  font-size: 18px;
+}
+.hx .drawer .panel-body {
+  padding: 4px 22px 0;
+  flex: 1;
+}
+.hx .drawer .dialogActions {
+  margin: 18px 22px 0;
+  position: sticky;
+  bottom: 0;
+  background: transparent;
+  padding: 16px 0 20px;
+}
+.hx .pref {
+  min-height: 64px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.hx .pref span {
+  display: grid;
+  gap: 2px;
+}
+.hx .pref small {
+  font-weight: 400;
+}
+.hx .pref input {
+  appearance: none;
+  margin: 0 4px 0 0;
+  position: relative;
+  width: 43px;
+  height: 23px;
+  cursor: pointer;
+  transform: skewX(var(--slant));
+  background: var(--edge);
+  transition:
+    background var(--time),
+    border-color var(--time);
+}
+.hx .pref input:before {
+  content: "";
+  position: absolute;
+  inset: 4px auto auto 4px;
+  width: 15px;
+  height: 15px;
+  background: var(--bg);
+  transition:
+    transform var(--time) var(--ease),
+    background var(--time);
+}
+.hx .pref input:checked {
+  background: var(--main);
+}
+.hx .pref input:checked:before {
+  background: var(--cap);
+  transform: translateX(20px);
+}
+.hx .pref.replay {
+  cursor: default;
+}
+.hx .rate {
+  --h: 32px;
+  --parts: 2;
+  display: flex;
+  align-items: center;
+}
+.hx .rate button {
+  width: 52px;
+  color: var(--mut);
+  min-height: var(--h);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.hx .rate [aria-pressed="true"] {
+  color: var(--face);
+}
+.hx .toast {
+  position: fixed;
+  z-index: 7;
+  top: calc(env(safe-area-inset-top, 0px) + var(--below, 16px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+.hx .flash {
+  --tile: var(--main);
+  --pen: var(--cap);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 4px 0 0;
+  color: var(--ink);
+  position: relative;
+  font: 550 14px/1.45 system-ui;
+  clip-path: var(--cut);
+  animation: hx-arrive var(--time) var(--ease) both;
+}
+.hx .flash.bad {
+  --pen: #ff916c;
+}
+.hx.dark .flash.bad {
+  --tile: #ffab8c;
+  --pen: #080b0c;
+}
+.hx .flash .signal {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  flex: none;
+  width: 52px;
+  padding-right: 7px;
+  color: var(--pen);
+  background: var(--tile);
+  mask: linear-gradient(
+    calc(90deg - var(--slant)),
+    #000 calc(100% - 11px),
+    transparent calc(100% - 10px)
+  );
+}
+.hx .flash .msg {
+  padding-block: 11px;
+  min-width: 0;
+  text-wrap: pretty;
+}
+.hx .flash .dismiss {
+  color: var(--mut);
+  width: 36px;
+  height: 42px;
+  flex: none;
+  pointer-events: auto;
+}
+.hx .flash .dismiss:hover {
+  color: var(--ink);
+}
+.hx .flash .dismiss:focus-visible {
+  outline-offset: -5px;
+}
+.hx .signal path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: hx-trace var(--time) ease-in-out both;
+}
+.hx .signal .frame {
+  animation-name: hx-traceFrame;
+}
+.hx .signal .stem {
+  animation-name: hx-traceStem;
+}
+.hx .signal circle {
+  transform-origin: 12px 17px;
+  animation: hx-punctuate var(--time) ease-out both;
+}
+@keyframes hx-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hx-traceFrame {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hx-traceStem {
+  0%,
+  45% {
+    stroke-dashoffset: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hx-punctuate {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes hx-arrive {
+  from {
+    transform: translateY(-9px);
+    opacity: 0.15;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.hx .flash.leaving {
+  animation: hx-leave var(--quick) ease-in forwards;
+}
+@keyframes hx-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@media (max-width: 800px) {
+  .hx .toast {
+    top: calc(env(safe-area-inset-top, 0px) + var(--below, 12px));
+  }
+  .hx .flash {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .hx .flash .signal {
+    width: 46px;
+  }
+}
+@media (max-width: 440px) {
+  .hx .modal:not(.drawer) {
+    padding: 12px;
+  }
+  .hx .dialog {
+    padding: 17px;
+  }
+  .hx .dialog h3 {
+    font-size: 18px;
+  }
+
+  .hx .drawer .panel-body {
+    padding-inline: 15px;
+  }
+  .hx .drawer .dialogActions {
+    margin-inline: 15px;
+  }
+  .hx .pref small {
+    font-size: 11px;
+  }
+  .hx .dialogActions {
+    gap: 8px;
+  }
+  .hx .dialogActions .action {
+    min-width: 116px;
+  }
+}
+.hx .modal {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.hx .dialog:focus {
+  outline: none;
+}
+.hx .drawer .panel-body {
+  flex: none;
+}
+.hx .drawer .dialogActions {
+  margin-top: auto;
+  position: static;
+}
+.hx .dialog {
+  overscroll-behavior: contain;
+}
+.hx .dialog .action:disabled {
+  clip-path: var(--cut);
+}
+.hx .toast .flash {
+  overflow-wrap: anywhere;
+}
+@media (max-height: 525px) {
+  .hx .drawer .pref {
+    min-height: 52px;
+  }
+  .hx .drawer .modalHead {
+    padding-block: 8px;
+  }
+}
+.hx .tip {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 5px 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.hx .help {
+  position: relative;
+}
+.hx .help:not(:hover, :focus-within) .tip {
+  display: none;
+}
+@media (max-width: 630px) {
+  .hx .strip button {
+    height: 50px;
+    font-size: 13px;
+  }
+  .hx .strip svg {
+    display: none;
+  }
+  .hx .action {
+    min-width: 124px;
+  }
+  .hx .action,
+  .hx .quiet,
+  .hx .border {
+    height: 46px;
+  }
+  .hx .field input,
+  .hx .field textarea,
+  .hx .number input {
+    font-size: 16px;
+  }
+  .hx .field,
+  .hx .number,
+  .hx .pick > button {
+    min-height: 46px;
+  }
+  .hx .field input,
+  .hx .pick > button i,
+  .hx .number button {
+    height: 44px;
+  }
+  .hx .check {
+    min-height: 42px;
+  }
+  .hx .icon {
+    height: 42px;
+  }
+  .hx .pager button {
+    height: 42px;
+    width: 42px;
+  }
+  .hx .menu button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx *,
+  .hx *:before,
+  .hx *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Translucent surfaces only on floating controls. */
+.hx {
+  --float: rgb(222 221 213);
+  --floating-tint: 222 221 213;
+}
+.hx.dark {
+  --float: rgb(42 50 54);
+  --floating-tint: 42 50 54;
+}
+.hx .flash {
+  background: var(--float);
+}
+.hx .flash .dismiss {
+  color: var(--ink);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .hx:not(.solid) :is(.flash, .menu, .dialog) {
+    background: rgb(var(--floating-tint) / var(--density));
+    backdrop-filter: blur(10px) saturate(0.85);
+    -webkit-backdrop-filter: blur(10px) saturate(0.85);
+  }
+  .hx .flash {
+    --density: 0.56;
+  }
+  .hx .menu {
+    --density: 0.82;
+  }
+  .hx .dialog {
+    --density: 0.76;
+    --floating-tint: var(--frost);
+  }
+  .hx .drawer .pref small {
+    color: var(--ink);
+    opacity: 0.8;
+  }
+  .hx .drawer .dialog .quiet {
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .hx :is(.glass, .flash, .menu, .dialog, .modal) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hx :is(.glass, .dialog) {
+    background: var(--bg) !important;
+  }
+  .hx :is(.flash, .menu) {
+    background: var(--float) !important;
+  }
+}
+/* Light surfaces keep the cut silhouette without a solid ink fill. */
+.hx:not(.dark) .action {
+  background: var(--ink);
+  color: var(--ink);
+}
+.hx:not(.dark) .action:after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  --cut-size: 11.414px;
+  background: var(--field);
+  z-index: -2;
+  clip-path: var(--cut);
+}
+.hx:not(.dark) .action:focus-visible {
+  outline-color: var(--ink);
+}
+.hx:not(.dark) :is(.switch i, .pref input) {
+  background: var(--field);
+  border: 1px solid var(--edge);
+}
+.hx:not(.dark) .switch i {
+  padding: 3px;
+}
+.hx:not(.dark) .pref input:before {
+  top: 3px;
+  left: 3px;
+}
+.hx:not(.dark) :is(.switch[aria-checked="true"] i, .pref input:checked) {
+  border-color: var(--ink);
+}
+.hx:not(.dark) .switch[aria-checked="false"] i:after,
+.hx:not(.dark) .pref input:not(:checked):before {
+  background: var(--edge);
+}
+.hx:not(.dark) :is(.seg i, .rate i) {
+  background: linear-gradient(225deg, var(--o) 8px, var(--field) 8px);
+}
+.hx:not(.dark) :is(.seg, .rate) button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.hx:not(.dark) :is(.pager [aria-current]) {
+  background: var(--soft);
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--o);
+}
+.hx:not(.dark) .pick > button i {
+  background: var(--soft);
+  color: var(--ink);
+}
+.hx:not(.dark) .resetMark {
+  background: var(--soft);
+  color: var(--ink);
+}
+.hx:not(.dark) .flash {
+  --tile: rgb(255 254 249/0.62);
+  --pen: var(--good);
+}
+.hx:not(.dark) .flash.bad {
+  --pen: var(--bad);
+}
+.hx:not(.dark) .tip {
+  background: var(--soft);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .hx .check:hover input:enabled:not(:checked) {
+    border-color: var(--ink);
+    background: var(--soft);
+  }
+  .hx .check:hover input:checked:enabled {
+    border-color: var(--ink);
+  }
+  .hx :is(.seg, .rate, .strip) button[aria-pressed="false"]:hover {
+    color: var(--ink);
+  }
+  .hx .switch:hover i,
+  .hx .pref:hover input {
+    filter: brightness(0.94);
+  }
+  .hx.dark :is(.switch:hover i, .pref:hover input) {
+    filter: brightness(1.2);
+  }
+}
+.hx dialog.modal {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  color: inherit;
+}
+.hx dialog.modal:not([open]) {
+  display: none;
+}
+.hx dialog.modal::backdrop {
+  background: transparent;
+}
+.hx .pick > button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx .menu button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.hx .pick > select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hx .action:not(:has(svg)) {
+  padding-right: 56px;
+}
+.hx,
+.hx *,
+.hx *::before,
+.hx *::after {
+  box-sizing: border-box;
+}
+.hx .modal {
+  font: inherit;
+}
+.hx .pick > select:disabled + button {
+  opacity: 0.43;
+}
+.hx .pick:has(select[aria-invalid="true"]) > button {
+  background: var(--bad);
+}
+.hx .pick > select:only-child {
+  position: static;
+  opacity: 1;
+  width: 100%;
+  height: 42px;
+  pointer-events: auto;
+}

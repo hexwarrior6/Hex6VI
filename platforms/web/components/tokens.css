@@ -11,10 +11,12 @@
 :root, [data-hex6-theme="light"] {
   --hex6-background: #F7F5EF;
   --hex6-surface: #EFECE3;
+  --hex6-field-fill: #FCFAF5;
   --hex6-text: #080B0C;
   --hex6-muted: #3A4652;
   --hex6-line: #D9D5C9;
-  --hex6-control-border: #8B877F;
+  --hex6-control-border: #827F78;
+  --hex6-accent: #B74715;
   --hex6-primary: #FF6A2B;
   --hex6-on-primary: #080B0C;
   --hex6-focus: #3A4652;
@@ -25,10 +27,12 @@
 [data-hex6-theme="dark"] {
   --hex6-background: #080B0C;
   --hex6-surface: #151A1D;
+  --hex6-field-fill: #151A1D;
   --hex6-text: #F7F5EF;
   --hex6-muted: #A9B1BA;
   --hex6-line: #303941;
-  --hex6-control-border: #65717B;
+  --hex6-control-border: #727E88;
+  --hex6-accent: #FF6A2B;
   --hex6-primary: #FF6A2B;
   --hex6-on-primary: #080B0C;
   --hex6-focus: #F7F5EF;
