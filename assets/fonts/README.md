@@ -10,7 +10,7 @@ Choose display fonts by content and tone, rather than dividing them strictly by 
 
 Keep a single title in one typeface whenever possible. Both display fonts belong to the same visual system; their use is contextual, not an exclusive Chinese/English assignment. The reader's current specimen and watermark defaults do not restrict future designs. The fixed SVG wordmark is always used independently of either typeface.
 
-## Hex6 Sans Regular 1.2.0
+## Hex6 Sans Regular 1.3.0
 
 The sole Hex6 weight has 104 mapped characters. `Hex6Sans-Regular.ttf` is for installation, `Hex6Sans-Regular.woff2` for websites, and `Hex6Sans-Regular.zip` packages both with the complete `specimen.svg` and the source notice.
 

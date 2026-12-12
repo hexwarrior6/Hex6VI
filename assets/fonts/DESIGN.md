@@ -1,10 +1,16 @@
 # Hex6 Sans Regular design rules
 
-Regular is the only supported Hex6 Sans weight. Its approved 1.2.0 outlines remain unchanged. Use it for identity headings, video titles, covers and short watermark captions. Long body text keeps a mature reading font. A CSS weight value of 400 identifies this face; it does not define the same apparent thickness across different families.
+Hex6 Sans Regular 1.3.0 is the approved release. Regular (400) is the only supported weight. Use it for identity headings, video titles, covers and short watermark captions. Use system fonts for body text. The same CSS weight can look different across typefaces.
 
 ## Shape and spacing
 
-Preserve the wide proportional letter silhouettes, slanted terminals and individual spacing from the supplied sketch. Keep the fixed wordmark SVG independent. H–A has -75 units of kerning; Y–o has -130. These compensate for optical white space without changing the accepted letter skeletons. Regular H/U stems are about 157 units, n/u about 154. W/w/x use continuous parallel diagonal strokes.
+Preserve the wide proportions, slanted terminals and diagonal cuts of the original sketch. Keep the fixed wordmark SVG independent.
+
+In the 1.3.0 master, H, O, N, D and U are 780, 790, 775, 780 and 765 units wide, respectively. Their vertical stems measure about 157 units in the compiled font. O has a symmetrical counter. N uses a continuous diagonal between its uprights. W/w/x retain parallel diagonal strokes.
+
+Lowercase n and u share a master width of 590 units and compiled stems of about 154 units. The bowls of b/d/p/q share the same proportions. The flat foot of f aligns with l.
+
+Kerning adjusts the space between individual letters. H–A uses -35 units and Y–o uses -130 units.
 
 Zero's master is 740 units wide, with a centered 90-unit dot. Its right edge and counter move together, preserving stem thickness and chamfers. O stays unmarked.
 
@@ -31,14 +37,14 @@ Reference methods: [Glyphs spacing guide](https://glyphsapp.com/learn/spacing), 
 
 ## Y pair review
 
-Y with all 26 lowercase letters is explicitly recorded in the master kerning table. The six requested pairs Yy/Yv/Yc/Yu/Ye/Yo use -60/-60/-125/-70/-130/-130 units, respectively. These pairs have minimum ink clearances of about 105–109 units. This is a local project target, not a rule that every letter pair must have identical numerical spacing. Left ascenders and dots retain independently judged spacing.
+Y with all 26 lowercase letters is explicitly recorded in the master kerning table. The six pairs Yy/Yv/Yc/Yu/Ye/Yo use -60/-60/-125/-70/-130/-130 units, respectively. These pairs have minimum ink clearances of about 103–109 units. This range describes those six pairs only. Left ascenders and dots retain independently judged spacing.
 
-Automated tests check ink separation for 94 Y combinations, with a tighter consistency range for the six requested pairs. Glyph geometry and advance widths remain unchanged; only pair positioning changes.
+Automated tests check ink separation for 94 Y combinations, with a tighter consistency range for these six pairs.
 
 ## Full letter-pair audit and j spacing
 
 All 52 × 52 uppercase/lowercase combinations, including repeats, are measured. The regression check computes minimum geometric ink clearance and average facing-edge gaps sampled in the 80–460-unit body band. Body-band averages expose the hidden space before j's upright stroke; they are descriptive measurements, not a target every pair must share.
 
-Most letter+j combinations move together by 100 units through pair kerning. Y+j retains its previously reviewed correction. Descending hooks in gj/jj/qj/yj/Qj limit tightening to preserve at least 50 units of ink clearance. ji/jl/jI receive 10 additional units to balance narrow-letter rhythm. The ij/ji body gaps are about 92/87 units. No glyph contours or advance widths change.
+Most letter+j combinations move together by 100 units through pair kerning. Y+j retains its previously reviewed correction. Descending hooks in gj/jj/qj/yj/Qj limit tightening to preserve at least 50 units of ink clearance. ji/jl/jI receive 10 additional units to balance narrow-letter rhythm. The ij/ji body gaps are about 92/87 units.
 
 Automated checks cover all 2,704 pairs, narrow-letter rhythm, descender clearances and preservation of the approved Y table. These measurements are computed directly from compiled outlines. Only the complete specimen is retained; separate development proofs and comparisons are not generated.
