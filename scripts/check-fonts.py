@@ -37,6 +37,11 @@ for entry in manifest['weights']:
                     assert shortest>=12,(style,name,'micro edge',shortest)
                 left,right=manifest.get('spacingMargins',{}).get(chr(code),[35,35])
                 assert glyph.xMin==left and ttf['hmtx'][name][0]-glyph.xMax==right,(style,name,'incorrect optical margins')
+    for face in (ttf,web):
+        f=face['glyf'][cmap[ord('f')]]
+        upright=face['glyf'][cmap[ord('l')]]
+        assert (f.yMin,f.yMax)==(upright.yMin,upright.yMax)
+        assert sum(y==f.yMin for x,y in f.coordinates)==2, 'f must sit flat on the baseline'
     for char in 'UuWwXx':
         assert ttf['glyf'][cmap[ord(char)]].numberOfContours==1,(style,char,'disconnected stroke')
     assert not ttf['post'].isFixedPitch
@@ -54,14 +59,14 @@ print('Regular-only font and complete ZIP verified.')
 # Sample compiled vertical stems, away from crossbars and terminal cuts.
 from shapely.geometry import Polygon,LineString
 font=TTFont(OUT/'Hex6Sans-Regular.ttf')
-for char,y,expected in [('H',550,157),('U',450,157),('n',300,154),('u',300,154)]:
+for char,y,expected in [('H',550,157),('O',350,157),('N',180,157),('D',350,157),('U',450,157),('n',300,154),('u',300,154)]:
     glyph=font['glyf'][font.getBestCmap()[ord(char)]];outline=Polygon();start=0
     for end in glyph.endPtsOfContours:
         outline=outline.symmetric_difference(Polygon(glyph.coordinates[start:end+1]));start=end+1
     measured=outline.intersection(LineString([(glyph.xMin-5,y),(glyph.xMin+220,y)])).length
     assert abs(measured-expected)<=1,(char,'stem thickness',measured)
 assert len({font['hmtx'][font.getBestCmap()[ord(c)]][0] for c in 'Uuwmnix'})>4
-print('Sampled H/U/n/u stems retain intended weight; proportional widths remain distinct.')
+print('Sampled H/O/N/D/U/n/u stems retain intended weight; proportional widths remain distinct.')
 
 # Measure perpendicular thickness on separate portions of the compiled legs.
 source=json.loads((OUT/'outlines.json').read_text())
@@ -166,6 +171,9 @@ for a in string.ascii_letters:
 assert len(rows)==52*52 and len({r['pair'] for r in rows})==52*52
 assert all(float(r['inkClearance'])>10 for r in rows)
 lookup={r['pair']:r for r in rows}
+for pair in ['AV','VA','AT','TA','WA','AY','YA','FA','LT','LV']:
+    assert 75<=lookup[pair]['inkClearance']<=130,(pair,lookup[pair])
+assert 55<=lookup['HA']['inkClearance']<=75
 assert 85<=float(lookup['ij']['bodyGapMean'])<=100
 assert 80<=float(lookup['ji']['bodyGapMean'])<=95
 for pair in ['gj','jj','qj','yj','Qj']:assert float(lookup[pair]['inkClearance'])>=50

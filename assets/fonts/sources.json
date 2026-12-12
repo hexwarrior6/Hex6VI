@@ -14,7 +14,7 @@
     }
   },
   "hex6Sans": {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "reference": "assets/reference/hex6-sans-sketch.png",
     "outlines": "hex6-sans/outlines.json",
     "buildSource": "scripts/build-display-font.py",

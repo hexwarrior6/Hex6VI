@@ -24,6 +24,9 @@ from fontTools.ttLib import TTFont
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/fonts/hex6-sans'
 source=json.loads((OUT/'outlines.json').read_text())
+version=source['version']
+major,minor,patch=map(int,version.split('.'))
+revision=f'{major}.{minor}{patch:02d}'
 WEIGHTS=[('Regular',400,0)]
 
 
@@ -96,7 +99,8 @@ def append_ring(pen,coords,left,hole=False):
     pen.closePath()
 
 
-characters=source['glyphs']
+# Preserve the original digit-first glyph IDs while keeping the remaining master order.
+characters={c:source['glyphs'][c] for c in sorted(source['glyphs'],key=lambda c:not c.isdigit())}
 names={c:f'uni{ord(c):04X}' for c in characters}
 pairs=source['kerningPairs']
 base_geometry={c:weighted(geometry(g['contours']),source.get('opticalOffsets',{}).get(c,0))[0] for c,g in characters.items()}
@@ -164,7 +168,7 @@ for style,weight,delta in WEIGHTS:
     fb.setupGlyf(outlines)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950,descent=-300,lineGap=0)
-    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-1.2.0','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':'Version 1.200','copyright':'Hex6 personal visual system; symbols adapted from Oxanium. Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium). SIL Open Font License 1.1.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
+    fb.setupNameTable({'familyName':'Hex6 Sans','styleName':style,'uniqueFontIdentifier':f'Hex6Sans-{style}-{version}','fullName':f'Hex6 Sans {style}','psName':f'Hex6Sans-{style}','version':f'Version {revision}','copyright':'Hex6 personal visual system; symbols adapted from Oxanium. Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium). SIL Open Font License 1.1.','description':'Based on the user-supplied Hex6 Sans glyph sketch. Traced contours with normalized proportions and spacing; derived optical weight variants.'})
     fb.font['name'].setName('SIL Open Font License 1.1; see bundled OFL-Oxanium.txt.',13,3,1,0x409)
     fb.font['name'].setName('https://openfontlicense.org/',14,3,1,0x409)
     fb.font['name'].setName('Hex6 Sans',16,3,1,0x409)
@@ -172,6 +176,7 @@ for style,weight,delta in WEIGHTS:
     fb.setupOS2(sTypoAscender=950,sTypoDescender=-300,sTypoLineGap=0,usWinAscent=950,usWinDescent=300,sxHeight=500,sCapHeight=700,usWeightClass=weight,fsType=0,fsSelection=0x20 if weight>=700 else (0x40 if weight==400 else 0))
     fb.setupPost();fb.setupMaxp()
     font=fb.font;font['head'].macStyle=1 if weight>=700 else 0
+    font['head'].fontRevision=float(revision)
     font['head'].created=font['head'].modified=3876076800
     rules='\n'.join(f'pos {names[a]} {names[b]} {amount};' for (a,b),amount in pairs.items())
     addOpenTypeFeaturesFromString(font,'languagesystem DFLT dflt; feature kern {\n'+rules+'\n} kern;')
@@ -182,5 +187,5 @@ for style,weight,delta in WEIGHTS:
     check=TTFont(ttf)
     assert all(c in check.getBestCmap() for c in range(32,127))
     print(f'{style}: {len(characters)} characters → {ttf.name}')
-manifest={'family':'Hex6 Sans','version':'1.2.0','status':'approved-regular-only','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'kerningReview':source.get('kerningReview',{}),'pairSpacingReview':source.get('pairSpacingReview',{}),'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'symbolMetrics':symbol_metrics,'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Regular is the only supported weight; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
+manifest={'family':'Hex6 Sans','version':version,'status':'approved-regular-only','reference':source['reference'],'outlines':'assets/fonts/hex6-sans/outlines.json','characters':''.join(characters),'characterCount':len(characters),'tracedCharacterCount':sum('sourceBox' in g for g in characters.values()),'refinedCharacterCount':sum(g['source']=='geometric-refinement' for g in characters.values()),'capHeight':700,'xHeight':500,'unitsPerEm':1000,'weights':[{'style':s,'weight':w,'offsetUnits':d} for s,w,d in WEIGHTS],'kerningPairs':pairs,'kerningReview':source.get('kerningReview',{}),'pairSpacingReview':source.get('pairSpacingReview',{}),'files':files,'source':'scripts/build-display-font.py','spacingMargins':source.get('spacing',{}),'proportionCorrections':source.get('proportionCorrections',{}),'opticalOffsets':source.get('opticalOffsets',{}),'strokeSkeletons':source.get('strokeSkeletons',{}),'symbolMirrorPairs':source.get('symbolMirrorPairs',[]),'symbolReference':source.get('symbolReference',{}),'symbolMetrics':symbol_metrics,'zeroMark':source.get('zeroMark',{}),'notes':'Regular is geometrically refined from the supplied sketch, with continuous straight strokes and deliberate chamfers. Regular is the only supported weight; no per-vertex rounding. Sidebearings use actual ink bounds. The raster sketch is a reference, not an original vector master; supplementary symbols are explicitly constructed.'}
 (OUT/'specimen.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

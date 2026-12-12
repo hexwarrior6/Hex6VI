@@ -1,6 +1,6 @@
 {
   "family": "Hex6 Sans",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "approved-regular-only",
   "reference": "assets/reference/hex6-sans-sketch.png",
   "outlines": "assets/fonts/hex6-sans/outlines.json",
@@ -19,24 +19,24 @@
     }
   ],
   "kerningPairs": {
-    "HA": -75,
-    "AV": -35,
-    "AW": -25,
-    "AY": -30,
-    "AT": -35,
-    "FA": -30,
-    "LT": -40,
-    "PA": -30,
-    "Ta": -35,
-    "Te": -35,
-    "To": -35,
-    "Tr": -25,
-    "VA": -35,
-    "Va": -40,
-    "Vo": -40,
-    "WA": -35,
-    "Wa": -25,
-    "YA": -35,
+    "HA": -35,
+    "AV": -195,
+    "AW": -145,
+    "AY": -120,
+    "AT": -155,
+    "FA": -285,
+    "LT": -285,
+    "PA": -125,
+    "Ta": -60,
+    "Te": -85,
+    "To": -85,
+    "Tr": -35,
+    "VA": -250,
+    "Va": -90,
+    "Vo": -90,
+    "WA": -155,
+    "Wa": -45,
+    "YA": -350,
     "Ya": -110,
     "Ye": -130,
     "Yo": -130,
@@ -55,7 +55,7 @@
     "Bu": -10,
     "Ne": -15,
     "xt": -10,
-    "Th": -15,
+    "Th": 0,
     "YO": -35,
     "YU": -25,
     "MY": -20,
@@ -121,7 +121,7 @@
     "Nj": -100,
     "Oj": -100,
     "Pj": -100,
-    "Qj": -15,
+    "Qj": -10,
     "Rj": -100,
     "Sj": -100,
     "Tj": -100,
@@ -132,7 +132,19 @@
     "Zj": -100,
     "ji": 10,
     "jl": 10,
-    "jI": 10
+    "jI": 10,
+    "TA": -265,
+    "LV": -185,
+    "LY": -155,
+    "LW": -105,
+    "Ty": -35,
+    "Tu": -35,
+    "Tw": -35,
+    "Fo": -80,
+    "Ve": -90,
+    "Wo": -40,
+    "We": -40,
+    "KO": -30
   },
   "kerningReview": {
     "scope": "Y with all 26 lowercase letters",
@@ -141,12 +153,12 @@
       "Ya": {
         "before": -190,
         "after": -110,
-        "inkGap": 108.6
+        "inkGap": 104.55
       },
       "Yb": {
         "before": 0,
         "after": 0,
-        "inkGap": 60
+        "inkGap": 60.0
       },
       "Yc": {
         "before": 0,
@@ -156,12 +168,12 @@
       "Yd": {
         "before": 0,
         "after": -135,
-        "inkGap": 107.55
+        "inkGap": 104.62
       },
       "Ye": {
         "before": -190,
         "after": -130,
-        "inkGap": 107.55
+        "inkGap": 104.62
       },
       "Yf": {
         "before": 0,
@@ -176,27 +188,27 @@
       "Yh": {
         "before": 0,
         "after": 0,
-        "inkGap": 60
+        "inkGap": 60.0
       },
       "Yi": {
         "before": -20,
         "after": -20,
-        "inkGap": 47
+        "inkGap": 47.0
       },
       "Yj": {
         "before": 0,
         "after": -70,
-        "inkGap": 105
+        "inkGap": 105.0
       },
       "Yk": {
         "before": 0,
         "after": 0,
-        "inkGap": 60
+        "inkGap": 60.0
       },
       "Yl": {
         "before": 0,
         "after": 0,
-        "inkGap": 67
+        "inkGap": 67.0
       },
       "Ym": {
         "before": 0,
@@ -206,12 +218,12 @@
       "Yn": {
         "before": -150,
         "after": -145,
-        "inkGap": 105.31
+        "inkGap": 96.52
       },
       "Yo": {
         "before": -210,
         "after": -130,
-        "inkGap": 105.93
+        "inkGap": 103.0
       },
       "Yp": {
         "before": 0,
@@ -221,7 +233,7 @@
       "Yq": {
         "before": 0,
         "after": -135,
-        "inkGap": 107.55
+        "inkGap": 104.62
       },
       "Yr": {
         "before": -160,
@@ -730,7 +742,7 @@
     ],
     "f": [
       30,
-      22
+      30
     ],
     "g": [
       35,
@@ -820,35 +832,35 @@
   "proportionCorrections": {
     "A": {
       "before": 1003.333,
-      "after": 950
+      "after": 875
     },
     "B": {
       "before": 840,
-      "after": 815
+      "after": 765
     },
     "C": {
       "before": 816.667,
-      "after": 790
+      "after": 755
     },
     "D": {
       "before": 840,
-      "after": 815
+      "after": 780
     },
     "E": {
       "before": 816.667,
-      "after": 765
+      "after": 700
     },
     "F": {
       "before": 793.333,
-      "after": 750
+      "after": 685
     },
     "G": {
       "before": 840,
-      "after": 815
+      "after": 790
     },
     "H": {
       "before": 840,
-      "after": 810
+      "after": 780
     },
     "K": {
       "before": 816.667,
@@ -856,39 +868,39 @@
     },
     "L": {
       "before": 746.667,
-      "after": 710
+      "after": 670
     },
     "N": {
       "before": 790.323,
-      "after": 790
+      "after": 775
     },
     "O": {
       "before": 840,
-      "after": 815
+      "after": 790
     },
     "P": {
       "before": 816.667,
-      "after": 790
+      "after": 750
     },
     "Q": {
       "before": 863.333,
-      "after": 835
+      "after": 825
     },
     "R": {
       "before": 840,
-      "after": 815
+      "after": 785
     },
     "S": {
       "before": 844.828,
-      "after": 775
+      "after": 750
     },
     "T": {
       "before": 868.966,
-      "after": 835
+      "after": 780
     },
     "U": {
       "before": 844.828,
-      "after": 730
+      "after": 765
     },
     "V": {
       "before": 941.379,
@@ -908,11 +920,11 @@
     },
     "a": {
       "before": 645.833,
-      "after": 610
+      "after": 590
     },
     "b": {
       "before": 645.833,
-      "after": 620
+      "after": 600
     },
     "c": {
       "before": 625,
@@ -920,11 +932,11 @@
     },
     "d": {
       "before": 666.667,
-      "after": 620
+      "after": 600
     },
     "e": {
       "before": 666.667,
-      "after": 620
+      "after": 590
     },
     "g": {
       "before": 645.833,
@@ -932,7 +944,7 @@
     },
     "h": {
       "before": 625,
-      "after": 610
+      "after": 590
     },
     "k": {
       "before": 625,
@@ -940,19 +952,19 @@
     },
     "n": {
       "before": 636.364,
-      "after": 610
+      "after": 590
     },
     "o": {
       "before": 681.818,
-      "after": 620
+      "after": 600
     },
     "p": {
       "before": 659.091,
-      "after": 620
+      "after": 600
     },
     "q": {
       "before": 636.364,
-      "after": 610
+      "after": 600
     },
     "r": {
       "before": 477.273,
@@ -964,7 +976,7 @@
     },
     "u": {
       "before": 659.091,
-      "after": 565
+      "after": 590
     },
     "v": {
       "before": 772.727,
@@ -985,6 +997,26 @@
     "z": {
       "before": 659.091,
       "after": 610
+    },
+    "J": {
+      "before": 606.667,
+      "after": 625
+    },
+    "M": {
+      "before": 910,
+      "after": 895
+    },
+    "1": {
+      "before": 740,
+      "after": 530
+    },
+    "2": {
+      "before": 772.414,
+      "after": 730
+    },
+    "8": {
+      "before": 772.414,
+      "after": 740
     }
   },
   "opticalOffsets": {
