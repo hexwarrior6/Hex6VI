@@ -16,6 +16,6 @@
     "studio:check": "npm --prefix studio run lint"
   },
   "dependencies": {
-    "@hexwarrior6/web-ui": "0.1.0"
+    "@hexwarrior6/web-ui": "0.2.0"
   }
 }

@@ -138,6 +138,23 @@ export function mount(root) {
       );
     });
   }
+  function tooltip(tip, on, signal) {
+    const help = tip.parentElement;
+    function sync() {
+      if (!help.matches(":hover, :focus-within")) return;
+      const { left, width } = help.getBoundingClientRect();
+      const size = tip.getBoundingClientRect().width;
+      const center = left + (width - size) / 2;
+      const limit = document.documentElement.clientWidth - size - 12;
+      const offset = Math.max(12, Math.min(center, limit)) - center;
+      tip.style.setProperty("--tip-offset", offset + "px");
+    }
+    on(help, "mouseenter", sync);
+    on(help, "focusin", sync);
+    on(window, "resize", sync);
+    signal.addEventListener("abort", () => tip.style.removeProperty("--tip-offset"));
+    return sync;
+  }
   function refresh() {
     if (signal.aborted) return;
     for (const el of update.keys())
@@ -145,6 +162,7 @@ export function mount(root) {
         update.get(el).scope.abort();
         update.delete(el);
       }
+    for (const el of all(".help > .tip")) bind(el, tooltip);
     for (const el of all(".seg,.strip,.rate")) bind(el, segment);
     for (const el of all(".pick>select:not([multiple])"))
       bind(el, (s, _, scope) => enhanceSelect(s, scope));
@@ -169,7 +187,9 @@ export function mount(root) {
     if (modal?.matches("dialog.modal") && root.contains(modal))
       openPanel(modal);
   });
-  on(root, "reset", () => queueMicrotask(refresh));
+  // A reset button can run microtasks before the browser resets the controls.
+  // Read the settled values in the next task, including roots inside a form.
+  on(root.closest("form") ?? root, "reset", () => setTimeout(refresh, 0));
   const api = {
     refresh,
     ...notifications(root, signal),

@@ -984,6 +984,8 @@ html:has(.hx dialog.modal[open]) {
   min-width: 130px;
 }
 .hx .drawer {
+  /* Native dialog focus must not scroll the sliding panel into view. */
+  overflow: clip;
   padding: 0;
   justify-items: end;
 }
@@ -1096,6 +1098,8 @@ html:has(.hx dialog.modal[open]) {
 .hx .flash {
   --tile: var(--main);
   --pen: var(--cap);
+  --signal-width: 52px;
+  --signal-cut: 10.5px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1107,26 +1111,19 @@ html:has(.hx dialog.modal[open]) {
   clip-path: var(--cut);
   animation: hx-arrive var(--time) var(--ease) both;
 }
-.hx .flash.bad {
-  --pen: #ff916c;
-}
-.hx.dark .flash.bad {
-  --tile: #ffab8c;
-  --pen: #080b0c;
-}
 .hx .flash .signal {
   display: grid;
   place-items: center;
   align-self: stretch;
   flex: none;
-  width: 52px;
+  width: var(--signal-width);
   padding-right: 7px;
   color: var(--pen);
   background: var(--tile);
   mask: linear-gradient(
     calc(90deg - var(--slant)),
-    #000 calc(100% - 11px),
-    transparent calc(100% - 10px)
+    #000 calc(100% - var(--signal-cut) - 0.5px),
+    transparent calc(100% - var(--signal-cut) + 0.5px)
   );
 }
 .hx .flash .msg {
@@ -1226,9 +1223,7 @@ html:has(.hx dialog.modal[open]) {
   .hx .flash {
     gap: 8px;
     font-size: 13px;
-  }
-  .hx .flash .signal {
-    width: 46px;
+    --signal-width: 46px;
   }
 }
 @media (max-width: 440px) {
@@ -1293,8 +1288,13 @@ html:has(.hx dialog.modal[open]) {
   position: absolute;
   z-index: 5;
   top: 100%;
-  right: 0;
-  white-space: nowrap;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--tip-offset, 0px)));
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
   background: var(--ink);
   color: var(--bg);
   padding: 5px 10px;
@@ -1302,6 +1302,7 @@ html:has(.hx dialog.modal[open]) {
   pointer-events: none;
 }
 .hx .help {
+  display: inline-flex;
   position: relative;
 }
 .hx .help:not(:hover, :focus-within) .tip {
@@ -1471,6 +1472,27 @@ html:has(.hx dialog.modal[open]) {
 .hx:not(.dark) .flash {
   --tile: rgb(255 254 249/0.62);
   --pen: var(--good);
+}
+/* Draw outside the signal mask so each fade can shift past its own edge. */
+.hx:not(.dark) .flash::after {
+  --shift: 0.15;
+  --span: calc(1 + var(--shift));
+  --bottom: calc(100% - var(--signal-cut) / cos(var(--slant)));
+  opacity: 0.7;
+  --fade: linear-gradient(
+    to right,
+    var(--pen) calc(100% * var(--shift) / var(--span)),
+    transparent
+  );
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--signal-width);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--pen), var(--pen)) left center / 1px 100% no-repeat,
+    var(--fade) left top / calc(100% * var(--span)) 1px no-repeat,
+    var(--fade) left bottom / calc(var(--bottom) * var(--span)) 1px no-repeat;
 }
 .hx:not(.dark) .flash.bad {
   --pen: var(--bad);

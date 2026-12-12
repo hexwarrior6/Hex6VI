@@ -64,7 +64,8 @@ Hex6 Sans 只保留 Regular（400）。不要伪造其他字重、额外倾斜�
 ## Web 目录边界
 
 - `platforms/web/site/` 放 Web 手册及其浏览器入口、预览和导出工具。已经定稿且适合在浏览器体验的 Hex6 版式，优先加到手册已有的对应章节，例如摄影照片卡和独立动效预览。
-- `platforms/web/components/` 放可由手册和其他网站共同引用的 Web 主题、样式和组件。组件只依赖自身与共享资源，手册的文案、导航及 A4 排版由 `site/` 维护。
+- 各端组件库独立维护。Web 组件源码、示例和测试由 Hex6WebUI 维护。手册从 npm 锁定 `@hexwarrior6/web-ui` 的确切版本，其他网站直接安装该包。
+- `platforms/web/components/` 仅保留生成的 `tokens.css` 和同步到 `cut-frost/` 的运行文件。设计值在 `tokens/` 修改后运行 `npm run assets:ui`。升级组件时按 README 更新依赖和锁文件，运行 `npm run assets:ui-web` 同步文件并重建离线 ZIP，再运行 `npm run check:ui-web` 和 `npm run check`。不要直接修改生成或同步的文件。
 - 字标、字体、静态样张及授权留在 `assets/`，共享设计值留在 `tokens/`，跨用途规格留在 `templates/`。跨端逐帧渲染留在 `motion/artwork.js`，Web 预览直接调用；Flutter 和 SwiftUI 的展示在各自的 App 中验证。
 - 每种版式或预览保留一个维护入口。手册直接引用共享源文件，下载包由脚本从同一源码生成。已有一份满足展示与复用需求时，直接链接或导入。
 

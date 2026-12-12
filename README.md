@@ -77,21 +77,37 @@ Three motion pages cover theme/chapter hierarchy, information/sign-offs, and reu
 | `assets/photos/` | Bundled example photograph and source record |
 | `assets/reference/` | Unmodified visual direction and font sketch supplied by the user |
 | `platforms/web/site/` | Buildless Web reader and showcase, including its Canvas watermark and motion preview |
-| `platforms/web/components/` | Home for reusable Web components and themes |
-| `platforms/flutter/hex6_ui/` | Home for the Flutter UI package |
-| `platforms/swift/Hex6UI/` | Home for the SwiftUI library |
+| `tokens/ui.json` | UI spacing and theme values used with the shared brand palette |
+| `platforms/web/components/tokens.css` | Generated CSS variables for the reader |
+| `platforms/web/components/cut-frost/` | Runtime files copied from the pinned Web UI package for the reader and offline motion kit |
 | `scripts/` | Local server, asset builders and font checks |
 
 The four-character wordmark is an accepted outline reconstruction from the reference image. The personal symbol is a geometric reconstruction. Avatars, illustrations and wallpapers in the original image remain visual references rather than separate reusable assets.
 
-The Web reader is the Web showcase. The component library directories are reserved for future implementations. Flutter and SwiftUI components can be inspected in the apps that use them.
+Hex6VI owns the brand assets, design tokens and reader. Platform UI libraries live in separate repositories. Maintain Cut Frost components and examples in Hex6WebUI. The reader consumes the published `@hexwarrior6/web-ui` package. Other sites should install the package directly.
 
 ## Maintenance and generated files
+
+### Update the Web UI dependency
+
+Keep an exact npm version in `package.json` and commit the matching `package-lock.json`. Run `npm install --save-exact @hexwarrior6/web-ui@<version>` with the chosen published version in place of `<version>`. For an existing lockfile update, run `npm ci`. Then run these commands from the repository root.
+
+```sh
+npm run assets:ui-web
+npm run check:ui-web
+npm run check
+python3 -m zipfile -t assets/motion/Hex6-Motion.zip
+```
+
+The sync command copies the runtime JS and CSS and rebuilds the motion ZIP. The UI check compares the installed version with the lockfile and checks the runtime files byte for byte. Serve the extracted ZIP over local HTTP and verify that the motion preview loads and the frame slider stays the same width as the frame count changes. Commit the manifest, lockfile, synced files and rebuilt ZIP together.
+
+### Rebuild affected assets
 
 Ordinary use does not require rebuilding assets. Keep source changes in canonical files, then rebuild only the affected outputs:
 
 | Source or change | Generated output / action |
 | --- | --- |
+| `tokens/ui.json` or brand colors | Run `npm run assets:ui` to regenerate `tokens.css`, then `python3 scripts/build-motion-package.py` to refresh the ZIP. |
 | `tokens/brand.json`, `scripts/build-wordmark.mjs` | `npm run assets:wordmark` regenerates wordmark variants; refresh dependent application/motion assets if the logo changes. |
 | `assets/fonts/hex6-sans/outlines.json` | Font builder, application builder and specimen builder regenerate Regular binaries, lockups, cover, motion stills and font package; then run font checks. |
 | `scripts/build-application-assets.py` | Rebuilds photography SVG lockups and the article cover; also invokes the motion still builder. `templates/article-cover.json` currently documents the specification rather than driving this script. |
