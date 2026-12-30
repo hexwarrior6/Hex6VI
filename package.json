@@ -2,6 +2,7 @@
   "name": "hex6-vi",
   "version": "0.3.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Hex6 personal visual system, assets and interactive A4 specimen book",
   "scripts": {

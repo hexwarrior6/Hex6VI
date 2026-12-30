@@ -148,3 +148,7 @@ Only Regular is produced. The font ZIP contains the TTF, WOFF2, complete specime
 Run `npm run check` for web/shared-frame checks and `npm run studio:check` for Studio TypeScript/lint. After changing the video adapter or Studio configuration, `npm --prefix studio run build` validates bundling without rendering a video. Check the actual visual result at target dimensions; successful syntax checks alone do not verify typography or footage readability.
 
 Different template versions describe different assets; they do not all need to match the project version. Historical iterations remain in local Git rather than additional draft files. The first version is preserved as `v0.1.0`.
+
+## License
+
+Source code, scripts, templates and documentation are released under the [MIT license](LICENSE). Brand assets (wordmark, signature, lockups, reference images) are all rights reserved, and fonts and photos keep their upstream licenses. See [assets/LICENSE.md](assets/LICENSE.md).
